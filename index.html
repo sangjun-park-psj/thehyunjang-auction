@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!--
+  ============================================================
+  부동산 경매 임장대행 서비스 — 랜딩페이지 (단일 HTML 파일)
+  ============================================================
+  · 외부 CDN·이미지 파일 없이 HTML/CSS/JS + 인라인 SVG만으로 동작합니다.
+    (웹서버, GitHub Pages, PC/모바일 브라우저에서 파일을 그대로 열어도 됩니다.)
+  · 자주 바꾸는 값(브랜드명·전화번호·상담시간)은 바로 아래 SITE_CONFIG 한 곳에서
+    수정하면 페이지 전체에 반영됩니다.
+  · 요금은 <section id="pricing"> 안의 금액 텍스트를 수정하세요(현재 실제 게시 요금 반영).
+  · 등록정보(상호·대표·중개사무소 등록번호·법원 매수신청대리인 등록번호)는
+    실제 등록증 기준으로 반영되어 있습니다. 사업자등록번호·사무소 상세주소는 표시하지 않습니다.
+  · 아래 두 곳이 같은 등록정보를 표시합니다(한쪽을 고치면 다른 쪽도 함께 고쳐 주세요).
+      ① 전문가 카드(#expert 안 .cred-no · .id-rows)
+      ② 푸터 '사업자 · 등록 정보'
+  ============================================================
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F2537">
+<meta name="description" content="현업 공인중개사이자 법원 등록 매수신청대리인이 10년 넘는 경매 실전 경험으로 직접 임장합니다. 사건번호만 알려주시면 점유·하자·관리비·권리·주변 시세까지 확인해 사진과 체크리스트 리포트로 보내드립니다.">
+<meta property="og:title" content="공인중개사 직접 임장 | 법원경매 임장대행">
+<meta property="og:description" content="현업 공인중개사 · 법원 등록 매수신청대리인 · 경매 실전 10년+. 사건번호 하나로 끝나는 경매 임장, 당일·익일 리포트.">
+<meta property="og:type" content="website">
+<title>더현장 경매임장센터 | 현업 공인중개사 직접 임장 · 법원경매 임장대행</title>
+
+<script>
+/* ==================================================================
+   ▼▼▼  여기만 수정하면 됩니다 (브랜드·연락처)  ▼▼▼
+   ================================================================== */
+window.SITE_CONFIG = {
+  brand:   "더현장 경매임장센터",              /* 상호·브랜드명 (실제 사무소명으로 바꾸세요) */
+  phone:   "010-3203-1347",                  /* 대표 전화 (표시용) */
+  hours:   "상담 09:00 ~ 21:00 (일·공휴일 협의)",
+  email:   ""                                /* 이메일을 넣으면 푸터에 표시됩니다 */
+};
+/* ================================================================== */
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2537'/%3E%3Cpath d='M8 22V12l8-5 8 5v10' fill='none' stroke='%23C89B3C' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13 22v-5h6v5' fill='none' stroke='%23C89B3C' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<style>
+/* ==========================================================
+   0. 기본 설정
+   ========================================================== */
+:root{
+  --navy:#0F2537;
+  --navy-600:#16324A;
+  --navy-500:#22455F;
+  --gold:#C89B3C;
+  --gold-deep:#A97B22;
+  --gold-soft:#E4C67F;
+  --gold-50:#FBF6EA;
+  --ink:#16232E;
+  --body:#3D4F5D;
+  --muted:#6B7C89;
+  --line:#E3E8EC;
+  --line-soft:#EEF2F5;
+  --bg-soft:#F5F7F9;
+  --white:#fff;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 12px 34px rgba(15,37,55,.08);
+  --shadow-lg:0 24px 60px rgba(15,37,55,.14);
+  --container:1140px;
+  --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR","Helvetica Neue",Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.7;
+  color:var(--body);
+  background:var(--white);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+@media (max-width:900px){
+  body{padding-bottom:74px} /* 하단 고정 상담바 여백 */
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p,dl,dd,dt,figure{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;transition:top .2s}
+.skip-link:focus{top:12px}
+
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic-sm{width:18px;height:18px}
+.ic-lg{width:28px;height:28px}
+
+section{scroll-margin-top:92px}
+
+/* ==========================================================
+   1. 공통 타이포·버튼
+   ========================================================== */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.76rem;font-weight:700;letter-spacing:.16em;
+  color:var(--gold-deep);text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+.section-title{
+  font-size:clamp(1.5rem,3.1vw,2.15rem);
+  line-height:1.35;letter-spacing:-.025em;
+  color:var(--navy);font-weight:800;margin-top:14px;
+}
+.section-lead{margin-top:14px;color:var(--muted);font-size:1rem;max-width:62ch}
+.section-head{margin-bottom:clamp(30px,4vw,48px)}
+.section-head.center{text-align:center;max-width:760px;margin-left:auto;margin-right:auto}
+.section-head.center .section-lead{margin-left:auto;margin-right:auto}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 22px;border-radius:10px;border:1px solid transparent;
+  font-size:.95rem;font-weight:700;letter-spacing:-.01em;
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease;
+  text-align:center;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--gold);color:#241a06;box-shadow:0 10px 24px rgba(200,155,60,.28)}
+.btn-primary:hover{background:#D6A948;box-shadow:0 14px 28px rgba(200,155,60,.34);transform:translateY(-1px)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-600);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.34)}
+.btn-ghost:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.55)}
+.btn-outline{background:#fff;color:var(--navy);border-color:#D5DDE3}
+.btn-outline:hover{border-color:var(--navy);background:#FBFCFD}
+.btn-sm{padding:10px 16px;font-size:.86rem;border-radius:8px}
+.btn-block{width:100%}
+
+/* ==========================================================
+   2. 헤더
+   ========================================================== */
+.site-header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.site-header.is-scrolled{border-bottom-color:var(--line);box-shadow:0 6px 22px rgba(15,37,55,.06)}
+.header-inner{display:flex;align-items:center;gap:18px;height:74px}
+
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand-mark{
+  width:36px;height:36px;border-radius:9px;flex:none;
+  background:var(--navy);color:var(--gold-soft);
+  display:grid;place-items:center;font-size:15px;font-weight:800;letter-spacing:.02em;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:1.02rem;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.brand-sub{font-size:.6rem;font-weight:600;color:var(--muted);letter-spacing:.13em;margin-top:3px}
+
+.site-nav{margin-left:auto}
+.site-nav ul{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
+.site-nav a{
+  position:relative;display:inline-block;padding:6px 2px;
+  font-size:.92rem;font-weight:600;color:#35485A;letter-spacing:-.01em;
+}
+.site-nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .22s ease;
+}
+.site-nav a:hover{color:var(--navy)}
+.site-nav a:hover::after{transform:scaleX(1)}
+
+.header-actions{display:flex;align-items:center;gap:10px;flex:none}
+.header-phone{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.92rem;color:var(--navy);white-space:nowrap}
+.header-phone .ic{color:var(--gold-deep)}
+.header-phone:hover{color:var(--gold-deep)}
+
+.nav-toggle{
+  display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:9px;
+  background:#fff;align-items:center;justify-content:center;color:var(--navy);
+}
+.nav-toggle .ic-close{display:none}
+body.nav-open .nav-toggle .ic-menu{display:none}
+body.nav-open .nav-toggle .ic-close{display:block}
+
+@media (max-width:1000px){
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 18px 34px rgba(15,37,55,.10);
+    display:none;
+  }
+  body.nav-open .site-nav{display:block}
+  .site-nav ul{flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 18px}
+  .site-nav li{border-bottom:1px solid var(--line-soft)}
+  .site-nav li:last-child{border-bottom:0}
+  .site-nav a{display:block;padding:14px 2px;font-size:.98rem}
+  .site-nav a::after{display:none}
+  .nav-toggle{display:inline-flex;margin-left:auto}
+  .header-actions .header-phone{display:none}
+  .header-phone-mobile{display:none}
+}
+@media (max-width:1000px){
+  .brand-sub{display:none}
+}
+@media (max-width:560px){
+  .header-actions .btn-header{display:none}
+  .header-inner{height:64px}
+}
+
+/* ==========================================================
+   3. 히어로
+   ========================================================== */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(900px 420px at 82% -8%, #1D4260 0%, rgba(29,66,96,0) 62%),
+    radial-gradient(620px 380px at 8% 108%, #1A3A52 0%, rgba(26,58,82,0) 60%),
+    linear-gradient(158deg,#0F2537 0%,#122A3D 52%,#0C1F2E 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(760px 520px at 60% 30%, #000 0%, transparent 78%);
+          mask-image:radial-gradient(760px 520px at 60% 30%, #000 0%, transparent 78%);
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(28px,5vw,64px);
+  align-items:center;
+  padding-top:clamp(52px,7.5vw,96px);
+  padding-bottom:clamp(56px,8vw,104px);
+}
+.hero .eyebrow{color:var(--gold-soft)}
+.hero .eyebrow::before{background:var(--gold-soft)}
+.hero h1{
+  margin-top:18px;
+  font-size:clamp(1.9rem,4.5vw,3.15rem);
+  line-height:1.28;letter-spacing:-.035em;font-weight:800;color:#fff;
+}
+.hero h1 .hl{color:var(--gold-soft);position:relative;white-space:nowrap}
+.hero h1 .hl::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:6px;
+  background:rgba(200,155,60,.24);border-radius:3px;
+}
+.hero-lead{margin-top:20px;font-size:clamp(.95rem,1.15vw,1.05rem);color:rgba(255,255,255,.78);max-width:36em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-cta .btn{padding:15px 26px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.hero-trust li{display:flex;align-items:center;gap:8px;font-size:.85rem;color:rgba(255,255,255,.72)}
+.hero-trust li .ic{width:17px;height:17px;color:var(--gold-soft);stroke-width:2.1}
+
+/* 히어로 우측 — 리포트 목업 */
+.hero-visual{position:relative}
+.doc-mock{
+  position:relative;background:#fff;color:var(--ink);
+  border-radius:14px;padding:18px 18px 16px;
+  box-shadow:0 34px 70px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.55);
+  transform:rotate(.6deg);
+}
+.doc-mock::after{
+  content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
+  border:1px solid rgba(15,37,55,.06);
+}
+.doc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.doc-tag{
+  font-size:.62rem;font-weight:800;letter-spacing:.1em;color:var(--gold-deep);
+  background:var(--gold-50);border:1px solid #EEDCAF;padding:4px 8px;border-radius:5px;
+}
+.doc-no{font-size:.68rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.doc-title{margin-top:12px;font-size:.9rem;font-weight:800;color:var(--navy);line-height:1.4;letter-spacing:-.02em}
+.doc-sub{margin-top:3px;font-size:.68rem;color:var(--muted)}
+.doc-photos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:12px}
+.doc-photo{
+  position:relative;height:58px;border-radius:5px;overflow:hidden;
+  background:linear-gradient(150deg,#DDE5EA 0%,#C7D3DB 55%,#B4C3CD 100%);
+  display:grid;place-items:center;color:#7C8E9C;
+}
+.doc-photo:nth-child(2){background:linear-gradient(150deg,#E4E9EC 0%,#CFD8DE 50%,#B9C6CE 100%)}
+.doc-photo:nth-child(3){background:linear-gradient(150deg,#D8E1E7 0%,#BECDD6 60%,#A9BAC5 100%)}
+.doc-photo .ic{width:16px;height:16px;opacity:.75}
+.doc-photo span{position:absolute;left:4px;bottom:3px;font-size:.5rem;color:#4E6473;font-weight:700;letter-spacing:-.01em}
+.doc-checks{margin-top:12px;border-top:1px solid var(--line-soft);padding-top:8px}
+.doc-checks li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4.5px 0;font-size:.72rem;color:#3D4F5D}
+.doc-checks li + li{border-top:1px dashed #EDF1F4}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;flex:none;
+  font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:-.01em;
+}
+.pill.ok{background:#EAF5EE;color:#1E7A4B}
+.pill.warn{background:#FBF3E2;color:#96650E}
+.pill.bad{background:#FBECEC;color:#A5372F}
+.doc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:9px;border-top:1px solid var(--line-soft);font-size:.6rem;color:var(--muted)}
+.doc-float{
+  position:absolute;left:-18px;bottom:-22px;
+  display:flex;align-items:center;gap:10px;
+  background:#fff;color:var(--navy);border-radius:11px;padding:11px 15px;
+  box-shadow:0 18px 36px rgba(0,0,0,.28);
+}
+.doc-float .ic{color:var(--gold-deep)}
+.doc-float b{display:block;font-size:.82rem;letter-spacing:-.02em}
+.doc-float small{display:block;font-size:.64rem;color:var(--muted);font-weight:600}
+
+@media (max-width:940px){
+  .hero-inner{grid-template-columns:1fr;gap:38px}
+  .hero-visual{max-width:440px;width:100%;margin:0 auto}
+}
+@media (max-width:560px){
+  .doc-float{display:none}
+  .hero-cta .btn{flex:1 1 100%}
+}
+
+/* ==========================================================
+   4. 섹션 공통
+   ========================================================== */
+.section{padding:clamp(56px,8vw,104px) 0}
+.section--soft{background:var(--bg-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.section--navy{background:var(--navy);color:rgba(255,255,255,.8)}
+.section--navy .section-title{color:#fff}
+.section--navy .section-lead{color:rgba(255,255,255,.7)}
+.section--navy .eyebrow{color:var(--gold-soft)}
+.section--navy .eyebrow::before{background:var(--gold-soft)}
+
+/* ==========================================================
+   5. 핵심 가치 4
+   ========================================================== */
+.value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.value-card{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:28px 24px 26px;overflow:hidden;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.value-card::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),rgba(200,155,60,.15));
+  transform:scaleX(0);transform-origin:left;transition:transform .28s ease;
+}
+.value-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#D8E0E6}
+.value-card:hover::after{transform:scaleX(1)}
+.v-icon{
+  width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+  background:var(--gold-50);color:var(--gold-deep);border:1px solid #F0E2BE;
+  margin-bottom:18px;
+}
+.value-card h3{font-size:1.04rem;font-weight:800;color:var(--navy);letter-spacing:-.025em;line-height:1.45}
+.value-card p{margin-top:9px;font-size:.9rem;color:var(--muted);line-height:1.72}
+.v-index{
+  position:absolute;right:16px;top:14px;
+  font-size:.7rem;font-weight:800;letter-spacing:.1em;color:#C9D3DA;
+}
+
+/* ==========================================================
+   6. 6대 점검 항목
+   ========================================================== */
+.check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.check-card{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:26px 24px;transition:box-shadow .22s ease,border-color .22s ease,transform .22s ease;
+}
+.check-card:hover{box-shadow:var(--shadow);border-color:#D8E0E6;transform:translateY(-3px)}
+.check-head{display:flex;align-items:center;gap:12px}
+.check-badge{
+  width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:var(--navy);color:var(--gold-soft);
+}
+.check-badge .ic{width:20px;height:20px}
+.check-num{
+  font-size:.68rem;font-weight:800;letter-spacing:.14em;color:var(--gold-deep);
+}
+.check-card h3{margin-top:14px;font-size:1.02rem;font-weight:800;color:var(--navy);letter-spacing:-.025em;line-height:1.45}
+.check-card ul{margin-top:10px}
+.check-card li{
+  position:relative;padding-left:13px;margin:5px 0;
+  font-size:.88rem;color:var(--muted);line-height:1.65;
+}
+.check-card li::before{
+  content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;border-radius:50%;background:var(--gold);
+}
+
+/* ==========================================================
+   7. 진행 절차
+   ========================================================== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.steps::before{
+  content:"";position:absolute;top:26px;left:9%;right:9%;height:1px;
+  background:repeating-linear-gradient(90deg,#CBD6DE 0 6px,transparent 6px 13px);
+}
+.step{position:relative}
+.step-dot{
+  position:relative;z-index:1;width:52px;height:52px;border-radius:50%;
+  background:#fff;border:1px solid #D3DDE4;color:var(--navy);
+  display:grid;place-items:center;font-size:1.02rem;font-weight:800;
+  box-shadow:0 0 0 6px #fff;
+}
+.step.current .step-dot{background:var(--navy);border-color:var(--navy);color:var(--gold-soft)}
+.step h3{margin-top:20px;font-size:1rem;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.step p{margin-top:7px;font-size:.88rem;color:var(--muted);line-height:1.72}
+.step-tag{
+  display:inline-block;margin-top:10px;font-size:.7rem;font-weight:800;letter-spacing:.06em;
+  color:var(--gold-deep);background:var(--gold-50);border-radius:999px;padding:3px 9px;
+}
+
+/* ==========================================================
+   8. 요금
+   ========================================================== */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.price-card{
+  position:relative;display:flex;flex-direction:column;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:32px 26px 28px;transition:transform .22s ease,box-shadow .22s ease;
+}
+.price-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.price-card.featured{border-color:var(--navy);box-shadow:0 20px 46px rgba(15,37,55,.13)}
+.price-card.featured::before{
+  content:"가장 많이 선택하는 상품";
+  position:absolute;top:-13px;left:24px;
+  background:var(--navy);color:#fff;font-size:.7rem;font-weight:700;
+  padding:5px 12px;border-radius:999px;letter-spacing:-.01em;
+}
+.price-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.price-name{font-size:1.08rem;font-weight:800;color:var(--navy);letter-spacing:-.025em}
+.price-for{margin-top:4px;font-size:.82rem;color:var(--muted)}
+.price-amount{margin-top:20px;font-size:2.1rem;font-weight:800;color:var(--navy);letter-spacing:-.045em;line-height:1.1}
+.price-amount .unit{font-size:.95rem;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:2px}
+.price-cond{margin-top:6px;font-size:.78rem;color:var(--muted)}
+.price-features{margin-top:20px;padding-top:18px;border-top:1px solid var(--line-soft);flex:1}
+.price-features li{display:flex;align-items:flex-start;gap:8px;font-size:.88rem;color:#40525F;margin:9px 0;line-height:1.6}
+.price-features li .ic{width:17px;height:17px;color:var(--gold-deep);margin-top:.22em;stroke-width:2.2}
+.price-card .btn{margin-top:22px}
+
+.price-note{
+  margin-top:26px;display:flex;gap:12px;align-items:flex-start;
+  background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:10px;padding:16px 18px;font-size:.86rem;color:#4B5C69;
+}
+.price-note .ic{color:var(--gold-deep);margin-top:.15em}
+.price-note b{color:var(--navy)}
+
+/* ==========================================================
+   9. 샘플 리포트
+   ========================================================== */
+.report-shell{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.report-top{
+  display:flex;flex-wrap:wrap;gap:20px 30px;justify-content:space-between;align-items:flex-start;
+  background:var(--navy);color:#fff;padding:clamp(22px,3vw,30px);
+}
+.report-top .r-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--gold-soft)}
+.report-top h3{margin-top:10px;font-size:clamp(1.05rem,2vw,1.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.45;color:#fff}
+.report-meta{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:12px;font-size:.84rem;color:rgba(255,255,255,.72)}
+.report-meta b{color:#fff;font-weight:700}
+.report-stamp{
+  flex:none;text-align:center;border:1px dashed rgba(228,198,127,.55);border-radius:10px;
+  padding:12px 16px;color:var(--gold-soft);
+}
+.report-stamp b{display:block;font-size:1.3rem;letter-spacing:-.02em;line-height:1.1}
+.report-stamp span{display:block;font-size:.64rem;letter-spacing:.1em;margin-top:4px;color:rgba(228,198,127,.85)}
+
+.report-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:#FBFCFD;border:0;border-top:1px solid var(--line-soft);
+  padding:18px clamp(22px,3vw,30px);text-align:left;
+  font-size:.94rem;font-weight:800;color:var(--navy);letter-spacing:-.02em;
+  transition:background-color .18s ease;
+}
+.report-toggle:hover{background:#F4F7F9}
+.report-toggle .t-left{display:flex;align-items:center;gap:10px}
+.report-toggle .ic{color:var(--gold-deep)}
+.report-toggle .t-chev{transition:transform .3s ease}
+.report-shell.is-open .report-toggle .t-chev{transform:rotate(180deg)}
+
+.report-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}
+.report-shell.is-open .report-body{max-height:4200px}
+.report-inner{padding:clamp(22px,3vw,32px);border-top:1px solid var(--line-soft)}
+
+.r-block + .r-block{margin-top:34px;padding-top:30px;border-top:1px dashed #DDE5EA}
+.r-block h4{
+  display:flex;align-items:center;gap:9px;
+  font-size:.8rem;font-weight:800;letter-spacing:.1em;color:var(--gold-deep);text-transform:uppercase;
+}
+.r-block h4 .n{
+  width:22px;height:22px;border-radius:5px;background:var(--navy);color:#fff;
+  display:grid;place-items:center;font-size:.68rem;letter-spacing:0;
+}
+.r-block h5{margin-top:16px;font-size:.95rem;font-weight:800;color:var(--navy)}
+.r-lead{margin-top:12px;font-size:.94rem;color:#3F5160}
+.r-lead b{color:var(--navy)}
+
+.kv{width:100%;border-collapse:collapse;margin-top:14px;font-size:.88rem}
+.kv th,.kv td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.kv th{width:110px;color:var(--muted);font-weight:700;background:#FAFBFC;white-space:nowrap}
+.kv td{color:#3F5160}
+
+.table-wrap{margin-top:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:560px}
+.check-table th,.check-table td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.check-table thead th{background:#F7F9FA;color:var(--navy);font-weight:800;font-size:.8rem;letter-spacing:-.01em;white-space:nowrap}
+.check-table tbody tr:last-child td{border-bottom:0}
+.check-table td:first-child{font-weight:800;color:var(--navy);white-space:nowrap;width:120px}
+.check-table td:last-child{white-space:nowrap;width:80px}
+.check-table td:last-child .pill{font-size:.68rem}
+
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.photo{
+  position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;
+  background:linear-gradient(150deg,#DDE5EA 0%,#C6D2DA 58%,#B2C1CB 100%);
+  display:grid;place-items:center;color:#7A8C99;border:1px solid #D7E0E6;
+}
+.photo:nth-child(2){background:linear-gradient(150deg,#E6EBEE 0%,#CFD9DF 52%,#B7C4CD 100%)}
+.photo:nth-child(3){background:linear-gradient(150deg,#D9E2E8 0%,#BFCDD6 60%,#A8BAC5 100%)}
+.photo:nth-child(4){background:linear-gradient(150deg,#E2E7EA 0%,#CBD5DC 55%,#B5C2CB 100%)}
+.photo:nth-child(5){background:linear-gradient(150deg,#DCE5EA 0%,#C3D0D9 58%,#ADBDC7 100%)}
+.photo:nth-child(6){background:linear-gradient(150deg,#E7EBEE 0%,#D2DBE1 50%,#BCC9D1 100%)}
+.photo .ic{width:22px;height:22px;opacity:.6}
+.photo figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  background:linear-gradient(transparent,rgba(15,37,55,.72));
+  color:#fff;font-size:.68rem;font-weight:700;padding:14px 9px 6px;letter-spacing:-.01em;
+}
+
+.memo{
+  margin-top:16px;background:var(--gold-50);border:1px solid #EFE1BD;border-left:4px solid var(--gold);
+  border-radius:10px;padding:18px 20px;font-size:.9rem;color:#4A4230;line-height:1.8;
+}
+.memo b{color:#6E4E0B}
+.memo-price{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed #E4D3A6}
+.memo-price div{font-size:.8rem;color:#7A6533}
+.memo-price strong{display:block;font-size:1.02rem;color:var(--navy);letter-spacing:-.02em}
+
+.report-disclaimer{
+  margin-top:22px;display:flex;gap:10px;align-items:flex-start;
+  font-size:.8rem;color:var(--muted);background:#FAFBFC;border:1px solid var(--line-soft);border-radius:9px;padding:13px 15px;
+}
+.report-disclaimer .ic{width:16px;height:16px;color:var(--gold-deep);margin-top:.2em}
+
+/* ==========================================================
+   10. 의뢰 폼
+   ========================================================== */
+.request-wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(22px,3vw,38px);align-items:start}
+.form-card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:clamp(22px,3.4vw,34px);box-shadow:var(--shadow);
+}
+.form-head h3{font-size:1.2rem;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.form-head p{margin-top:7px;font-size:.87rem;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:24px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:.84rem;font-weight:800;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:5px}
+.req{color:var(--gold-deep);font-size:.78rem}
+.field input,.field select,.field textarea{
+  width:100%;font:inherit;font-size:.92rem;color:var(--ink);
+  background:#fff;border:1px solid #D8E0E6;border-radius:9px;
+  padding:12px 13px;transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease;
+  appearance:none;-webkit-appearance:none;
+}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7C89' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;
+}
+.field textarea{min-height:104px;resize:vertical;line-height:1.65}
+.field input::placeholder,.field textarea::placeholder{color:#A9B6C0}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,155,60,.16);background:#FFFDF8;
+}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:#D4756C;background:#FFF9F8}
+.field.has-error input:focus{box-shadow:0 0 0 3px rgba(212,117,108,.15)}
+.field-err{display:none;font-size:.76rem;color:#B4453C;font-weight:700}
+.field.has-error .field-err{display:block}
+.field-hint{font-size:.74rem;color:var(--muted)}
+
+.form-foot{margin-top:24px}
+.form-consent{
+  display:flex;gap:9px;align-items:flex-start;font-size:.79rem;color:var(--muted);
+  background:#FAFBFC;border:1px solid var(--line-soft);border-radius:9px;padding:12px 13px;line-height:1.6;
+}
+.form-consent input{margin-top:.25em;width:16px;height:16px;accent-color:var(--navy);flex:none}
+.form-consent b{color:var(--navy)}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.form-actions .btn{flex:1 1 auto}
+@media (max-width:480px){.form-actions .btn{flex:1 1 100%}}
+
+/* 접수 결과 */
+.receipt{display:none}
+.receipt.is-active{display:block}
+.receipt-head{text-align:center;padding:6px 0 20px;border-bottom:1px dashed #DDE5EA}
+.receipt-badge{
+  display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:800;
+  color:#1E7A4B;background:#EAF5EE;border:1px solid #CBE7D6;border-radius:999px;padding:6px 13px;
+}
+.receipt-head h3{margin-top:14px;font-size:1.3rem;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.receipt-no{margin-top:6px;font-size:.85rem;color:var(--muted)}
+.receipt-no strong{color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.receipt-list{margin-top:20px;display:grid;grid-template-columns:104px 1fr;gap:0}
+.receipt-list dt,.receipt-list dd{
+  padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:.88rem;margin:0;min-width:0;
+}
+.receipt-list dt{color:var(--muted);font-weight:700}
+.receipt-list dd{color:#33475A;font-weight:600;white-space:pre-wrap}
+.receipt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.receipt-actions .btn{width:100%}
+.receipt-actions .span2{grid-column:1/-1}
+.receipt-note{
+  margin-top:18px;font-size:.8rem;color:var(--muted);line-height:1.7;
+  background:#FAFBFC;border:1px solid var(--line-soft);border-radius:9px;padding:13px 15px;
+}
+.receipt-note b{color:var(--navy)}
+.copy-done{background:#1E7A4B !important;color:#fff !important;border-color:#1E7A4B !important}
+
+/* 우측 안내 카드 */
+.side-card{background:var(--navy);color:rgba(255,255,255,.78);border-radius:18px;padding:clamp(24px,3vw,30px);position:relative;overflow:hidden}
+.side-card::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,155,60,.22),transparent 70%);
+}
+.side-card h3{position:relative;font-size:1.02rem;font-weight:800;color:#fff;letter-spacing:-.02em}
+.side-steps{margin-top:18px;position:relative}
+.side-steps li{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.86rem}
+.side-steps li:last-child{border-bottom:0}
+.side-steps .n{
+  width:22px;height:22px;border-radius:50%;flex:none;background:rgba(228,198,127,.16);
+  color:var(--gold-soft);display:grid;place-items:center;font-size:.7rem;font-weight:800;margin-top:1px;
+}
+.side-steps b{display:block;color:#fff;font-weight:700;font-size:.88rem}
+.side-steps span{color:rgba(255,255,255,.6);font-size:.8rem}
+.side-contact{
+  margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);position:relative;
+}
+.side-contact .s-label{font-size:.72rem;letter-spacing:.12em;color:rgba(255,255,255,.5);font-weight:700}
+.side-contact a.phone{
+  display:flex;align-items:center;gap:9px;margin-top:6px;
+  font-size:1.28rem;font-weight:800;color:#fff;letter-spacing:-.02em;
+}
+.side-contact a.phone .ic{color:var(--gold-soft);width:22px;height:22px}
+.side-contact .s-hours{margin-top:6px;font-size:.82rem;color:rgba(255,255,255,.6)}
+.side-list{margin-top:18px;display:grid;gap:8px}
+.side-list li{display:flex;gap:8px;align-items:flex-start;font-size:.83rem;color:rgba(255,255,255,.72)}
+.side-list .ic{width:16px;height:16px;color:var(--gold-soft);margin-top:.22em;stroke-width:2.2}
+@media (max-width:900px){
+  .request-wrap{grid-template-columns:1fr}
+}
+
+/* ==========================================================
+   11. FAQ
+   ========================================================== */
+.faq-list{max-width:840px;margin:0 auto;border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:19px 4px;cursor:pointer;list-style:none;
+  font-size:.98rem;font-weight:800;color:var(--navy);letter-spacing:-.02em;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .q{display:flex;gap:11px;align-items:flex-start}
+.faq-item summary .qmark{color:var(--gold-deep);font-weight:800;flex:none}
+.faq-item summary .ic{color:var(--muted);transition:transform .25s ease;width:20px;height:20px}
+.faq-item[open] summary .ic{transform:rotate(180deg)}
+.faq-item[open] summary{color:var(--navy)}
+.faq-body{padding:0 4px 22px 30px;font-size:.9rem;color:var(--muted);line-height:1.8}
+.faq-body b{color:var(--navy)}
+
+/* ==========================================================
+   12. CTA 밴드
+   ========================================================== */
+.cta-band{
+  position:relative;overflow:hidden;background:var(--navy);color:#fff;
+  padding:clamp(40px,5.5vw,64px) 0;
+}
+.cta-band::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(600px 240px at 88% 0%, rgba(200,155,60,.24), transparent 70%);
+}
+.cta-band-inner{position:relative;display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between}
+.cta-band h2{font-size:clamp(1.3rem,2.6vw,1.85rem);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.cta-band p{margin-top:8px;font-size:.92rem;color:rgba(255,255,255,.68)}
+.cta-band .btn{padding:15px 28px}
+
+/* ==========================================================
+   13. 푸터
+   ========================================================== */
+.site-footer{background:#0B1C2B;color:rgba(255,255,255,.62);padding:54px 0 30px;font-size:.88rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr .8fr 1.2fr;gap:clamp(24px,4vw,48px)}
+.footer-brand .brand-name{color:#fff}
+.footer-brand .brand-sub{color:rgba(255,255,255,.4)}
+.footer-tagline{margin-top:16px;font-size:.88rem;color:rgba(255,255,255,.55);max-width:30em;line-height:1.75}
+.footer-phone{display:inline-flex;align-items:center;gap:9px;margin-top:18px;font-size:1.16rem;font-weight:800;color:#fff;letter-spacing:-.02em}
+.footer-phone .ic{color:var(--gold-soft);width:20px;height:20px}
+.footer-hours{margin-top:4px;font-size:.8rem;color:rgba(255,255,255,.45)}
+.footer-col h4{font-size:.74rem;letter-spacing:.14em;font-weight:800;color:var(--gold-soft);text-transform:uppercase}
+.footer-col ul{margin-top:14px;display:grid;gap:9px}
+.footer-col a{color:rgba(255,255,255,.62);font-size:.87rem}
+.footer-col a:hover{color:#fff}
+.footer-notice{margin-top:14px;font-size:.79rem;line-height:1.8;color:rgba(255,255,255,.45)}
+.footer-notice strong{color:rgba(255,255,255,.72);font-weight:700}
+.footer-bottom{
+  margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;
+  font-size:.76rem;color:rgba(255,255,255,.38);
+}
+@media (max-width:860px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+}
+
+/* ==========================================================
+   14. 모바일 고정 상담바
+   ========================================================== */
+.mobile-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;
+  gap:9px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  box-shadow:0 -8px 24px rgba(15,37,55,.08);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.mobile-bar .btn{flex:1;padding:12px 10px;font-size:.88rem;border-radius:9px}
+@media (max-width:900px){.mobile-bar{display:flex}}
+
+/* ==========================================================
+   15. 등장 애니메이션·인쇄
+   ========================================================== */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.is-in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  .reveal{opacity:1;transform:none}
+}
+
+@media print{
+  .site-header,.mobile-bar,.hero-visual,.cta-band,.faq-list{display:none !important}
+  .reveal{opacity:1 !important;transform:none !important}
+  .report-body{max-height:none !important;overflow:visible !important}
+  body{background:#fff}
+  .section{padding:18px 0}
+}
+
+/* ==========================================================
+   16. 반응형
+   ========================================================== */
+@media (max-width:1060px){
+  .value-grid{grid-template-columns:repeat(2,1fr)}
+  .check-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);gap:30px 22px}
+  .steps::before{display:none}
+}
+@media (max-width:900px){
+  .price-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .price-card.featured{order:-1}
+}
+@media (max-width:720px){
+  .check-grid{grid-template-columns:1fr}
+  .table-wrap{overflow:visible;border:0;border-radius:0}
+  table.check-table{display:block;width:100%;min-width:0}
+  .check-table tbody{display:block}
+  .check-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .check-table tbody tr{
+    display:block;position:relative;
+    border:1px solid var(--line);border-radius:10px;background:#fff;
+    padding:12px 14px;margin-bottom:9px;
+  }
+  .check-table tbody tr:last-child{margin-bottom:0}
+  .check-table td{display:block;border:0;padding:0;width:auto;white-space:normal}
+  .check-table td:first-child{font-size:.9rem;margin-bottom:5px;padding-right:78px}
+  .check-table td:nth-child(2){font-size:.83rem;color:var(--muted);line-height:1.65;padding-right:6px}
+  .check-table td:last-child{position:absolute;top:11px;right:12px;width:auto;white-space:nowrap}
+  .check-table td:last-child .pill{font-size:.66rem}
+  .steps{grid-template-columns:1fr;gap:0}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:0 18px;padding-bottom:26px;position:relative}
+  .step:not(:last-child)::before{
+    content:"";position:absolute;left:26px;top:52px;bottom:0;width:1px;
+    background:repeating-linear-gradient(180deg,#CBD6DE 0 6px,transparent 6px 13px);
+  }
+  .step h3{margin-top:0;padding-top:12px}
+  .step p{margin-top:4px}
+  .step-tag{margin-top:8px}
+  .step > div{grid-column:2}
+  .photo-grid{grid-template-columns:repeat(2,1fr)}
+  .receipt-list{grid-template-columns:88px 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .cta-band-inner{flex-direction:column;align-items:flex-start}
+  .cta-band .btn{width:100%}
+}
+@media (max-width:560px){
+  .value-grid{grid-template-columns:1fr}
+  .hero-trust{gap:8px 16px}
+  .hero-trust li{font-size:.8rem}
+  .report-stamp{display:none}
+  .kv th{width:84px;padding:8px 10px;font-size:.82rem}
+  .kv td{padding:8px 10px;font-size:.84rem}
+  .receipt-actions{grid-template-columns:1fr}
+  .receipt-actions .span2{grid-column:auto}
+  .footer-grid{grid-template-columns:1fr}
+}
+
+/* ==========================================================
+   17. 전문성 배지 · 신뢰 지표 · 전문가 카드
+   ========================================================== */
+/* 히어로 배지 */
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:-.01em;line-height:1.4;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(200,155,60,.14);border:1px solid rgba(228,198,127,.44);color:#F2DCAB;
+}
+.hero-badge .ic{width:14px;height:14px;stroke-width:2.4;color:var(--gold-soft)}
+
+/* 신뢰 지표 밴드 */
+.cred-strip{background:#fff;border-bottom:1px solid var(--line)}
+.cred-strip-inner{display:grid;grid-template-columns:repeat(4,1fr)}
+.cred-item{display:flex;gap:13px;align-items:flex-start;padding:26px 22px;border-left:1px solid var(--line-soft)}
+.cred-item:first-child{border-left:0;padding-left:0}
+.cred-item:last-child{padding-right:0}
+.cred-item > .ic{width:26px;height:26px;color:var(--gold-deep);margin-top:1px;flex:none}
+.cred-num{font-size:1.3rem;font-weight:800;color:var(--navy);letter-spacing:-.035em;line-height:1.2}
+.cred-num small{font-size:.74rem;font-weight:800;color:var(--gold-deep);letter-spacing:0;margin-left:3px}
+.cred-label{margin-top:5px;font-size:.82rem;color:var(--muted);line-height:1.55;letter-spacing:-.01em}
+
+/* 전문가 섹션 */
+.expert-wrap{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(26px,4vw,54px);align-items:start}
+.cred-list{display:grid;gap:13px;margin-top:28px}
+.cred-row{
+  display:flex;align-items:flex-start;gap:15px;padding:19px 21px;background:#fff;
+  border:1px solid var(--line);border-radius:13px;
+  box-shadow:0 6px 18px rgba(15,37,55,.045);
+}
+.cred-row .v-icon{width:44px;height:44px;flex:0 0 44px;margin:0;border-radius:11px}
+.cred-row h3{font-size:.99rem;font-weight:800;color:var(--navy);letter-spacing:-.025em;line-height:1.5}
+.cred-row p{margin-top:5px;font-size:.87rem;color:var(--muted);line-height:1.7}
+.cred-row .cred-no{margin-top:7px;display:inline-block;font-size:.72rem;font-weight:700;color:var(--gold-deep);background:var(--gold-50);border:1px solid #F0E2BE;border-radius:5px;padding:2px 7px}
+
+/* 명함형 프로필 카드 */
+.id-card{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(158deg,#143049 0%,#0F2537 58%,#0B1D2C 100%);
+  border-radius:18px;padding:clamp(24px,3vw,34px);box-shadow:var(--shadow-lg);
+}
+.id-card::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,155,60,.26),transparent 70%);pointer-events:none;
+}
+.id-card-top{position:relative;display:flex;align-items:center;gap:14px}
+.id-avatar{
+  width:58px;height:58px;border-radius:15px;flex:none;display:grid;place-items:center;
+  background:rgba(228,198,127,.15);border:1px solid rgba(228,198,127,.42);
+  color:var(--gold-soft);font-size:1.25rem;font-weight:800;letter-spacing:0;
+}
+.id-card-top b{display:block;font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.id-card-top > div span{display:block;margin-top:4px;font-size:.79rem;color:rgba(255,255,255,.6)}
+.id-rows{position:relative;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:11px}
+.id-rows div{display:grid;grid-template-columns:78px 1fr;gap:10px;font-size:.85rem;line-height:1.6}
+.id-rows dt{color:rgba(255,255,255,.45);font-weight:700;font-size:.78rem;letter-spacing:.02em;padding-top:1px}
+.id-rows dd{margin:0;color:rgba(255,255,255,.86)}
+.id-rows dd b{color:#fff;font-weight:800}
+.id-stamp{
+  position:relative;margin-top:20px;display:flex;align-items:center;gap:9px;
+  font-size:.78rem;font-weight:700;color:var(--gold-soft);
+  background:rgba(228,198,127,.1);border:1px dashed rgba(228,198,127,.45);border-radius:9px;padding:11px 13px;line-height:1.55;
+}
+.id-stamp .ic{width:17px;height:17px;flex:none;stroke-width:2.2}
+
+/* 가치 카드 상단 태그 */
+.v-tag{
+  display:inline-block;margin-top:13px;font-size:.69rem;font-weight:800;letter-spacing:.01em;
+  color:var(--gold-deep);background:var(--gold-50);border:1px solid #F0E2BE;border-radius:999px;padding:3px 9px;
+}
+
+/* 푸터 사업자·등록 정보 */
+.footer-info{margin-top:14px;display:grid;gap:8px;font-size:.82rem;line-height:1.6;color:rgba(255,255,255,.52)}
+.footer-info li{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.footer-info .k{color:rgba(255,255,255,.4);font-size:.76rem;font-weight:700;min-width:104px}
+.footer-info b{color:rgba(255,255,255,.84);font-weight:700;letter-spacing:-.01em}
+
+@media (max-width:1060px){
+  .cred-strip-inner{grid-template-columns:repeat(2,1fr)}
+  .cred-item{padding:22px 20px}
+  .cred-item:nth-child(odd){border-left:0;padding-left:0}
+  .cred-item:nth-child(3),.cred-item:nth-child(4){border-top:1px solid var(--line-soft)}
+  .cred-item:last-child{padding-right:20px}
+  .expert-wrap{grid-template-columns:1fr}
+  .id-card{max-width:520px}
+}
+@media (max-width:560px){
+  .hero-badges{gap:6px;margin-top:18px}
+  .hero-badge{font-size:.73rem;padding:5px 10px}
+  .cred-strip-inner{grid-template-columns:1fr}
+  .cred-item{border-left:0;border-top:1px solid var(--line-soft);padding:18px 0}
+  .cred-item:first-child{border-top:0;padding-top:22px}
+  .cred-item:last-child{padding:18px 0 22px;padding-right:0}
+  .cred-num{font-size:1.18rem}
+  .cred-row{padding:17px 17px}
+  .id-rows div{grid-template-columns:1fr;gap:2px}
+  .id-rows dt{font-size:.74rem}
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<!-- ============ SVG 아이콘 모음 (외부 파일 없이 사용) ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6V21H3z"/><path d="M9.2 21v-6.2h5.6V21"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.9c0 4.2-2.9 7.7-7 9.1-4.1-1.4-7-4.9-7-9.1V6z"/><path d="m8.9 12.1 2.1 2.1 4.1-4.2"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.2h3.1L9 5.4h6l1.9 2.8H20V20H4z"/><circle cx="12" cy="13.6" r="3.2"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4.5 21V4.2h9.2V21"/><path d="M13.7 10.4H20V21"/><path d="M7.4 7.6h3.2M7.4 11.2h3.2M7.4 14.8h3.2M16.1 13.8h1.4M16.1 17h1.4"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20.2c0-3.4 3.2-6.1 7.1-6.1s7.1 2.7 7.1 6.1"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.2 8h5.6M9.2 11.6h5.6M9.2 15.2h3.4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.6v13L9 17l6 2.6 6-2.6v-13L15 6.6z"/><path d="M9 4v13M15 6.6v13"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10.5M10 20V4.5M16 20v-6.5M22 20H2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.4 22 20.2H2z"/><path d="M12 9.4v4.8"/><circle cx="12" cy="17.4" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.4 3.2h3l1.5 3.9-2 1.5a12.4 12.4 0 0 0 5.5 5.5l1.5-2 3.9 1.5v3c0 1.1-.9 2-2 2A15.6 15.6 0 0 1 4.4 5.2c0-1.1.9-2 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.2" width="18" height="13.6" rx="2"/><path d="m3.6 7 8.4 5.6L20.4 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.4 5 5L19.5 6.6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6.2A2.2 2.2 0 0 0 12.8 4H6.2A2.2 2.2 0 0 0 4 6.2v6.6A2.2 2.2 0 0 0 6.2 15H9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10.4"/><path d="m7.8 10.6 4.2 4.2 4.2-4.2"/><path d="M4.6 19.4h14.8"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9.2 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.4 6.4 11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.2" y="5" width="17.6" height="16" rx="2"/><path d="M8 3v4M16 3v4M3.2 10h17.6"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11.4H9.4L4 20.6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.2s7-6.6 7-11.3a7 7 0 1 0-14 0c0 4.7 7 11.3 7 11.3z"/><circle cx="12" cy="9.7" r="2.4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.2h7l5 5V21H7z"/><path d="M14 3.2v5h5"/><path d="M10 13h6M10 16.4h4"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.2" r="2.4"/><circle cx="18" cy="5.8" r="2.4"/><path d="M8.4 18.2h4.2a3.2 3.2 0 0 0 0-6.4h-1.2a3.2 3.2 0 0 1 0-6.4h4.2"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.4"/><path d="m15.4 15.4 4.4 4.4"/></symbol>
+</svg>
+
+<!-- ============================ 헤더 ============================ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="맨 위로">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text">
+        <span class="brand-name" data-site="brand">더현장 경매임장센터</span>
+        <span class="brand-sub">AUCTION FIELD INSPECTION</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="메뉴 열기">
+      <svg class="ic ic-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="ic ic-close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#why">서비스 소개</a></li>
+        <li><a href="#check">점검 항목</a></li>
+        <li><a href="#process">진행 절차</a></li>
+        <li><a href="#pricing">요금 안내</a></li>
+        <li><a href="#report">샘플 리포트</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href="tel:01032031347" data-site="phoneHref">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-phone"/></svg>
+        <span data-site="phone">010-3203-1347</span>
+      </a>
+      <a class="btn btn-primary btn-sm btn-header" href="#request">임장 의뢰하기</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ 히어로 ============================ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">법원경매 · 공매 임장대행</span>
+        <h1 id="heroTitle">현업 공인중개사가<br><span class="hl">직접 다녀오는</span><br>경매 임장</h1>
+        <ul class="hero-badges">
+          <li class="hero-badge"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>현업 실무 공인중개사</li>
+          <li class="hero-badge"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>법원 매수신청대리인 등록</li>
+          <li class="hero-badge"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>경매·임장 실전 10년+</li>
+        </ul>
+        <p class="hero-lead">
+          사진만 찍어 오는 임장이 아닙니다. 법원에 매수신청대리인으로 등록된 현업 공인중개사가
+          10년 넘게 경매 현장을 직접 뛰며 쌓은 경험으로 점유 흔적·누수·미납 관리비·도로 접면은 물론
+          <strong>권리관계와 주변 시세</strong>까지 확인해, 입찰 판단에 바로 쓰실 수 있는
+          <strong>당일·익일 리포트</strong>로 정리해 드립니다.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#request">
+            임장 의뢰하기
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#report" id="heroSample">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-doc"/></svg>
+            샘플 보고서 보기
+          </a>
+        </div>
+        <ul class="hero-trust">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 대표 공인중개사 직접 방문</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 법원 등록 매수신청대리인</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 권리·시세 분석 포함</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 당일·익일 리포트</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="doc-mock">
+          <div class="doc-top">
+            <span class="doc-tag">SAMPLE REPORT</span>
+            <span class="doc-no">2025타경 00000</span>
+          </div>
+          <p class="doc-title">포항시 북구 소재 아파트<br>101동 1203호</p>
+          <p class="doc-sub">대구지방법원 포항지원 · 매각기일 2026.00.00</p>
+
+          <div class="doc-photos">
+            <div class="doc-photo"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span>외관</span></div>
+            <div class="doc-photo"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span>진입로</span></div>
+            <div class="doc-photo"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span>현관</span></div>
+          </div>
+
+          <ul class="doc-checks">
+            <li><span>외관 · 하자</span><span class="pill ok">양호</span></li>
+            <li><span>점유 · 거주 흔적</span><span class="pill warn">확인 필요</span></li>
+            <li><span>미납 관리비</span><span class="pill warn">확인 필요</span></li>
+            <li><span>권리 · 물리적 위험</span><span class="pill ok">특이 없음</span></li>
+          </ul>
+
+          <div class="doc-foot"><span>공인중개사 직접 방문</span><span>6 / 6 항목 점검 완료</span></div>
+        </div>
+
+        <div class="doc-float">
+          <svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>
+          <span><b>당일 리포트 발송</b><small>사진 + 체크리스트 + 참고 메모</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 신뢰 지표 ============================ -->
+  <section class="cred-strip" aria-label="전문성 요약">
+    <div class="container cred-strip-inner">
+      <div class="cred-item">
+        <svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>
+        <div>
+          <p class="cred-num">10년<small>+</small></p>
+          <p class="cred-label">법원경매·임장 실전 경험</p>
+        </div>
+      </div>
+      <div class="cred-item">
+        <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+        <div>
+          <p class="cred-num">법원 등록</p>
+          <p class="cred-label">매수신청대리인 등록 업체</p>
+        </div>
+      </div>
+      <div class="cred-item">
+        <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>
+        <div>
+          <p class="cred-num">100<small>%</small></p>
+          <p class="cred-label">대표 공인중개사 직접 방문</p>
+        </div>
+      </div>
+      <div class="cred-item">
+        <svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>
+        <div>
+          <p class="cred-num">6대<small>점검</small></p>
+          <p class="cred-label">현장 정밀 점검 · 권리·시세 분석</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 전문성 ============================ -->
+  <section class="section section--soft" id="expert" aria-labelledby="expertTitle">
+    <div class="container">
+      <div class="expert-wrap">
+        <div>
+          <span class="eyebrow">Licensed &amp; Registered</span>
+          <h2 class="section-title" id="expertTitle">중개사무소를 운영하는<br>현업 공인중개사가 직접 봅니다</h2>
+          <p class="section-lead">
+            임장만 전문으로 뛰는 대행인이 아닙니다. 매일 시세와 권리를 다루는 개업 공인중개사가,
+            법원에 매수신청대리인으로 등록된 제도권 업체로서 10년 넘게 경매 현장을 직접 확인해 왔습니다.
+            그래서 사진만 모아 드리는 임장이 아니라, <strong>입찰 판단에 바로 쓸 수 있는 분석</strong>을 드립니다.
+          </p>
+
+          <div class="cred-list">
+            <article class="cred-row" data-reveal>
+              <div class="v-icon"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></div>
+              <div>
+                <h3>현업 실무 공인중개사</h3>
+                <p>중개사무소를 직접 운영하는 개업 공인중개사입니다. 매일 시세·권리·입지를 다루는 실무 감각으로 물건을 보고, 인근 중개사무소 탐문도 현업 인맥으로 합니다.</p>
+                <span class="cred-no">스마트팜공인중개사사무소 · 중개사무소 등록번호 제47113-2025-00056호 (포항시북구청)</span>
+              </div>
+            </article>
+
+            <article class="cred-row" data-reveal>
+              <div class="v-icon"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
+              <div>
+                <h3>법원 정식등록업체 (매수신청대리인)</h3>
+                <p>법원에 매수신청대리인으로 등록된 제도권 업체입니다. 입찰 서류 준비와 매수신청 절차를 법원 실무 기준으로 안내하고, 사건 기록 확인까지 제대로 짚고 넘어갑니다.</p>
+                <span class="cred-no">법원 매수신청대리인 등록번호 제12-24-9호 (대구지방법원 등록)</span>
+              </div>
+            </article>
+
+            <article class="cred-row" data-reveal>
+              <div class="v-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div>
+              <div>
+                <h3>10년 이상의 실전 경험</h3>
+                <p>10년 넘게 경매·공매 물건을 직접 임장하며 낙찰·명도·현장 변수를 몸으로 겪어 왔습니다. 서류에는 안 나오는 점유·하자·유치권 신호를 먼저 찾아냅니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="id-card" aria-label="대표 전문가 소개">
+          <div class="id-card-top">
+            <span class="id-avatar" aria-hidden="true">박</span>
+            <div>
+              <b>박상준 대표</b>
+              <span>공인중개사 · 법원 매수신청대리인</span>
+            </div>
+          </div>
+          <dl class="id-rows">
+            <div><dt>운영 사무소</dt><dd><b>스마트팜공인중개사사무소</b></dd></div>
+            <div><dt>자격</dt><dd>공인중개사 (개설등록 <b>제47113-2025-00056호</b>)</dd></div>
+            <div><dt>법원 등록</dt><dd>매수신청대리인 <b>제12-24-9호</b> (대구지방법원)</dd></div>
+            <div><dt>경력</dt><dd><b>법원경매·임장 10년 이상</b></dd></div>
+            <div><dt>전문분야</dt><dd>아파트·상가·토지·숙박시설 경매</dd></div>
+            <div><dt>활동지역</dt><dd>포항·경주·대구경북 (그 외 지역 협의)</dd></div>
+          </dl>
+          <p class="id-stamp">
+            <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+            임장부터 권리분석·입찰 서류까지, 제도권 안에서 책임지고 진행합니다.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 왜 임장대행 ============================ -->
+  <section class="section" id="why" aria-labelledby="whyTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Field Inspection</span>
+        <h2 class="section-title" id="whyTitle">입찰은 서류로 준비하지만,<br>판단은 현장에서 갈립니다</h2>
+        <p class="section-lead">
+          등기부등본과 매각물건명세서는 권리를 알려주지만, 지금 그 집에 누가 살고 있는지,
+          비가 새는지, 관리비가 얼마 밀렸는지는 알려주지 않습니다.
+          그 차이를 서류와 현장을 함께 읽는 <strong>현업 공인중개사</strong>가 대신 확인해 드립니다.
+        </p>
+      </div>
+
+      <div class="value-grid">
+        <article class="value-card" data-reveal>
+          <span class="v-index">01</span>
+          <div class="v-icon"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-route"/></svg></div>
+          <h3>시간·교통비 절감</h3>
+          <p>왕복 4~6시간 걸리는 원거리 물건도 직접 가지 않으셔도 됩니다. 10년 넘게 현장을 다뤄 온 공인중개사가 대신 방문하고, 아낀 시간은 서류 검토와 입찰가 계산에 쓰세요.</p>
+          <span class="v-tag">경매 실전 10년+</span>
+        </article>
+
+        <article class="value-card" data-reveal>
+          <span class="v-index">02</span>
+          <div class="v-icon"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-home"/></svg></div>
+          <h3>점유자·관리비 현장 탐문</h3>
+          <p>실제 거주 흔적과 이사 준비 상황, 관리사무소에서 확인 가능한 미납 관리비·공과금을 현장에서 직접 확인합니다. 인근 중개사무소 탐문은 현업 중개사 인맥으로 더 정확하게 합니다.</p>
+          <span class="v-tag">현업 공인중개사</span>
+        </article>
+
+        <article class="value-card" data-reveal>
+          <span class="v-index">03</span>
+          <div class="v-icon"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-shield"/></svg></div>
+          <h3>권리·시세까지 보는 임장</h3>
+          <p>무단 증축, 맹지와 도로 접면, 분묘·법정지상권 단서를 사진으로 정리하고, 등기부등본·매각물건명세서와 대조해 권리 위험과 주변 시세를 함께 짚어 드립니다.</p>
+          <span class="v-tag">권리분석 가능</span>
+        </article>
+
+        <article class="value-card" data-reveal>
+          <span class="v-index">04</span>
+          <div class="v-icon"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-camera"/></svg></div>
+          <h3>법원 등록 대리인의 리포트</h3>
+          <p>방문 당일 또는 다음 날, 사진과 체크리스트에 주변 시세와 적정 입찰가 참고 의견을 더한 리포트를 문자·카카오톡·이메일로 보내드립니다.</p>
+          <span class="v-tag">법원 등록 업체</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 6대 점검 항목 ============================ -->
+  <section class="section section--soft" id="check" aria-labelledby="checkTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">6 Point Checklist</span>
+        <h2 class="section-title" id="checkTitle">6대 현장 정밀 점검 항목</h2>
+        <p class="section-lead">
+          모든 물건을 같은 기준으로 점검합니다. 확인한 내용은 항목별 판정과 사진을 함께 정리해 드립니다.
+        </p>
+      </div>
+
+      <div class="check-grid">
+        <article class="check-card" data-reveal>
+          <div class="check-head">
+            <span class="check-badge"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></span>
+            <span class="check-num">POINT 01</span>
+          </div>
+          <h3>건물 외관·하자</h3>
+          <ul>
+            <li>외벽 균열·누수·결로 흔적</li>
+            <li>창호·출입문·도배 상태</li>
+            <li>옥상·계단·주차장 등 공용부</li>
+          </ul>
+        </article>
+
+        <article class="check-card" data-reveal>
+          <div class="check-head">
+            <span class="check-badge"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>
+            <span class="check-num">POINT 02</span>
+          </div>
+          <h3>점유·거주 흔적</h3>
+          <ul>
+            <li>호수 표기·초인종·우편함 상태</li>
+            <li>조명·에어컨 실외기 가동 여부</li>
+            <li>명도 필요성과 난이도 판단</li>
+          </ul>
+        </article>
+
+        <article class="check-card" data-reveal>
+          <div class="check-head">
+            <span class="check-badge"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+            <span class="check-num">POINT 03</span>
+          </div>
+          <h3>미납 관리비·공과금</h3>
+          <ul>
+            <li>관리사무소 확인 가능 범위의 미납액</li>
+            <li>수도·전기·가스 체납 여부</li>
+            <li>장기 체납에 따른 인수 부담</li>
+          </ul>
+        </article>
+
+        <article class="check-card" data-reveal>
+          <div class="check-head">
+            <span class="check-badge"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span>
+            <span class="check-num">POINT 04</span>
+          </div>
+          <h3>입지·교통·주차</h3>
+          <ul>
+            <li>역·버스 정류장 도보 거리</li>
+            <li>진입로 폭과 실제 주차 가능 대수</li>
+            <li>소음·혐오시설·주변 환경</li>
+          </ul>
+        </article>
+
+        <article class="check-card" data-reveal>
+          <div class="check-head">
+            <span class="check-badge"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <span class="check-num">POINT 05</span>
+          </div>
+          <h3>주변 시세·임대 수요</h3>
+          <ul>
+            <li>인근 실거래가·매매 호가</li>
+            <li>중개사무소 탐문 내용</li>
+            <li>전세·월세 회전 가능성</li>
+          </ul>
+        </article>
+
+        <article class="check-card" data-reveal>
+          <div class="check-head">
+            <span class="check-badge"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span>
+            <span class="check-num">POINT 06</span>
+          </div>
+          <h3>권리·물리적 위험요소</h3>
+          <ul>
+            <li>유치권 표시·점유 흔적</li>
+            <li>무단 증축, 도로 접면(맹지)</li>
+            <li>분묘·법정지상권 단서</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 진행 절차 ============================ -->
+  <section class="section" id="process" aria-labelledby="processTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How It Works</span>
+        <h2 class="section-title" id="processTitle">의뢰부터 리포트까지, 4단계</h2>
+        <p class="section-lead">매각기일에서 역산해 일정을 잡습니다. 사건번호만 있으면 시작되고, 서류 검토부터 현장 방문까지 대표 공인중개사가 직접 맡습니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step current" data-reveal>
+          <span class="step-dot">01</span>
+          <div>
+            <h3>사건번호 접수</h3>
+            <p>법원과 사건번호, 물건 소재지만 알려주시면 됩니다. 접수와 동시에 대표 공인중개사가 매각물건명세서·등기부등본을 먼저 검토합니다.</p>
+            <span class="step-tag">5분 소요</span>
+          </div>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-dot">02</span>
+          <div>
+            <h3>권리·시세 검토 후 비용 확정</h3>
+            <p>권리관계와 주변 시세를 먼저 확인하고, 이동거리·면적·물건 종류를 반영해 방문 가능일과 확정 금액을 안내드립니다. 확인 후 진행합니다.</p>
+            <span class="step-tag">당일 회신</span>
+          </div>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-dot">03</span>
+          <div>
+            <h3>공인중개사 현장 방문·탐문</h3>
+            <p>대표가 직접 방문해 외관·공용부·주변을 촬영하고, 관리사무소·이웃·인근 중개사무소에 탐문합니다. 점유 상황과 하자는 그 자리에서 판단합니다.</p>
+            <span class="step-tag">약 40~60분</span>
+          </div>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-dot">04</span>
+          <div>
+            <h3>분석 리포트 전달</h3>
+            <p>사진과 6대 체크리스트에 권리·시세 분석과 적정 입찰가 참고 의견을 더해 문자·카카오톡·이메일로 보내드립니다.</p>
+            <span class="step-tag">당일·익일</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================ 요금 ============================ -->
+  <section class="section section--soft" id="pricing" aria-labelledby="pricingTitle">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Pricing</span>
+        <h2 class="section-title" id="pricingTitle">투명한 요금 안내</h2>
+        <p class="section-lead">방문 전에 확정 금액을 안내드리고, 현장에서 추가 요금을 청구하지 않습니다.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="price-card featured">
+          <div class="price-top">
+            <div>
+              <h3 class="price-name">기본 임장</h3>
+              <p class="price-for">아파트 · 빌라 · 오피스텔</p>
+            </div>
+          </div>
+          <p class="price-amount">15<span class="unit">만원~</span></p>
+          <p class="price-cond">1건 · 1회 방문 기준 / 관할 시·군 내</p>
+          <ul class="price-features">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 대표 공인중개사 직접 방문</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 외관·공용부·주변 사진 20~30장</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 6대 항목 체크리스트</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 관리사무소 미납 확인(가능 범위)</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 당일·익일 리포트 전달</li>
+          </ul>
+          <a class="btn btn-navy btn-block" href="#request">이 상품으로 의뢰하기</a>
+        </article>
+
+        <article class="price-card">
+          <div class="price-top">
+            <div>
+              <h3 class="price-name">특수 물건 임장</h3>
+              <p class="price-for">상가 · 토지 · 농가 · 숙박(펜션)</p>
+            </div>
+          </div>
+          <p class="price-amount">25<span class="unit">만원~</span></p>
+          <p class="price-cond">면적·구조·이동거리에 따라 협의</p>
+          <ul class="price-features">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 기본 임장 항목 모두 포함</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 토지 경계·도로 접면·진입로 확인</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 인근 시세·임대 수요 탐문</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 권리관계·등기부 검토 의견</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 전경·드론 촬영은 협의</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#request">상담 후 견적 받기</a>
+        </article>
+
+        <article class="price-card">
+          <div class="price-top">
+            <div>
+              <h3 class="price-name">긴급 당일 임장</h3>
+              <p class="price-for">매각기일이 임박한 물건</p>
+            </div>
+          </div>
+          <p class="price-amount">30<span class="unit">만원~</span></p>
+          <p class="price-cond">당일 요청 · 이동시간 추가 시</p>
+          <ul class="price-features">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 일정 우선 배정</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 방문 당일 리포트 전달</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 유선 1차 브리핑</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 매각기일 역산 일정 조율</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="tel:01032031347" data-site="phoneHref">전화로 긴급 의뢰</a>
+        </article>
+      </div>
+
+      <div class="price-note">
+        <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p>
+          <b>표시된 금액은 기준 요금이며, 물건 위치·규모·특수성에 따라 사전 안내 후 확정합니다.</b>
+          방문 전에 확정 금액을 안내드리고, 현장에서 추가 요금을 청구하지 않습니다.
+          통행료·주차비 등 실비가 발생하는 경우에도 사전에 협의합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 샘플 리포트 ============================ -->
+  <section class="section" id="report" aria-labelledby="reportTitle">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Sample Report</span>
+        <h2 class="section-title" id="reportTitle">이런 리포트를 받아보시게 됩니다</h2>
+        <p class="section-lead">아래는 실제 전달 형태를 보여드리기 위한 <strong>모의 샘플</strong>입니다. 버튼을 눌러 펼쳐보세요.</p>
+      </div>
+
+      <div class="report-shell" id="reportCard">
+        <div class="report-top">
+          <div>
+            <span class="r-kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-doc"/></svg> 현장 임장 리포트 · 샘플</span>
+            <h3>포항시 북구 흥해읍 소재 아파트 101동 1203호 <span style="font-weight:600;opacity:.75;font-size:.85em">(예시 물건)</span></h3>
+            <div class="report-meta">
+              <span>사건번호 <b>2025타경 00000</b></span>
+              <span>법원 <b>대구지방법원 포항지원</b></span>
+              <span>감정가 <b>2억 8,000만원</b></span>
+              <span>매각기일 <b>2026. 00. 00.</b></span>
+            </div>
+          </div>
+          <div class="report-stamp" aria-hidden="true">
+            <b>6 / 6</b>
+            <span>CHECK COMPLETE</span>
+          </div>
+        </div>
+
+        <button class="report-toggle" id="reportToggle" type="button" aria-expanded="false" aria-controls="reportBody">
+          <span class="t-left">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-zoom"/></svg>
+            <span class="t-label">샘플 리포트 펼쳐보기</span>
+          </span>
+          <svg class="ic t-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+
+        <div class="report-body" id="reportBody">
+          <div class="report-inner">
+
+            <!-- 1. 현장 요약 -->
+            <div class="r-block">
+              <h4><span class="n">1</span> 현장 요약</h4>
+              <table class="kv">
+                <tbody>
+                  <tr><th>방문일시</th><td>2025. 12. 00.(모의) 14:20 ~ 15:05 (약 45분)</td></tr>
+                  <tr><th>임장 담당</th><td>대표 공인중개사(법원 매수신청대리인 등록) · 사진 촬영·탐문·권리 확인</td></tr>
+                  <tr><th>날씨</th><td>맑음 / 전일 강우 없음 (누수 흔적 확인에 유리)</td></tr>
+                  <tr><th>물건 형태</th><td>아파트 15층 중 12층, 전용 84㎡, 남향</td></tr>
+                </tbody>
+              </table>
+              <p class="r-lead">
+                <b>세 줄 요약</b> — ① 외관과 공용부에서 구조적 하자는 확인되지 않았습니다.
+                ② 해당 세대는 공실로 보이나 현관 앞 우편물이 적체되어 있어 확인이 필요합니다.
+                ③ 관리사무소 확인 결과 관리비 약 <b>00만원</b>이 미납 상태입니다.
+              </p>
+            </div>
+
+            <!-- 2. 체크리스트 -->
+            <div class="r-block">
+              <h4><span class="n">2</span> 6대 항목 체크 결과</h4>
+              <div class="table-wrap">
+                <table class="check-table">
+                  <thead>
+                    <tr><th scope="col">점검 항목</th><th scope="col">확인 내용</th><th scope="col">판정</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>건물 외관·하자</td>
+                      <td>외벽 균열 경미, 창호·샷시 정상. 복도 도배 일부 벗겨짐(공용부).</td>
+                      <td><span class="pill ok">양호</span></td>
+                    </tr>
+                    <tr>
+                      <td>점유·거주 흔적</td>
+                      <td>현관 우편물 적체, 전기 계량기 정지. 공실로 추정되나 소유자 확인 필요.</td>
+                      <td><span class="pill warn">확인 필요</span></td>
+                    </tr>
+                    <tr>
+                      <td>미납 관리비·공과금</td>
+                      <td>관리사무소 확인: 관리비 약 00만원 미납(열람 가능 범위). 수도·전기 별도 확인 필요.</td>
+                      <td><span class="pill warn">확인 필요</span></td>
+                    </tr>
+                    <tr>
+                      <td>입지·교통·주차</td>
+                      <td>버스 정류장 도보 4분, 단지 내 지상 주차 가능, 진입로 폭 양호.</td>
+                      <td><span class="pill ok">양호</span></td>
+                    </tr>
+                    <tr>
+                      <td>주변 시세·임대 수요</td>
+                      <td>인근 중개 3곳 탐문: 매매 호가 2억 6,000~2억 8,000만원, 전세 수요 보통.</td>
+                      <td><span class="pill ok">양호</span></td>
+                    </tr>
+                    <tr>
+                      <td>권리·물리적 위험</td>
+                      <td>유치권 표시 없음. 발코니 확장 흔적 확인 → 위반건축물 열람 권장.</td>
+                      <td><span class="pill bad">주의</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3. 사진 -->
+            <div class="r-block">
+              <h4><span class="n">3</span> 현장 사진 (샘플 이미지)</h4>
+              <div class="photo-grid">
+                <figure class="photo"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><figcaption>정면 외관</figcaption></figure>
+                <figure class="photo"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><figcaption>단지 진입로</figcaption></figure>
+                <figure class="photo"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><figcaption>주차장</figcaption></figure>
+                <figure class="photo"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><figcaption>현관·우편함</figcaption></figure>
+                <figure class="photo"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><figcaption>주변 상가</figcaption></figure>
+                <figure class="photo"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><figcaption>도로 접면</figcaption></figure>
+              </div>
+            </div>
+
+            <!-- 4. 참고 메모 -->
+            <div class="r-block">
+              <h4><span class="n">4</span> 적정 입찰 참고 메모</h4>
+              <div class="memo">
+                <div class="memo-price">
+                  <div>감정가<strong>2억 8,000만원</strong></div>
+                  <div>최저매각가(1회 유찰 가정)<strong>2억 2,400만원</strong></div>
+                  <div>예상 실질 취득 원가<strong>약 2억 3,000만원</strong></div>
+                </div>
+                <p>
+                  주변 매매 호가(2억 6,000~2억 8,000만원)와 비교하면 시세 대비 <b>10~15% 낮은 수준</b>으로 계산됩니다.
+                  명도 비용 200~300만원, 미납 관리비 00만원, 취득세·등기 비용을 함께 반영한 수치입니다.
+                  다만 <b>발코니 확장 부분의 위반건축물 등재 여부</b>와 <b>관리비 미납액의 인수 범위</b>는
+                  등기부등본·매각물건명세서로 반드시 재확인하시기 바랍니다.
+                </p>
+              </div>
+              <div class="report-disclaimer">
+                <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
+                <p>
+                  본 리포트는 현장에서 확인한 사실과 <b>공인중개사의 참고 의견</b>입니다.
+                  권리관계는 등기부등본·매각물건명세서로 다시 확인하시고, 법률 판단은 변호사 등 전문가와 상의하세요.
+                  위 금액과 사건 정보는 형식을 보여드리기 위한 모의 수치입니다.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 의뢰 폼 ============================ -->
+  <section class="section section--soft" id="request" aria-labelledby="requestTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Request</span>
+        <h2 class="section-title" id="requestTitle">임장 의뢰 접수</h2>
+        <p class="section-lead">
+          아래 내용을 적으면 접수 내용이 정리됩니다. 이 페이지는 서버로 전송하지 않으므로,
+          정리된 내용을 <strong>복사해 문자·카카오톡으로 보내주시면</strong> 접수가 완료됩니다.
+        </p>
+      </div>
+
+      <div class="request-wrap">
+        <div class="form-card">
+          <!-- 입력 폼 -->
+          <form id="requestForm" novalidate>
+            <div class="form-head">
+              <h3>의뢰 정보를 알려주세요</h3>
+              <p><span class="req">*</span> 표시는 필수 입력입니다.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="field" id="wrap-caseNo">
+                <label for="fCaseNo">사건번호 <span class="req">*</span></label>
+                <input type="text" id="fCaseNo" name="caseNo" placeholder="예: 2025타경 12345" autocomplete="off" inputmode="text">
+                <span class="field-err" id="err-caseNo">사건번호를 입력해 주세요.</span>
+              </div>
+
+              <div class="field" id="wrap-court">
+                <label for="fCourt">법원</label>
+                <input type="text" id="fCourt" name="court" placeholder="예: 대구지방법원 포항지원" autocomplete="off">
+              </div>
+
+              <div class="field full" id="wrap-address">
+                <label for="fAddress">물건 소재지 <span class="req">*</span></label>
+                <input type="text" id="fAddress" name="address" placeholder="예: 경북 포항시 북구 흥해읍 소재 아파트 101동 1203호" autocomplete="off">
+                <span class="field-err" id="err-address">물건 소재지를 입력해 주세요.</span>
+              </div>
+
+              <div class="field" id="wrap-type">
+                <label for="fType">물건 종류 <span class="req">*</span></label>
+                <select id="fType" name="type">
+                  <option value="">선택해 주세요</option>
+                  <option>아파트·빌라·오피스텔</option>
+                  <option>단독·다가구·다세대</option>
+                  <option>상가·근린생활시설</option>
+                  <option>토지·농지·임야</option>
+                  <option>숙박·펜션·숙박겸용</option>
+                  <option>공장·창고·기타</option>
+                </select>
+                <span class="field-err" id="err-type">물건 종류를 선택해 주세요.</span>
+              </div>
+
+              <div class="field" id="wrap-date">
+                <label for="fDate">매각기일 <span class="req">*</span></label>
+                <input type="date" id="fDate" name="date">
+                <span class="field-err" id="err-date">매각기일을 선택해 주세요.</span>
+              </div>
+
+              <div class="field" id="wrap-name">
+                <label for="fName">의뢰인 성함</label>
+                <input type="text" id="fName" name="name" placeholder="예: 홍길동" autocomplete="name">
+              </div>
+
+              <div class="field" id="wrap-phone">
+                <label for="fPhone">연락처 <span class="req">*</span></label>
+                <input type="tel" id="fPhone" name="phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
+                <span class="field-err" id="err-phone">연락 가능한 전화번호를 입력해 주세요.</span>
+              </div>
+
+              <div class="field full" id="wrap-memo">
+                <label for="fMemo">중점 확인 요청사항</label>
+                <textarea id="fMemo" name="memo" placeholder="예: 실제 거주 여부와 명도 난이도, 관리비 미납액, 옆 호수 소음 여부를 중점적으로 봐주세요."></textarea>
+                <span class="field-hint">궁금한 점을 자유롭게 적어주시면 리포트에 반영합니다.</span>
+              </div>
+            </div>
+
+            <div class="form-foot">
+              <label class="form-consent" for="fAgree">
+                <input type="checkbox" id="fAgree">
+                <span>입력한 내용을 <b>문자·카카오톡으로 전송</b>해 접수하는 것에 동의합니다. 이 페이지는 입력 내용을 서버에 저장하지 않습니다.</span>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  <svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg>
+                  접수 내용 정리하기
+                </button>
+                <button type="reset" class="btn btn-outline" id="btnReset">입력 초기화</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- 접수 결과 -->
+          <div class="receipt" id="receipt" role="region" aria-live="polite">
+            <div class="receipt-head">
+              <span class="receipt-badge">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg>
+                접수 내용이 정리되었습니다
+              </span>
+              <h3>임장 의뢰 접수증</h3>
+              <p class="receipt-no">접수번호 <strong id="receiptNo">-</strong></p>
+            </div>
+
+            <dl class="receipt-list" id="receiptList"></dl>
+
+            <div class="receipt-actions">
+              <button type="button" class="btn btn-navy" id="btnCopy">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#i-copy"/></svg>
+                내용 복사
+              </button>
+              <button type="button" class="btn btn-outline" id="btnSave">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg>
+                텍스트 저장
+              </button>
+              <a class="btn btn-primary span2" id="btnSms" href="sms:01032031347">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#i-message"/></svg>
+                문자로 보내기
+              </a>
+              <button type="button" class="btn btn-outline span2" id="btnEdit">내용 수정하기</button>
+            </div>
+
+            <p class="receipt-note">
+              <b>안내</b> — 이 페이지는 서버로 전송하지 않습니다. 위 <b>내용 복사</b> 후 문자·카카오톡으로 보내주시거나,
+              <b>문자로 보내기</b>를 눌러 전송해 주세요. 접수 확인 후 방문 가능일과 확정 요금을 회신드립니다.
+            </p>
+          </div>
+
+          <noscript>
+            <p style="margin-top:18px;padding:14px;border:1px solid #E3E8EC;border-radius:9px;background:#FAFBFC;font-size:.88rem">
+              현재 브라우저에서 자바스크립트가 꺼져 있어 접수 내용 정리가 동작하지 않습니다.
+              <a href="tel:01032031347" data-site="phoneHref" style="color:#0F2537;font-weight:700;text-decoration:underline">010-3203-1347</a>로 전화 주시면 바로 접수해 드립니다.
+            </p>
+          </noscript>
+        </div>
+
+        <!-- 우측 안내 -->
+        <aside class="side-card" aria-label="접수 안내">
+          <h3>접수 후 이렇게 진행됩니다</h3>
+          <ol class="side-steps">
+            <li><span class="n">1</span><span><b>접수 확인</b><span>보내주신 사건번호로 매각기일·물건 정보를 확인합니다.</span></span></li>
+            <li><span class="n">2</span><span><b>일정·요금 회신</b><span>방문 가능일과 확정 금액을 문자로 안내드립니다.</span></span></li>
+            <li><span class="n">3</span><span><b>현장 방문</b><span>확정된 일정에 임장을 진행합니다.</span></span></li>
+            <li><span class="n">4</span><span><b>리포트 전달</b><span>사진·체크리스트·참고 메모를 보내드립니다.</span></span></li>
+          </ol>
+
+          <div class="side-contact">
+            <p class="s-label">전화 상담</p>
+            <a class="phone" href="tel:01032031347" data-site="phoneHref">
+              <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+              <span data-site="phone">010-3203-1347</span>
+            </a>
+            <p class="s-hours" data-site="hours">상담 09:00 ~ 21:00 (일·공휴일 협의)</p>
+          </div>
+
+          <ul class="side-list">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 매각기일 3일 전까지 의뢰 권장</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 원거리·도서 지역은 일정 협의</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 방문 전 확정 금액 안내</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 사진 원본 제공 가능</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="section-title" id="faqTitle">자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>전국 어디든 임장이 가능한가요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            기본적으로 협의 가능한 지역을 안내드립니다. 가까운 지역은 당일~2일 내 방문이 가능하며,
+            먼 지역은 일정과 이동비를 함께 협의해 진행합니다. 접수 시 소재지를 알려주시면 가능 여부를 먼저 회신드립니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>매각기일 하루 전에도 의뢰할 수 있나요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            가능한 범위에서 우선 배정해 드립니다. 다만 당일 요청은 이동시간에 따라 어려울 수 있으니,
+            <b>전화로 먼저 확인</b>해 주시면 가장 빠른 일정을 안내드립니다. 여유가 있다면 매각기일 3일 전까지 의뢰하시는 것을 권합니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>리포트는 어떤 형식으로 받나요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            현장 사진, 6대 항목 체크리스트(양호·확인 필요·주의 판정), 현장 요약과 참고 메모에
+            <b>권리·시세 분석과 적정 입찰가 참고 의견</b>을 더해 전달합니다.
+            문자 요약본과 함께 이미지 또는 PDF 형태로 보내드리며, 필요하시면 사진 원본도 드립니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>임장은 누가 가나요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            접수하신 모든 물건을 <b>대표 공인중개사가 직접 방문</b>합니다. 아르바이트나 외주 스태프에게 넘기지 않습니다.
+            현장을 보는 사람이 곧 권리와 시세를 판단하는 사람이어야 한다고 생각하기 때문입니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>공인중개사·법원 등록 여부를 확인할 수 있나요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            네. 푸터에 <b>중개사무소 등록번호</b>와 <b>법원 매수신청대리인 등록번호</b>를 표기하고 있으며,
+            상담 시 등록번호로 직접 조회하셔도 됩니다. 요청하시면 공인중개사 자격증과 등록증 사본도 보내드립니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>입찰이나 명도, 법률 상담도 해주나요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            현업 공인중개사이자 법원 등록 매수신청대리인으로서 <b>권리분석과 적정 입찰가 의견, 입찰 서류 준비·매수신청 대리</b>까지 도와드립니다.
+            명도는 점유자와의 협의·이사 조율까지 실무로 지원합니다.
+            다만 소송·강제집행처럼 법원 절차가 필요한 부분은 변호사·법무사·집행관의 영역이므로 그쪽으로 안내드립니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>비용은 언제, 어떻게 결제하나요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            방문 전 견적을 확정한 뒤 안내드린 계좌로 결제합니다. 현장에서 추가 요금을 청구하지 않으며,
+            통행료·주차비 등 실비가 발생하는 경우에도 미리 협의합니다.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CTA 밴드 ============================ -->
+  <section class="cta-band" aria-labelledby="ctaTitle">
+    <div class="container cta-band-inner">
+      <div>
+        <h2 id="ctaTitle">매각기일이 다가온다면, 지금 확인하세요</h2>
+        <p>사건번호 하나면 충분합니다. 대표 공인중개사가 직접 방문하고, 방문 가능일과 확정 요금을 먼저 안내드립니다.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="#request">임장 의뢰하기</a>
+        <a class="btn btn-ghost" href="tel:01032031347" data-site="phoneHref">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-phone"/></svg>
+          전화 상담
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ 푸터 ============================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span class="brand-text">
+            <span class="brand-name" data-site="brand">더현장 경매임장센터</span>
+            <span class="brand-sub">AUCTION FIELD INSPECTION</span>
+          </span>
+        </a>
+        <p class="footer-tagline">
+          현업 공인중개사이자 법원 등록 매수신청대리인이 직접 방문하는 경매·공매 임장대행 서비스입니다.
+          10년 넘는 실전 경험으로 확인한 사실과 분석을 정직하게 전달합니다.
+        </p>
+        <a class="footer-phone" href="tel:01032031347" data-site="phoneHref">
+          <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span data-site="phone">010-3203-1347</span>
+        </a>
+        <p class="footer-hours" data-site="hours">상담 09:00 ~ 21:00 (일·공휴일 협의)</p>
+      </div>
+
+      <nav class="footer-col" aria-label="푸터 메뉴">
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="#expert">전문성·자격</a></li>
+          <li><a href="#why">서비스 소개</a></li>
+          <li><a href="#check">6대 점검 항목</a></li>
+          <li><a href="#process">진행 절차</a></li>
+          <li><a href="#pricing">요금 안내</a></li>
+          <li><a href="#report">샘플 리포트</a></li>
+          <li><a href="#request">임장 의뢰</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h4>사업자 · 등록 정보</h4>
+        <ul class="footer-info">
+          <li><span class="k">상호</span><b data-site="brand">더현장 경매임장센터</b></li>
+          <li><span class="k">운영 중개사무소</span><b>스마트팜공인중개사사무소</b></li>
+          <li><span class="k">대표</span><b>박상준</b> (공인중개사)</li>
+          <li><span class="k">중개사무소 등록번호</span><b>제47113-2025-00056호</b> (포항시북구청)</li>
+          <li><span class="k">법원 매수신청대리인</span><b>제12-24-9호</b> (대구지방법원)</li>
+          <li><span class="k">연락처</span><b data-site="phone">010-3203-1347</b></li>
+        </ul>
+        <p class="footer-notice">
+          <strong>공인중개사가 직접 수행하는 경매 임장·권리분석·시세 자문 서비스입니다.</strong>
+          권리관계는 등기부등본·매각물건명세서로 재확인하시고, 법률 대리·소송 대리는 변호사 등 전문가 영역입니다.
+          현장 확인 결과는 방문 시점의 사실이며, 그 이후 상황이 달라질 수 있습니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> <span data-site="brand">더현장 경매임장센터</span>. All rights reserved.</span>
+      <span>샘플 리포트의 사건·금액 정보는 형식을 보여드리기 위한 예시입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 모바일 고정 상담바 -->
+<div class="mobile-bar" role="complementary" aria-label="빠른 상담">
+  <a class="btn btn-outline" href="tel:01032031347" data-site="phoneHref">
+    <svg class="ic ic-sm" aria-hidden="true"><use href="#i-phone"/></svg>
+    전화 상담
+  </a>
+  <a class="btn btn-primary" href="#request">임장 의뢰하기</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 1. 상단 설정값 반영 ---------- */
+  var DEFAULTS = {
+    brand: "더현장 경매임장센터",
+    phone: "010-3203-1347",
+    hours: "상담 09:00 ~ 21:00 (일·공휴일 협의)",
+    email: ""
+  };
+  var SITE = Object.assign({}, DEFAULTS, window.SITE_CONFIG || {});
+  var phoneDigits = String(SITE.phone || "").replace(/[^0-9+]/g, "");
+
+  function applySite() {
+    var nodes = document.querySelectorAll("[data-site]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var key = el.getAttribute("data-site");
+      if (key === "phoneHref") { el.setAttribute("href", "tel:" + phoneDigits); continue; }
+      if (el.tagName === "A" && key === "smsHref") { el.setAttribute("href", "sms:" + phoneDigits); continue; }
+      if (SITE[key]) { el.textContent = SITE[key]; }
+    }
+    document.title = SITE.brand + " | 공인중개사 직접 임장 · 법원경매 임장대행";
+  }
+  applySite();
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) { yearEl.textContent = String(new Date().getFullYear()); }
+
+  /* ---------- 2. 헤더 스크롤 상태 ---------- */
+  var header = document.getElementById("siteHeader");
+  function onScroll() {
+    if (!header) { return; }
+    if (window.scrollY > 8) { header.classList.add("is-scrolled"); }
+    else { header.classList.remove("is-scrolled"); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 3. 모바일 메뉴 ---------- */
+  var navToggle = document.getElementById("navToggle");
+  var siteNav = document.getElementById("siteNav");
+  if (navToggle && siteNav) {
+    navToggle.addEventListener("click", function () {
+      var open = document.body.classList.toggle("nav-open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    });
+    siteNav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        document.body.classList.remove("nav-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("nav-open")) {
+        document.body.classList.remove("nav-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---------- 4. 샘플 리포트 펼치기 ---------- */
+  var reportCard = document.getElementById("reportCard");
+  var reportToggle = document.getElementById("reportToggle");
+  var reportLabel = reportToggle ? reportToggle.querySelector(".t-label") : null;
+
+  function setReport(open) {
+    if (!reportCard || !reportToggle) { return; }
+    reportCard.classList.toggle("is-open", open);
+    reportToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (reportLabel) { reportLabel.textContent = open ? "샘플 리포트 접기" : "샘플 리포트 펼쳐보기"; }
+  }
+  if (reportToggle) {
+    reportToggle.addEventListener("click", function () {
+      setReport(!reportCard.classList.contains("is-open"));
+    });
+  }
+  var heroSample = document.getElementById("heroSample");
+  if (heroSample) {
+    heroSample.addEventListener("click", function () {
+      setReport(true);
+      var target = document.getElementById("report");
+      if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+  }
+
+  /* ---------- 5. 의뢰 폼 ---------- */
+  var form = document.getElementById("requestForm");
+  var receipt = document.getElementById("receipt");
+  var receiptList = document.getElementById("receiptList");
+  var receiptNoEl = document.getElementById("receiptNo");
+  var btnCopy = document.getElementById("btnCopy");
+  var btnSave = document.getElementById("btnSave");
+  var btnEdit = document.getElementById("btnEdit");
+  var btnSms = document.getElementById("btnSms");
+  var btnReset = document.getElementById("btnReset");
+  var lastRecord = "";
+  var lastName = "";
+
+  var FIELDS = ["caseNo", "court", "address", "type", "date", "name", "phone", "memo"];
+  var EL = {};
+  FIELDS.forEach(function (f) {
+    EL[f] = document.getElementById("f" + f.charAt(0).toUpperCase() + f.slice(1));
+  });
+
+  function wrapOf(f) { return document.getElementById("wrap-" + f); }
+  function errOf(f) { return document.getElementById("err-" + f); }
+
+  function clearErr(f) {
+    var w = wrapOf(f);
+    if (w) { w.classList.remove("has-error"); }
+  }
+  function setErr(f, msg) {
+    var w = wrapOf(f);
+    var e = errOf(f);
+    if (w) { w.classList.add("has-error"); }
+    if (e && msg) { e.textContent = msg; }
+  }
+  function val(f) {
+    var el = EL[f];
+    return el ? String(el.value || "").trim() : "";
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function makeNo() {
+    var d = new Date();
+    var stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    var rnd = String(Math.floor(Math.random() * 9000) + 1000);
+    return "IM-" + stamp + "-" + rnd;
+  }
+  function dday(str) {
+    if (!str) { return ""; }
+    var t = new Date(str + "T00:00:00");
+    if (isNaN(t.getTime())) { return ""; }
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    var diff = Math.round((t.getTime() - now.getTime()) / 86400000);
+    if (diff > 0) { return "D-" + diff; }
+    if (diff === 0) { return "D-DAY"; }
+    return "D+" + Math.abs(diff);
+  }
+  function kDate(str) {
+    if (!str) { return ""; }
+    var t = new Date(str + "T00:00:00");
+    if (isNaN(t.getTime())) { return str; }
+    return t.getFullYear() + ". " + pad(t.getMonth() + 1) + ". " + pad(t.getDate()) + ".";
+  }
+  function nowText() {
+    var d = new Date();
+    return d.getFullYear() + ". " + pad(d.getMonth() + 1) + ". " + pad(d.getDate()) +
+      " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  function validate() {
+    var ok = true;
+    FIELDS.forEach(clearErr);
+
+    if (!val("caseNo")) { setErr("caseNo", "사건번호를 입력해 주세요."); ok = false; }
+    if (!val("address")) { setErr("address", "물건 소재지를 입력해 주세요."); ok = false; }
+    if (!val("type")) { setErr("type", "물건 종류를 선택해 주세요."); ok = false; }
+    if (!val("date")) { setErr("date", "매각기일을 선택해 주세요."); ok = false; }
+
+    var p = val("phone").replace(/[^0-9]/g, "");
+    if (!p) { setErr("phone", "연락 가능한 전화번호를 입력해 주세요."); ok = false; }
+    else if (p.length < 9 || p.length > 11) { setErr("phone", "전화번호 형식을 확인해 주세요. (예: 010-1234-5678)"); ok = false; }
+
+    if (!ok) {
+      var firstBad = document.querySelector(".field.has-error input, .field.has-error select, .field.has-error textarea");
+      if (firstBad) { firstBad.focus(); }
+    }
+    return ok;
+  }
+
+  function buildRecord(no) {
+    var dd = dday(val("date"));
+    var lines = [
+      "[임장 의뢰 접수]",
+      "접수번호: " + no,
+      "사건번호: " + val("caseNo"),
+      "법원: " + (val("court") || "미기재"),
+      "물건 소재지: " + val("address"),
+      "물건 종류: " + val("type"),
+      "매각기일: " + kDate(val("date")) + (dd ? " (" + dd + ")" : ""),
+      "의뢰인: " + (val("name") || "미기재"),
+      "연락처: " + val("phone"),
+      "중점 확인 요청: " + (val("memo") || "없음"),
+      "접수일시: " + nowText()
+    ];
+    return lines.join("\n");
+  }
+
+  function renderReceipt(no) {
+    var dd = dday(val("date"));
+    var rows = [
+      ["사건번호", val("caseNo")],
+      ["법원", val("court") || "미기재"],
+      ["물건 소재지", val("address")],
+      ["물건 종류", val("type")],
+      ["매각기일", kDate(val("date")) + (dd ? "  (" + dd + ")" : "")],
+      ["의뢰인", (val("name") || "미기재")],
+      ["연락처", val("phone")],
+      ["중점 확인 요청", val("memo") || "없음"],
+      ["접수일시", nowText()]
+    ];
+    receiptList.innerHTML = "";
+    rows.forEach(function (r) {
+      var dt = document.createElement("dt");
+      dt.textContent = r[0];
+      var d = document.createElement("dd");
+      d.textContent = r[1];
+      receiptList.appendChild(dt);
+      receiptList.appendChild(d);
+    });
+    receiptNoEl.textContent = no;
+  }
+
+  function submitHandler(e) {
+    e.preventDefault();
+    if (!validate()) { return; }
+
+    var no = makeNo();
+    lastName = no;
+    lastRecord = buildRecord(no);
+    renderReceipt(no);
+
+    form.style.display = "none";
+    receipt.classList.add("is-active");
+
+    if (btnSms) {
+      // 문자 앱 본문 자동 입력 (모바일에서 동작, PC에서는 문자 앱이 열림)
+      btnSms.setAttribute("href", "sms:" + phoneDigits + "?body=" + encodeURIComponent(lastRecord));
+    }
+
+    var top = document.getElementById("request");
+    if (top) { top.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+  if (form) { form.addEventListener("submit", submitHandler); }
+
+  // 입력 시 오류 표시 해제
+  FIELDS.forEach(function (f) {
+    var el = EL[f];
+    if (!el) { return; }
+    var evt = (el.tagName === "SELECT" || el.type === "date") ? "change" : "input";
+    el.addEventListener(evt, function () { clearErr(f); });
+  });
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  function flash(btn, msg) {
+    if (!btn) { return; }
+    var old = btn.innerHTML;
+    btn.classList.add("copy-done");
+    btn.textContent = msg;
+    window.setTimeout(function () {
+      btn.classList.remove("copy-done");
+      btn.innerHTML = old;
+    }, 1800);
+  }
+
+  if (btnCopy) {
+    btnCopy.addEventListener("click", function () {
+      copyText(lastRecord, function (ok) {
+        flash(btnCopy, ok ? "복사되었습니다" : "복사 실패 — 길게 눌러 선택");
+      });
+    });
+  }
+
+  if (btnSave) {
+    btnSave.addEventListener("click", function () {
+      try {
+        var blob = new Blob(["\uFEFF" + lastRecord], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "임장의뢰_" + (lastName || "접수") + ".txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+      } catch (err) {
+        alert("저장에 실패했습니다. '내용 복사'를 이용해 주세요.");
+      }
+    });
+  }
+
+  if (btnEdit) {
+    btnEdit.addEventListener("click", function () {
+      receipt.classList.remove("is-active");
+      form.style.display = "";
+      var caseInput = document.getElementById("fCaseNo");
+      if (caseInput) { caseInput.focus(); }
+      var top = document.getElementById("request");
+      if (top) { top.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+  }
+
+  if (btnReset && form) {
+    btnReset.addEventListener("click", function () {
+      FIELDS.forEach(clearErr);
+    });
+  }
+
+  /* ---------- 6. 등장 애니메이션 ---------- */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    var targets = document.querySelectorAll("[data-reveal]");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    for (var k = 0; k < targets.length; k++) {
+      targets[k].classList.add("reveal");
+      io.observe(targets[k]);
+    }
+    // 안전장치: 잠시 뒤 모든 항목을 표시 (스크롤 없이 캡처·인쇄해도 내용이 보이도록)
+    window.setTimeout(function () {
+      for (var j = 0; j < targets.length; j++) {
+        targets[j].classList.add("is-in");
+      }
+    }, 2500);
+  }
+
+})();
+</script>
+</body>
+</html>
