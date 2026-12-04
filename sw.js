@@ -5,7 +5,7 @@
    · 전략: 페이지(HTML)는 네트워크 우선 → 실패하면 캐시, 그 밖의 파일은 캐시 우선
    · 배포 후 내용을 바꾸면 CACHE_VERSION 숫자를 올려 주세요.
    ============================================================ */
-const CACHE_VERSION = 'thehyunjang-v2';
+const CACHE_VERSION = 'thehyunjang-v3';
 const CACHE_NAME = CACHE_VERSION;
 
 /* 미리 저장할 파일 (설치 시) — 하나가 실패해도 설치는 계속 진행 */
@@ -19,6 +19,7 @@ const PRECACHE = [
   './icon-512-maskable.png',
   './apple-touch-icon.png',
   './og-image.png',
+  './sample-report.pdf',
   './img-growth-landmark.jpg',
   './img-rebuild-value.jpg',
   './img-analysis-rise.jpg',

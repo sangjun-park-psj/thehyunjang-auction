@@ -482,6 +482,67 @@ body.nav-open .nav-toggle .ic-close{display:block}
 .price-note b{color:var(--navy)}
 
 /* ==========================================================
+   9-B. 샘플 리포트 PDF · 매수신청대리(대리입찰)
+   ========================================================== */
+.report-pdf{
+  display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;
+  background:linear-gradient(100deg,#0F2537 0%,#16324A 62%,#1B3B55 100%);
+  border-radius:16px;padding:22px clamp(20px,3vw,28px);margin-bottom:20px;
+  box-shadow:0 18px 44px rgba(15,37,55,.18);
+}
+.report-pdf .rp-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:.66rem;font-weight:800;letter-spacing:.14em;
+  color:var(--gold-soft);
+}
+.report-pdf .rp-kicker .ic{width:14px;height:14px}
+.report-pdf b.rp-title{display:block;margin-top:8px;font-size:1.06rem;font-weight:800;color:#fff;letter-spacing:-.025em;line-height:1.4}
+.report-pdf p{margin-top:6px;font-size:.84rem;color:rgba(255,255,255,.66);line-height:1.6}
+.report-pdf .rp-actions{display:flex;flex-wrap:wrap;gap:10px;flex:none}
+.report-pdf > div:first-child{flex:1 1 420px;min-width:0}
+.report-pdf .btn{padding:13px 22px}
+
+.agency{position:relative;overflow:hidden;background:var(--navy);color:#fff}
+.agency::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(90% 120% at 100% 0%, rgba(200,155,60,.24) 0%, rgba(200,155,60,0) 58%);
+}
+.agency > .container{position:relative}
+.agency .eyebrow{color:var(--gold-soft)}
+.agency .section-title{color:#fff}
+.agency .section-lead{color:rgba(255,255,255,.72)}
+.agency .section-lead strong{color:#fff}
+.agency-badge{
+  display:flex;width:fit-content;align-items:center;gap:8px;margin:0 auto 16px;
+  border:1px solid rgba(228,198,127,.45);border-radius:999px;padding:6px 14px;
+  font-size:.74rem;font-weight:800;color:var(--gold-soft);letter-spacing:-.01em;
+}
+.agency-badge .ic{width:14px;height:14px}
+.agency-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(24px,3vw,34px)}
+.agency-step{
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:14px;
+  padding:20px 18px;
+}
+.agency-step .n{font-size:.64rem;font-weight:800;letter-spacing:.14em;color:var(--gold-soft)}
+.agency-step h3{margin-top:8px;font-size:.98rem;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.4}
+.agency-step p{margin-top:7px;font-size:.82rem;color:rgba(255,255,255,.62);line-height:1.65}
+.agency-note{
+  margin-top:18px;display:flex;gap:10px;align-items:flex-start;
+  background:rgba(255,255,255,.05);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:.82rem;color:rgba(255,255,255,.68);line-height:1.7;
+}
+.agency-note .ic{flex:none;width:16px;height:16px;color:var(--gold-soft);margin-top:.25em}
+.agency-note b{color:#fff;font-weight:700}
+.agency-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media (max-width:900px){
+  .agency-flow{grid-template-columns:repeat(2,1fr)}
+  .report-pdf .rp-actions{width:100%}
+  .report-pdf .btn{flex:1 1 auto;justify-content:center}
+}
+@media (max-width:560px){
+  .agency-flow{grid-template-columns:1fr}
+}
+
+/* ==========================================================
    9. 샘플 리포트
    ========================================================== */
 .report-shell{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
@@ -1624,7 +1685,21 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
       <div class="section-head center">
         <span class="eyebrow">Sample Report</span>
         <h2 class="section-title" id="reportTitle">이런 리포트를 받아보시게 됩니다</h2>
-        <p class="section-lead">아래는 실제 전달 형태를 보여드리기 위한 <strong>모의 샘플</strong>입니다. 버튼을 눌러 펼쳐보세요.</p>
+        <p class="section-lead">아래는 실제 전달 형태를 보여드리기 위한 <strong>샘플</strong>입니다. 실제 사건으로 만든 <strong>PDF 리포트</strong>도 함께 올려 두었습니다.</p>
+      </div>
+
+      <div class="report-pdf">
+        <div>
+          <span class="rp-kicker"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg> SAMPLE REPORT · PDF</span>
+          <b class="rp-title">샘플 임장 리포트 PDF <span style="font-weight:600;opacity:.7;font-size:.86em">— 표지 포함 5쪽</span></b>
+          <p>실제 사건(포항 죽도동 2025타경4212)으로 만든 리포트 그대로입니다. 물건 개요·권리분석·6대 점검·취득원가·매수신청대리 안내까지 담았습니다.</p>
+        </div>
+        <div class="rp-actions">
+          <a class="btn btn-primary" href="sample-report.pdf" target="_blank" rel="noopener noreferrer">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg>
+            샘플 리포트 PDF 보기
+          </a>
+        </div>
       </div>
 
       <div class="report-shell" id="reportCard">
@@ -1759,6 +1834,67 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
 
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 매수신청대리 ============================ -->
+  <section class="section agency" id="agency" aria-labelledby="agencyTitle">
+    <div class="container">
+      <div class="section-head center">
+        <span class="agency-badge"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>법원 매수신청대리인 등록 제12-24-9호 (대구지방법원)</span>
+        <span class="eyebrow">Auction Agency</span>
+        <h2 class="section-title" id="agencyTitle">임장 보고서로 끝내지 않습니다</h2>
+        <p class="section-lead">
+          법원에 정식 등록된 <strong>매수신청대리인</strong>이 <strong>현장 임장부터 입찰표 작성 · 법정 대리입찰 ·
+          낙찰 후 명도·중개 협의까지 원스톱</strong>으로 대리합니다. 임장만 따로, 입찰만 따로 하실 필요가 없습니다.
+        </p>
+      </div>
+
+      <div class="agency-flow">
+        <article class="agency-step">
+          <div class="n">STEP 01</div>
+          <h3>현장 임장 · 권리분석</h3>
+          <p>대표 공인중개사가 직접 방문해 외관·점유·관리비·주변 시세를 확인하고, 등기·임차인 권리를 정리합니다.</p>
+        </article>
+        <article class="agency-step">
+          <div class="n">STEP 02</div>
+          <h3>입찰가 · 전략 상담</h3>
+          <p>인수 보증금과 취득비·수선비를 넣은 실질 취득원가로 입찰가 상한을 함께 정합니다.</p>
+        </article>
+        <article class="agency-step">
+          <div class="n">STEP 03</div>
+          <h3>입찰표 작성 · 법정 대리입찰</h3>
+          <p>입찰표·위임서류 작성과 보증금 준비를 안내하고, 매각기일 당일 법정에서 대리 입찰합니다.</p>
+        </article>
+        <article class="agency-step">
+          <div class="n">STEP 04</div>
+          <h3>낙찰 후 명도 · 중개 협의</h3>
+          <p>잔금·소유권이전 일정을 챙기고, 점유자 명도 협의와 이후 임대·매도 중개까지 이어서 돕습니다.</p>
+        </article>
+      </div>
+
+      <div class="agency-note">
+        <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p>
+          <b>보수는 대법원 매수신청대리인 규칙이 정한 범위 안에서</b>, 착수 전에 서면으로 안내하고 협의해 확정합니다.
+          사건번호만 알려주시면 가능 여부와 일정을 먼저 확인해 드립니다. 법률 대리·소송 대리는 변호사 등 전문가 영역입니다.
+        </p>
+      </div>
+
+      <div class="agency-cta">
+        <a class="btn btn-primary" href="#request">
+          임장 · 대리입찰 상담 신청
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="tel:01032031347" data-site="phoneHref">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-phone"/></svg>
+          전화 상담
+        </a>
+        <a class="btn btn-outline" href="sample-report.pdf" target="_blank" rel="noopener noreferrer">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-doc"/></svg>
+          샘플 리포트 PDF
+        </a>
       </div>
     </div>
   </section>
@@ -2101,6 +2237,7 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
           <li><a href="#process">진행 절차</a></li>
           <li><a href="#pricing">요금 안내</a></li>
           <li><a href="#report">샘플 리포트</a></li>
+          <li><a href="#agency">매수신청대리 · 대리입찰</a></li>
           <li><a href="#request">임장 의뢰</a></li>
           <li><a href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">카톡 오픈채팅 상담</a></li>
         </ul>
