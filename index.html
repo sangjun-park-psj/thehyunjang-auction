@@ -20,6 +20,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0F2537">
+<!-- ▼ 모바일 웹앱(PWA) — 홈 화면에 추가 / 앱 설치 -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="더현장 경매">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="더현장 경매임장센터">
+<!-- ▲ PWA 끝 -->
 <meta name="description" content="현업 공인중개사이자 법원 등록 매수신청대리인이 10년 넘는 경매 실전 경험으로 직접 임장합니다. 사건번호만 알려주시면 점유·하자·관리비·권리·주변 시세까지 확인해 사진과 체크리스트 리포트로 보내드립니다.">
 <meta property="og:title" content="공인중개사 직접 임장 | 법원경매 임장대행">
 <meta property="og:description" content="현업 공인중개사 · 법원 등록 매수신청대리인 · 경매 실전 10년+. 사건번호 하나로 끝나는 경매 임장, 당일·익일 리포트.">
@@ -2344,6 +2354,18 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
     }, 2500);
   }
 
+})();
+</script>
+
+<!-- ▼ 모바일 웹앱(PWA) 서비스 워커 등록 — 홈 화면 앱으로 설치·실행되게 함 -->
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {
+      /* file:// 로 열었거나 미지원 브라우저면 조용히 넘어감 (페이지 기능에는 영향 없음) */
+    });
+  });
 })();
 </script>
 </body>
