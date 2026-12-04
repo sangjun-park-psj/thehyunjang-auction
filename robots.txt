@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sangjun-park-psj.github.io/thehyunjang-auction/sitemap.xml

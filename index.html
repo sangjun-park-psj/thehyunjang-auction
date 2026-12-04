@@ -7,7 +7,7 @@
   ============================================================
   · 외부 CDN·이미지 파일 없이 HTML/CSS/JS + 인라인 SVG만으로 동작합니다.
     (웹서버, GitHub Pages, PC/모바일 브라우저에서 파일을 그대로 열어도 됩니다.)
-  · 자주 바꾸는 값(브랜드명·전화번호·상담시간)은 바로 아래 SITE_CONFIG 한 곳에서
+  · 자주 바꾸는 값(브랜드명·전화번호·상담시간·카카오톡 오픈채팅 링크)은 바로 아래 SITE_CONFIG 한 곳에서
     수정하면 페이지 전체에 반영됩니다.
   · 요금은 <section id="pricing"> 안의 금액 텍스트를 수정하세요(현재 실제 게시 요금 반영).
   · 등록정보(상호·대표·중개사무소 등록번호·법원 매수신청대리인 등록번호)는
@@ -47,7 +47,8 @@ window.SITE_CONFIG = {
   brand:   "더현장 경매임장센터",              /* 상호·브랜드명 (실제 사무소명으로 바꾸세요) */
   phone:   "010-3203-1347",                  /* 대표 전화 (표시용) */
   hours:   "상담 09:00 ~ 21:00 (일·공휴일 협의)",
-  email:   ""                                /* 이메일을 넣으면 푸터에 표시됩니다 */
+  email:   "",                               /* 이메일을 넣으면 푸터에 표시됩니다 */
+  kakaoUrl: "https://open.kakao.com/o/grqahUZi" /* 카카오톡 오픈채팅 상담 링크 (페이지의 모든 카톡 버튼에 반영) */
 };
 /* ================================================================== */
 </script>
@@ -151,6 +152,10 @@ section{scroll-margin-top:92px}
 .btn-outline:hover{border-color:var(--navy);background:#FBFCFD}
 .btn-sm{padding:10px 16px;font-size:.86rem;border-radius:8px}
 .btn-block{width:100%}
+/* 카카오톡 상담 버튼 */
+.btn-kakao{background:#FEE500;color:#2C1C0A;box-shadow:0 10px 24px rgba(254,229,0,.20)}
+.btn-kakao:hover{background:#FFEB4D;box-shadow:0 14px 28px rgba(254,229,0,.30);transform:translateY(-1px)}
+.btn-kakao .ic{color:#2C1C0A;stroke-width:1.9}
 
 /* ==========================================================
    2. 헤더
@@ -203,7 +208,7 @@ section{scroll-margin-top:92px}
 body.nav-open .nav-toggle .ic-menu{display:none}
 body.nav-open .nav-toggle .ic-close{display:block}
 
-@media (max-width:1000px){
+@media (max-width:1100px){
   .site-nav{
     position:absolute;left:0;right:0;top:100%;
     background:#fff;border-bottom:1px solid var(--line);
@@ -220,7 +225,7 @@ body.nav-open .nav-toggle .ic-close{display:block}
   .header-actions .header-phone{display:none}
   .header-phone-mobile{display:none}
 }
-@media (max-width:1000px){
+@media (max-width:1100px){
   .brand-sub{display:none}
 }
 @media (max-width:560px){
@@ -268,7 +273,12 @@ body.nav-open .nav-toggle .ic-close{display:block}
 }
 .hero-lead{margin-top:20px;font-size:clamp(.95rem,1.15vw,1.05rem);color:rgba(255,255,255,.78);max-width:36em}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero-cta .btn{padding:15px 26px}
+.hero-cta .btn{padding:15px 22px}
+@media (max-width:560px){
+  .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero-cta .btn{padding:13px 8px;font-size:.88rem}
+  .hero-cta .btn-ghost{grid-column:1/-1}
+}
 .hero-trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
 .hero-trust li{display:flex;align-items:center;gap:8px;font-size:.85rem;color:rgba(255,255,255,.72)}
 .hero-trust li .ic{width:17px;height:17px;color:var(--gold-soft);stroke-width:2.1}
@@ -655,6 +665,9 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
 }
 .side-contact a.phone .ic{color:var(--gold-soft);width:22px;height:22px}
 .side-contact .s-hours{margin-top:6px;font-size:.82rem;color:rgba(255,255,255,.6)}
+.side-contact a.kakao{display:inline-flex;align-items:center;gap:8px;margin-top:11px;font-size:.92rem;font-weight:800;color:#FEE500}
+.side-contact a.kakao .ic{width:19px;height:19px}
+.side-contact a.kakao:hover{color:#FFF06A}
 .side-list{margin-top:18px;display:grid;gap:8px}
 .side-list li{display:flex;gap:8px;align-items:flex-start;font-size:.83rem;color:rgba(255,255,255,.72)}
 .side-list .ic{width:16px;height:16px;color:var(--gold-soft);margin-top:.22em;stroke-width:2.2}
@@ -680,6 +693,8 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
 .faq-item[open] summary{color:var(--navy)}
 .faq-body{padding:0 4px 22px 30px;font-size:.9rem;color:var(--muted);line-height:1.8}
 .faq-body b{color:var(--navy)}
+.faq-body a{color:var(--gold-deep);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.faq-body a:hover{color:var(--navy)}
 
 /* ==========================================================
    12. CTA 밴드
@@ -708,6 +723,9 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
 .footer-phone{display:inline-flex;align-items:center;gap:9px;margin-top:18px;font-size:1.16rem;font-weight:800;color:#fff;letter-spacing:-.02em}
 .footer-phone .ic{color:var(--gold-soft);width:20px;height:20px}
 .footer-hours{margin-top:4px;font-size:.8rem;color:rgba(255,255,255,.45)}
+.footer-kakao{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.86rem;font-weight:800;color:#FEE500}
+.footer-kakao .ic{width:17px;height:17px;stroke-width:2}
+.footer-kakao:hover{color:#FFF06A;text-decoration:underline;text-underline-offset:3px}
 .footer-col h4{font-size:.74rem;letter-spacing:.14em;font-weight:800;color:var(--gold-soft);text-transform:uppercase}
 .footer-col ul{margin-top:14px;display:grid;gap:9px}
 .footer-col a{color:rgba(255,255,255,.62);font-size:.87rem}
@@ -734,8 +752,13 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
   box-shadow:0 -8px 24px rgba(15,37,55,.08);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
 }
-.mobile-bar .btn{flex:1;padding:12px 10px;font-size:.88rem;border-radius:9px}
+.mobile-bar .btn{flex:1;min-width:0;padding:12px 10px;font-size:.88rem;border-radius:9px;white-space:nowrap}
 @media (max-width:900px){.mobile-bar{display:flex}}
+@media (max-width:400px){
+  .mobile-bar{gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+  .mobile-bar .btn{padding:11px 5px;font-size:.82rem;gap:5px}
+  .mobile-bar .btn .ic{width:16px;height:16px}
+}
 
 /* ==========================================================
    15. 등장 애니메이션·인쇄
@@ -943,6 +966,7 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.4 6.4 11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.2" y="5" width="17.6" height="16" rx="2"/><path d="M8 3v4M16 3v4M3.2 10h17.6"/></symbol>
   <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11.4H9.4L4 20.6z"/></symbol>
+  <symbol id="i-kakao" viewBox="0 0 24 24"><path d="M12 3.6c-5 0-9 3.22-9 7.19 0 2.55 1.6 4.8 4.03 6.16l-.82 3.02c-.07.27.24.48.47.33l3.5-2.34c.59.1 1.2.16 1.82.16 5 0 9-3.22 9-7.19S17 3.6 12 3.6z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.2s7-6.6 7-11.3a7 7 0 1 0-14 0c0 4.7 7 11.3 7 11.3z"/><circle cx="12" cy="9.7" r="2.4"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.2h7l5 5V21H7z"/><path d="M14 3.2v5h5"/><path d="M10 13h6M10 16.4h4"/></symbol>
   <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.2" r="2.4"/><circle cx="18" cy="5.8" r="2.4"/><path d="M8.4 18.2h4.2a3.2 3.2 0 0 0 0-6.4h-1.2a3.2 3.2 0 0 1 0-6.4h4.2"/></symbol>
@@ -1009,6 +1033,10 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
           <a class="btn btn-primary" href="#request">
             임장 의뢰하기
             <svg class="ic ic-sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-kakao"/></svg>
+            카톡 1:1 상담
           </a>
           <a class="btn btn-ghost" href="#report" id="heroSample">
             <svg class="ic ic-sm" aria-hidden="true"><use href="#i-doc"/></svg>
@@ -1674,24 +1702,29 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
             <dl class="receipt-list" id="receiptList"></dl>
 
             <div class="receipt-actions">
+              <a class="btn btn-kakao span2" id="btnKakao" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#i-kakao"/></svg>
+                <span id="btnKakaoLabel">카톡으로 바로 문의</span>
+              </a>
               <button type="button" class="btn btn-navy" id="btnCopy">
                 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-copy"/></svg>
                 내용 복사
               </button>
+              <a class="btn btn-outline" id="btnSms" href="sms:01032031347">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#i-message"/></svg>
+                문자로 보내기
+              </a>
               <button type="button" class="btn btn-outline" id="btnSave">
                 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg>
                 텍스트 저장
               </button>
-              <a class="btn btn-primary span2" id="btnSms" href="sms:01032031347">
-                <svg class="ic ic-sm" aria-hidden="true"><use href="#i-message"/></svg>
-                문자로 보내기
-              </a>
-              <button type="button" class="btn btn-outline span2" id="btnEdit">내용 수정하기</button>
+              <button type="button" class="btn btn-outline" id="btnEdit">내용 수정하기</button>
             </div>
 
             <p class="receipt-note">
-              <b>안내</b> — 이 페이지는 서버로 전송하지 않습니다. 위 <b>내용 복사</b> 후 문자·카카오톡으로 보내주시거나,
-              <b>문자로 보내기</b>를 눌러 전송해 주세요. 접수 확인 후 방문 가능일과 확정 요금을 회신드립니다.
+              <b>안내</b> — <b>카톡으로 바로 문의</b>를 누르면 방금 정리된 접수 내용이 자동으로 복사되고 카카오톡 오픈채팅이 열립니다.
+              대화창에 붙여넣어 보내주시면 바로 접수됩니다. 이 페이지는 서버로 전송하지 않으므로, 카톡·문자를 쓰지 않으실 때는
+              <b>내용 복사</b>로 복사한 뒤 원하시는 방법으로 보내주세요. 접수 확인 후 방문 가능일과 확정 요금을 회신드립니다.
             </p>
           </div>
 
@@ -1720,6 +1753,10 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
               <span data-site="phone">010-3203-1347</span>
             </a>
             <p class="s-hours" data-site="hours">상담 09:00 ~ 21:00 (일·공휴일 협의)</p>
+            <a class="kakao" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">
+              <svg class="ic" aria-hidden="true"><use href="#i-kakao"/></svg>
+              카카오톡 오픈채팅 상담
+            </a>
           </div>
 
           <ul class="side-list">
@@ -1760,7 +1797,7 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
           </summary>
           <div class="faq-body">
             가능한 범위에서 우선 배정해 드립니다. 다만 당일 요청은 이동시간에 따라 어려울 수 있으니,
-            <b>전화로 먼저 확인</b>해 주시면 가장 빠른 일정을 안내드립니다. 여유가 있다면 매각기일 3일 전까지 의뢰하시는 것을 권합니다.
+            <b>전화·카카오톡으로 먼저 확인</b>해 주시면 가장 빠른 일정을 안내드립니다. 여유가 있다면 매각기일 3일 전까지 의뢰하시는 것을 권합니다.
           </div>
         </details>
 
@@ -1820,6 +1857,19 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
             통행료·주차비 등 실비가 발생하는 경우에도 미리 협의합니다.
           </div>
         </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>카카오톡으로도 상담할 수 있나요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            네. <b>카카오톡 오픈채팅</b>으로도 상담 받으실 수 있습니다. 페이지 곳곳의 <b>카톡 상담</b> 버튼을 누르면 오픈채팅방이 열리고,
+            의뢰를 접수하신 뒤에는 <b>접수 내용이 자동으로 복사</b>되어 대화창에 붙여넣기만 하면 됩니다.
+            사건번호·법원·매각기일을 남겨 주시면 확인 후 방문 가능일과 확정 요금을 회신드립니다(상담 09:00 ~ 21:00).
+            <a href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">카카오톡 오픈채팅 바로 열기 →</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -1829,10 +1879,14 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
     <div class="container cta-band-inner">
       <div>
         <h2 id="ctaTitle">매각기일이 다가온다면, 지금 확인하세요</h2>
-        <p>사건번호 하나면 충분합니다. 대표 공인중개사가 직접 방문하고, 방문 가능일과 확정 요금을 먼저 안내드립니다.</p>
+        <p>사건번호 하나면 충분합니다. 전화·카카오톡으로 연락 주시면 방문 가능일과 확정 요금을 먼저 안내드립니다.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn btn-primary" href="#request">임장 의뢰하기</a>
+        <a class="btn btn-kakao" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-kakao"/></svg>
+          카톡 상담
+        </a>
         <a class="btn btn-ghost" href="tel:01032031347" data-site="phoneHref">
           <svg class="ic ic-sm" aria-hidden="true"><use href="#i-phone"/></svg>
           전화 상담
@@ -1864,6 +1918,10 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
           <span data-site="phone">010-3203-1347</span>
         </a>
         <p class="footer-hours" data-site="hours">상담 09:00 ~ 21:00 (일·공휴일 협의)</p>
+        <a class="footer-kakao" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">
+          <svg class="ic" aria-hidden="true"><use href="#i-kakao"/></svg>
+          카카오톡 오픈채팅 상담
+        </a>
       </div>
 
       <nav class="footer-col" aria-label="푸터 메뉴">
@@ -1876,6 +1934,7 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
           <li><a href="#pricing">요금 안내</a></li>
           <li><a href="#report">샘플 리포트</a></li>
           <li><a href="#request">임장 의뢰</a></li>
+          <li><a href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">카톡 오픈채팅 상담</a></li>
         </ul>
       </nav>
 
@@ -1910,7 +1969,11 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
     <svg class="ic ic-sm" aria-hidden="true"><use href="#i-phone"/></svg>
     전화 상담
   </a>
-  <a class="btn btn-primary" href="#request">임장 의뢰하기</a>
+  <a class="btn btn-kakao" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">
+    <svg class="ic ic-sm" aria-hidden="true"><use href="#i-kakao"/></svg>
+    카톡 상담
+  </a>
+  <a class="btn btn-primary" href="#request">임장 의뢰</a>
 </div>
 
 <script>
@@ -1922,7 +1985,8 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
     brand: "더현장 경매임장센터",
     phone: "010-3203-1347",
     hours: "상담 09:00 ~ 21:00 (일·공휴일 협의)",
-    email: ""
+    email: "",
+    kakaoUrl: "https://open.kakao.com/o/grqahUZi"
   };
   var SITE = Object.assign({}, DEFAULTS, window.SITE_CONFIG || {});
   var phoneDigits = String(SITE.phone || "").replace(/[^0-9+]/g, "");
@@ -1933,6 +1997,7 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
       var el = nodes[i];
       var key = el.getAttribute("data-site");
       if (key === "phoneHref") { el.setAttribute("href", "tel:" + phoneDigits); continue; }
+      if (key === "kakaoHref") { el.setAttribute("href", SITE.kakaoUrl || DEFAULTS.kakaoUrl); continue; }
       if (el.tagName === "A" && key === "smsHref") { el.setAttribute("href", "sms:" + phoneDigits); continue; }
       if (SITE[key]) { el.textContent = SITE[key]; }
     }
@@ -2007,6 +2072,8 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
   var receiptList = document.getElementById("receiptList");
   var receiptNoEl = document.getElementById("receiptNo");
   var btnCopy = document.getElementById("btnCopy");
+  var btnKakao = document.getElementById("btnKakao");
+  var btnKakaoLabel = document.getElementById("btnKakaoLabel");
   var btnSave = document.getElementById("btnSave");
   var btnEdit = document.getElementById("btnEdit");
   var btnSms = document.getElementById("btnSms");
@@ -2201,6 +2268,18 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
     btnCopy.addEventListener("click", function () {
       copyText(lastRecord, function (ok) {
         flash(btnCopy, ok ? "복사되었습니다" : "복사 실패 — 길게 눌러 선택");
+      });
+    });
+  }
+
+  /* 접수증 → 카톡 오픈채팅: 새 창으로 채팅방을 열면서 접수 내용을 미리 복사해 둡니다.
+     (카톡 대화창에서 붙여넣기만 하면 접수 내용이 그대로 전달됩니다) */
+  if (btnKakao) {
+    btnKakao.addEventListener("click", function () {
+      if (!lastRecord) { return; }
+      copyText(lastRecord, function (ok) {
+        if (!ok || !btnKakaoLabel) { return; }
+        btnKakaoLabel.textContent = "접수 내용 복사됨 · 카톡에 붙여넣기";
       });
     });
   }
