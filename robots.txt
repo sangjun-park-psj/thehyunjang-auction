@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
 
+# 네이버 검색로봇(Yeti) — 웹 문서와 이미지 모두 수집 허용
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
 Sitemap: https://sangjun-park-psj.github.io/thehyunjang-auction/sitemap.xml
