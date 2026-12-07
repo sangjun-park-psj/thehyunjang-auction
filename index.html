@@ -19,6 +19,10 @@
     A·B표 금액은 HF 「월수령액 및 인출한도 일람표('26.6월)」 일반주택·종신지급 정액형 값을 그대로
     옮긴 것이므로, 공사 표가 개정되면 .psim 안의 숫자를 함께 고쳐 주세요. 8.5억 원 칸은 공사
     표에 없는 구간이라 8억·9억의 중간값(참고치)으로 계산해 두었습니다.
+  · v11에서 같은 #pension 안에 「농지연금 자격 요건 및 시뮬레이션(가상 예시)」 블록(#farmpension)을
+    넣었습니다. A~D표 수치는 농지은행 통합포털 「예상연금 조회」(2026.12.7. 조회 · 공시지가 100% ·
+    배우자 비승계)와 공사 「농지연금사업 설명 확인서」·「지급방식」 안내에서 그대로 옮긴 것이므로,
+    공사가 지급률을 개정하면 #farmpension 안의 숫자와 .psim-table--ways 표를 함께 고쳐 주세요.
   · 등록정보(상호·대표·중개사무소 등록번호·법원 매수신청대리인 등록번호)는
     실제 등록증 기준으로 반영되어 있습니다. 사업자등록번호·사무소 상세주소는 표시하지 않습니다.
   · 아래 두 곳이 같은 등록정보를 표시합니다(한쪽을 고치면 다른 쪽도 함께 고쳐 주세요).
@@ -1283,6 +1287,14 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
 .psim-disc p + p{margin-top:7px}
 .psim-disc b{color:#7A5A12}
 .psim-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+/* ---- 농지연금 블록(#farmpension) 추가분 ---- */
+.psim + .psim{margin-top:22px}
+.psim-table td.cap .cap-tag{display:block;font-size:.58em;font-weight:800;line-height:1.15;color:#9A7B2A;letter-spacing:0;margin-top:1px}
+.psim-table--ways{table-layout:fixed}
+.psim-table--ways th:first-child,.psim-table--ways td:first-child{text-align:left;white-space:normal;line-height:1.4;width:32%;font-weight:800;color:var(--navy);font-size:.77rem;padding-right:6px}
+.psim-table--ways td{font-size:.8rem}
+.psim-table--ways td.na{color:#9AA7B2;font-weight:600}
+.psim-table--ways td.cap{font-size:.76rem}
 @media (max-width:1060px){
   .psim-cards{grid-template-columns:1fr}
 }
@@ -1306,6 +1318,8 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
   .psim-table thead th{font-size:.65rem}
   .psim-table th.age,.psim-table td.age{font-size:.7rem;width:18%}
   .psim-table caption{font-size:.72rem}
+  .psim-table--ways th:first-child,.psim-table--ways td:first-child{font-size:.7rem;width:30%}
+  .psim-table--ways td{font-size:.72rem}
   .psim-card{padding:16px 15px 14px}
   .psim-note{padding:15px 15px}
   .psim-disc{padding:14px 15px}
@@ -1318,12 +1332,15 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
   .psim-table th,.psim-table td{padding:6px 1px}
   .psim-table thead th{font-size:.62rem}
   .psim-table th.age,.psim-table td.age{font-size:.66rem;width:16%}
+  .psim-table--ways td{font-size:.68rem}
 }
 @media (max-width:400px){
   .psim{padding:20px 12px 18px}
   .psim-table{font-size:.65rem}
   .psim-table thead th{font-size:.58rem}
   .psim-table th.age,.psim-table td.age{font-size:.62rem;width:15%}
+  .psim-table--ways th:first-child,.psim-table--ways td:first-child{font-size:.6rem;width:29%}
+  .psim-table--ways td,.psim-table--ways td.cap{font-size:.6rem}
 }
 </style>
 
@@ -2494,6 +2511,191 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
           <a class="btn btn-outline" href="https://www.hf.go.kr" target="_blank" rel="noopener noreferrer">
             <svg class="ic ic-sm" aria-hidden="true"><use href="#i-chart"/></svg>
             HF 예상연금조회에서 내 집 금액 확인
+          </a>
+        </div>
+      </div>
+
+      <!-- ===== 농지연금 자격 요건 및 시뮬레이션 (가상 예시) ===== -->
+      <div class="psim" id="farmpension" data-reveal>
+        <div class="psim-head">
+          <span class="psim-eyebrow">SIMULATION · 농지은행 농지연금 월지급금 예시</span>
+          <h3>농지연금 자격 요건 및 시뮬레이션 <span class="psim-sub">(가상 예시)</span></h3>
+          <p class="psim-lead">
+            농지연금은 <b>농지를 담보로 맡기고 매달 생활자금을 받는 제도</b>입니다. 주택연금과 달리 <b>만 60세 이상·영농경력 5년</b>이라는 문턱이 있고,
+            경매로 취득한 농지는 <b>취득 경로와 보유기간</b>이 수령액보다 먼저 가입 가능 여부를 가릅니다.
+            아래 A~D는 한국농어촌공사 <b>농지은행 통합포털 「예상연금 조회」(2026.12.7. 조회)</b> 결과와 공사 「농지연금사업 설명 확인서」·「지급방식」 안내를 그대로 옮긴 것입니다.
+          </p>
+        </div>
+
+        <h4 class="psim-h4"><span class="n">A</span>자격 요건 — 입찰 전에 확인할 8가지</h4>
+        <table class="psim-table psim-table--text">
+          <caption>한국농어촌공사 농지연금 가입요건(2026.12. 기준) / 근거: 「한국농어촌공사 및 농지관리기금법 시행령」 제19조의9, 공사 가입요건 안내</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">기준</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="age">나이</td><td>신청연도 말일 기준 <b>만 60세 이상</b>(2026년 신청은 1966.12.31. 이전 출생). 기간형은 방식마다 더 높습니다(D표).</td></tr>
+            <tr><td class="age">영농경력</td><td><b>합산 5년 이상</b>(연속일 필요 없음). 농업경영체등록확인서·농지대장·농협조합원가입증명 등으로 확인합니다.</td></tr>
+            <tr><td class="age">지목·이용</td><td>공부상 지목이 <b>전·답·과수원</b>이고, 신청 시점에 <b>실제 영농에 이용</b> 중인 농지</td></tr>
+            <tr><td class="age">보유기간</td><td><b>2년 이상 보유</b>(상속은 피상속인 보유기간 합산). 2020.1.1. 이후 취득분부터 적용</td></tr>
+            <tr><td class="age">거주</td><td>주민등록 주소지가 농지 소재 <b>시·군·구 또는 연접 시·군·구</b>, 또는 농지까지 <b>직선거리 30km 이내</b>. 2020.1.1. 이후 취득분부터 적용</td></tr>
+            <tr><td class="age">권리관계</td><td>압류·가압류·가처분·가등기 없음. 저당권 등 제한물권은 <b>채권최고액이 담보농지 가격의 15% 미만</b>이어야 함</td></tr>
+            <tr><td class="age">소유형태</td><td>본인 소유(부부 공동소유는 1인 신청으로 전체 담보 가능). 본인·배우자 외 <b>2인 이상 공동소유 농지는 불가</b></td></tr>
+            <tr><td class="age">대상 제외</td><td>불법건축물·농업용 아닌 시설이 있는 농지, 개발지역으로 확정된 농지, <b>2018.1.1. 이후 경매·공매로 취득한 농지</b>(아래 주의 참고)</td></tr>
+          </tbody>
+        </table>
+        <p class="psim-cap">
+          농지가격은 <b>개별공시지가 100% 또는 감정평가가격 90%</b> 중 가입자가 고릅니다(경영이양형·은퇴직불형은 감정평가 필수).
+          월 지급금은 <b>월 300만 원이 상한</b>이고, 이미 받는 농지연금이 있으면 그 금액만큼 차감됩니다. 배우자 승계를 선택해도 같은 상한이 적용됩니다.
+        </p>
+
+        <h4 class="psim-h4"><span class="n">B</span>농지가격 × 나이 — 종신정액형 월 수령액</h4>
+        <table class="psim-table">
+          <caption>종신정액형 · 공시지가 100% · 배우자 비승계 · 가입자 나이 기준 / 단위: 만 원(월) / 농지은행 통합포털 「예상연금 조회」 2026.12.7. 조회 기준</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="age">나이</th>
+              <th scope="col">5억</th>
+              <th scope="col">6억</th>
+              <th scope="col">7억</th>
+              <th scope="col">8억</th>
+              <th scope="col">9억</th>
+              <th scope="col">10억</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="age">60세</td><td>156.3</td><td>187.5</td><td>218.8</td><td>250.0</td><td>281.3</td><td class="cap">300.0<span class="cap-tag">상한</span></td></tr>
+            <tr><td class="age">65세</td><td>175.2</td><td>210.3</td><td>245.3</td><td>280.4</td><td class="cap">300.0<span class="cap-tag">상한</span></td><td class="cap">300.0<span class="cap-tag">상한</span></td></tr>
+            <tr><td class="age">70세</td><td>199.1</td><td>238.9</td><td>278.7</td><td class="cap">300.0<span class="cap-tag">상한</span></td><td class="cap">300.0<span class="cap-tag">상한</span></td><td class="cap">300.0<span class="cap-tag">상한</span></td></tr>
+            <tr><td class="age">75세</td><td>230.0</td><td>276.0</td><td class="cap">300.0<span class="cap-tag">상한</span></td><td class="cap">300.0<span class="cap-tag">상한</span></td><td class="cap">300.0<span class="cap-tag">상한</span></td><td class="cap">300.0<span class="cap-tag">상한</span></td></tr>
+            <tr><td class="age">80세</td><td>271.9</td><td class="cap">300.0<span class="cap-tag">상한</span></td><td class="cap">300.0<span class="cap-tag">상한</span></td><td class="cap">300.0<span class="cap-tag">상한</span></td><td class="cap">300.0<span class="cap-tag">상한</span></td><td class="cap">300.0<span class="cap-tag">상한</span></td></tr>
+          </tbody>
+        </table>
+        <p class="psim-cap">
+          <b>연금색 음영</b>은 월 300만 원 상한에 걸린 칸입니다. 나이가 많을수록, 농지가격이 높을수록 빨리 상한에 닿습니다 — 80세는 6억 원, 70세는 8억 원, 60세는 10억 원부터입니다.
+          <br><b>1억 원당 월액</b>은 60세 31.3 · 65세 35.0 · 70세 39.8 · 75세 46.0 · 80세 54.4만 원입니다. 위 표는 이 값을 농지가격에 비례해 계산한 것이고(공사 계산기는 농지가격을 백만 원 단위로 절사), 실제 조회값과 원 단위에서 100원 미만 차이가 날 수 있습니다.
+          <br><b>배우자 승계</b>를 선택하면 부부 중 나이가 적은 배우자를 기준으로 계산되어 금액이 낮아지는 대신 부부 모두 사망할 때까지 지급됩니다. 위 표는 비승계(가입자 나이) 기준입니다.
+        </p>
+
+        <h4 class="psim-h4"><span class="n">C</span>지급방식 7종 — 같은 농지, 다른 현금흐름</h4>
+        <div class="psim-cards">
+          <article class="psim-card is-primary">
+            <h5>① 종신정액형 <span class="psim-tag">B표 기준</span></h5>
+            <div class="tags"><span class="psim-chip">평생 지급</span><span class="psim-chip">매월 같은 금액</span><span class="psim-chip gold">만 60세 이상</span></div>
+            <p>사망할 때까지 <b>매달 같은 금액</b>을 받습니다. 위 B표가 이 방식입니다. 구조가 단순해 비교의 기준이 됩니다.</p>
+            <p class="fit"><b>이런 분께</b> 생활비가 매달 일정해야 하는 분, 예측 가능한 쪽을 원하는 분</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>② 전후후박형 <span class="psim-tag">앞은 두텁게, 뒤는 얇게</span></h5>
+            <div class="tags"><span class="psim-chip">평생 지급</span><span class="psim-chip">초기 10년 증액</span><span class="psim-chip gold">11년째부터 70%</span></div>
+            <p>최초 지급일부터 <b>10년간은 정액형보다 많게</b>, <b>11년째부터는 정액형보다 적게</b> 받습니다. 농지 1억·65세 기준 <b>42.1만 원(1~10년) → 29.5만 원(11년~)</b>으로, 초기 금액의 70% 수준입니다.</p>
+            <p class="fit"><b>이런 분께</b> 은퇴 초반에 여행·병원비가 몰리는 분, 국민연금 개시 전 공백을 메우려는 분</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>③ 수시인출형 <span class="psim-tag">목돈 + 종신</span></h5>
+            <div class="tags"><span class="psim-chip">평생 지급</span><span class="psim-chip">총 한도의 30%까지 인출</span><span class="psim-chip gold">현재 신청 제한</span></div>
+            <p>종신형 총 대출한도의 <b>30% 이내(백만 원 단위)</b>에서 필요할 때 수시로 인출하고, 나머지는 매월 정액으로 받습니다. 인출한 금액은 미리 받은 것으로 보아 <b>월지급금이 그만큼 낮게</b> 산정됩니다. 인출은 원하는 달 10일까지 신청합니다.</p>
+            <p class="fit"><b>이런 분께</b> 농지 담보대출을 정리해야 하는 분. 현재는 안정적 지급을 위해 <b>신청이 한시 제한</b> 중입니다.</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>④ 기간정액형 <span class="psim-tag">기간 한정</span></h5>
+            <div class="tags"><span class="psim-chip">5·10·15·20년</span><span class="psim-chip gold">가입연령 높음</span><span class="psim-chip">농지는 그대로 보유</span></div>
+            <p>정한 기간 동안만 매달 같은 금액을 받고, 기간이 끝나면 지급도 끝납니다. <b>기간이 짧을수록 월액이 큽니다</b> — 농지 1억·80세 기준 5년 158.6만 / 10년 85.9만 / 15년 62.6만 / 20년 54.7만 원. 가입연령은 5년 78세·10년 73세·15년 68세·20년 63세 이상입니다(D표).</p>
+            <p class="fit"><b>이런 분께</b> 다른 소득이 있어 활동기 몇 년만 더 두둑하게 받고 싶은 분</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>⑤ 경영이양형 <span class="psim-tag">월액 최대</span></h5>
+            <div class="tags"><span class="psim-chip">5·10·15·20년</span><span class="psim-chip">종료·사망 시 공사에 매도</span><span class="psim-chip gold">만 60세 이상</span></div>
+            <p>기간형이면서, 지급기간이 끝나거나 그중 가입자가 사망하면 <b>담보농지를 공사에 매도</b>해 연금채무를 정산하는 조건입니다. 그만큼 같은 기간의 기간정액형보다 많이 받습니다 — 농지 1억 기준 <b>5년 177.4만 / 10년 94.4만 / 15년 66.9만 / 20년 53.2만 원</b>(나이 무관). 감정평가가 필수이고, 기간 후 공사에 팔지 않으면 <b>농지가격의 2%</b>를 위약금으로 냅니다.</p>
+            <p class="fit"><b>이런 분께</b> 농지를 물려줄 계획이 없고, 같은 땅에서 현금을 가장 많이 뽑고 싶은 분</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>⑥ 은퇴직불형 <span class="psim-tag">직불금 연계</span></h5>
+            <div class="tags"><span class="psim-chip">5~10년</span><span class="psim-chip">공사에 임대</span><span class="psim-chip gold">나이별 기간 제한</span></div>
+            <p><b>농지이양은퇴직불사업</b> 대상 농지를 공사에 임대하고, 그 농지를 담보로 연금에 가입합니다. 지급기간이 끝나거나 사망하면 공사에 매도해 정산합니다. 은퇴직불 보조금(<b>1ha 매도 월 50만 원·최대 10년</b>, 매도조건부 임대 월 40만 원·최대 10년)과 임대료를 연금과 함께 받는 구조입니다. 나이에 따라 5~10년형만 가능합니다.</p>
+            <p class="fit"><b>이런 분께</b> 농지를 공사에 맡기고 보조금·임대료·연금을 한 번에 받으려는 분</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>⑦ 지급우대 <span class="psim-tag">+5~10%</span></h5>
+            <div class="tags"><span class="psim-chip">저소득 +10%</span><span class="psim-chip">장기영농 +5%</span><span class="psim-chip gold">임대형 +5%</span></div>
+            <p>종신정액형 가입자 중 <b>저소득층(취약계층)은 10%, 장기영농인은 5%</b>를 더 받고, 공사에 농지를 임대하면 5%를 더 받습니다. 농지 1억·65세 기준 정액 35.0만 원이 <b>저소득 38.5만 / 장기영농 36.8만 원</b>이 됩니다.</p>
+            <p class="fit"><b>이런 분께</b> 기초연금 수급권자 등 소득이 낮은 분, 30년 이상 농사지은 분</p>
+          </article>
+        </div>
+
+        <table class="psim-table psim-table--ways">
+          <caption>지급방식별 월지급금 — 농지가격 1억 원 기준 / 단위: 만 원(월) / 농지은행 통합포털 「예상연금 조회」 2026.12.7. 조회. “–”는 그 나이에 가입할 수 없는 방식</caption>
+          <thead>
+            <tr>
+              <th scope="col">지급방식</th>
+              <th scope="col">60세</th>
+              <th scope="col">65세</th>
+              <th scope="col">70세</th>
+              <th scope="col">75세</th>
+              <th scope="col">80세</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>종신정액형</td><td>31.3</td><td>35.0</td><td>39.8</td><td>46.0</td><td>54.4</td></tr>
+            <tr><td>전후후박형 (1~10년)</td><td>37.9</td><td>42.1</td><td>47.3</td><td>53.7</td><td>61.9</td></tr>
+            <tr><td>전후후박형 (11년~)</td><td>26.6</td><td>29.5</td><td>33.1</td><td>37.6</td><td>43.3</td></tr>
+            <tr><td>기간정액형 20년</td><td class="na">–</td><td>44.7</td><td>46.7</td><td>49.6</td><td>54.7</td></tr>
+            <tr><td>기간정액형 15년</td><td class="na">–</td><td class="na">–</td><td>57.5</td><td>59.8</td><td>62.6</td></tr>
+            <tr><td>기간정액형 10년</td><td class="na">–</td><td class="na">–</td><td class="na">–</td><td>82.9</td><td>85.9</td></tr>
+            <tr><td>기간정액형 5년</td><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td><td>158.6</td></tr>
+            <tr><td>경영이양형 20년</td><td>53.2</td><td>53.2</td><td>53.2</td><td>53.2</td><td>53.2</td></tr>
+            <tr><td>경영이양형 15년</td><td>66.9</td><td>66.9</td><td>66.9</td><td>66.9</td><td>66.9</td></tr>
+            <tr><td>경영이양형 10년</td><td>94.4</td><td>94.4</td><td>94.4</td><td>94.4</td><td>94.4</td></tr>
+            <tr><td>경영이양형 5년</td><td>177.4</td><td>177.4</td><td>177.4</td><td>177.4</td><td>177.4</td></tr>
+          </tbody>
+        </table>
+        <p class="psim-cap">같은 1억 원이라도 <b>종신정액형 35.0만(65세)</b>과 <b>경영이양형 5년 177.4만</b>은 다섯 배 차이입니다. 대신 경영이양형은 5년 뒤 농지를 공사에 넘겨야 하고, 기간형은 그 기간이 끝나면 지급이 멈춥니다. <b>“얼마 받느냐”와 “농지를 언제까지 보유하느냐”를 함께 보고 고르셔야 합니다.</b> 수시인출형은 현재 신청이 제한되어 조회값이 나오지 않습니다.</p>
+
+        <h4 class="psim-h4"><span class="n">D</span>지급방식별 가입 가능 연령</h4>
+        <table class="psim-table psim-table--text">
+          <caption>공사 「지급방식」 안내 및 「농지연금사업 설명 확인서」 / 2026.12. 기준</caption>
+          <thead>
+            <tr><th scope="col">지급방식</th><th scope="col">가입 가능 연령</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="age">종신형(종신정액·전후후박·수시인출)</td><td>만 60세 이상</td></tr>
+            <tr><td class="age">경영이양형</td><td>만 60세 이상</td></tr>
+            <tr><td class="age">기간정액형 5년 / 10년 / 15년 / 20년</td><td>만 78세 / 73세 / 68세 / 63세 이상</td></tr>
+            <tr><td class="age">은퇴직불형</td><td>5년 80세 · 6년 79세 · 7년 78세 · 8년 77세 · 9년 76세 · 10년 만 65~75세</td></tr>
+          </tbody>
+        </table>
+        <p class="psim-cap">가입 후 <b>1회에 한해</b> 지급방식을 바꿀 수 있습니다(경영이양형·은퇴직불형은 서로 간에만 변경 가능). 월 지급금은 <b>매달 15일</b>에 지급되고, 가입 시점의 농지가격으로 고정되어 이후 공시지가가 올라도 다시 계산하지 않습니다.</p>
+
+        <div class="psim-note">
+          <h5><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>경매로 농지를 살 때 — 가입 가능 여부를 가르는 세 가지</h5>
+          <ul>
+            <li><b>2018.1.1. 이후 경매·공매로 취득한 농지는 원칙적으로 담보가 되지 않습니다.</b> 신청일 기준 <b>2년 이상 보유</b>하고 농지 소재 시·군·구·연접 지역 또는 30km 이내에 거주해야 담보로 쓸 수 있습니다. 낙찰받아도 2년을 기다려야 연금이 시작된다는 뜻입니다.</li>
+            <li><b>농지 경매에는 농지취득자격증명이 필요합니다.</b> 매각결정기일까지 제출하지 못하면 매각불허가가 되고, 매각물건명세서에 특별매각조건이 붙어 있으면 입찰보증금을 돌려받지 못할 수 있습니다. 발급에 통상 4~14일 걸리므로 입찰 전에 농업경영계획서부터 준비해야 합니다.</li>
+            <li><b>선순위 근저당 채권최고액이 농지가격의 15% 이상이면 그대로는 가입이 어렵습니다.</b> 15~30% 구간은 수시인출형으로 기존 채무를 모두 상환하는 조건에서 허용돼 왔지만, 지금은 수시인출형 신청이 제한 중입니다. 등기부의 채권최고액을 먼저 확인하세요.</li>
+            <li>지목이 전·답·과수원이어도 <b>불법건축물·성토·폐기물 등으로 실제 영농이 안 되는 상태면</b> 담보로 잡히지 않습니다. 임장에서 현황을 눈으로 확인해야 하는 이유입니다.</li>
+          </ul>
+        </div>
+
+        <div class="psim-disc">
+          <p><b>본 표는 이해를 돕기 위한 가상 시뮬레이션 예시이며, 실제 가입 가능 여부와 월지급금은 한국농어촌공사(농지연금 고객상담 1577-7770, fbo.or.kr) 공식 조회·심사 결과를 따릅니다.</b></p>
+          <p>B·C표는 2026.12.7. 농지은행 통합포털 예상연금 조회값(공시지가 100%·배우자 비승계)을 기준으로 했습니다. 지급률은 매년 다시 산출되고, 2026년 12월 기준 <b>고정금리 연 2.5%</b>(2025.2.24. 적용) 또는 <b>변동금리 연 2.35%</b>에 위험부담금 연 0.5%(채무에 가산, 별도 납부 없음)가 붙습니다. 실제 금액은 신청 시점의 기준으로 다시 계산됩니다.</p>
+          <p>담보로 제공한 농지는 <b>토지공시가격 6억 원 이하이면 재산세 전액 면제</b>, 6억 원 초과분은 6억 원에 해당하는 세액을 공제합니다(「지방세특례제한법」 제35조의2, 2027.12.31.까지). 연금 수급 계좌는 월 250만 원까지 압류가 보호됩니다(2026.2.1. 시행).</p>
+        </div>
+
+        <div class="psim-links">
+          <a class="btn btn-outline" href="https://www.fbo.or.kr/pesn/my/IqireForm.do?menuId=04101020" target="_blank" rel="noopener noreferrer">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-chart"/></svg>
+            농지은행 예상연금 조회
+          </a>
+          <a class="btn btn-outline" href="https://www.fbo.or.kr/contents/Contents.do?menuId=0410101010" target="_blank" rel="noopener noreferrer">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-doc"/></svg>
+            농지연금 공식 안내
           </a>
         </div>
       </div>
