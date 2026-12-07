@@ -1173,6 +1173,51 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
 .pension-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;justify-content:center}
 .pension-foot{margin-top:14px;text-align:center;font-size:.83rem;color:var(--muted);line-height:1.7}
 .pension-foot b{color:var(--navy)}
+
+/* 19-1. 손실회피 훅 — 연금 섹션 도입부 */
+.pension .lead-warn{
+  display:block;margin-bottom:9px;color:var(--navy);font-weight:800;
+  font-size:1.02em;letter-spacing:-.02em;
+}
+.pension .lead-warn .u{
+  background:linear-gradient(transparent 62%,rgba(200,155,60,.32) 62%);
+  padding:0 1px;
+}
+.pension-hook{
+  position:relative;margin:4px 0 26px;padding:24px 26px 22px;
+  background:linear-gradient(160deg,#143049 0%,#0F2537 100%);
+  border:1px solid rgba(200,155,60,.36);border-radius:16px;
+  color:rgba(255,255,255,.78);box-shadow:var(--shadow);
+}
+.pension-hook .ph-badge{
+  display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.12em;
+  color:#2B1B00;background:var(--gold-soft);border-radius:999px;padding:5px 12px;
+}
+.pension-hook .ph-title{
+  margin-top:14px;font-size:clamp(1.05rem,2.2vw,1.3rem);font-weight:800;color:#fff;
+  letter-spacing:-.02em;line-height:1.5;
+}
+.pension-hook .ph-title b{color:var(--gold-soft)}
+.pension-hook .ph-body{margin-top:11px;font-size:.93rem;line-height:1.82;max-width:62em}
+.pension-hook .ph-body b{color:#fff}
+.pension-hook .ph-list{
+  margin-top:15px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+}
+.pension-hook .ph-list li{
+  position:relative;padding:11px 13px 11px 30px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.13);border-radius:10px;
+  font-size:.83rem;line-height:1.58;
+}
+.pension-hook .ph-list li::before{
+  content:"";position:absolute;left:13px;top:1.15em;width:7px;height:7px;border-radius:2px;
+  background:var(--gold);transform:rotate(45deg);
+}
+.pension-hook .ph-list b{display:block;color:#fff;font-weight:800;font-size:.86rem;margin-bottom:2px}
+.pension-hook .ph-foot{margin-top:13px;font-size:.79rem;line-height:1.7;color:rgba(255,255,255,.58)}
+@media (max-width:900px){
+  .pension-hook{padding:20px 18px 18px}
+  .pension-hook .ph-list{grid-template-columns:1fr}
+}
 @media (max-width:1060px){
   .pension-grid{grid-template-columns:1fr}
   .pension-steps{grid-template-columns:repeat(2,1fr)}
@@ -2150,9 +2195,26 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
         <span class="eyebrow">Retirement · Pension</span>
         <h2 class="section-title" id="pensionTitle">은퇴·노후 특화<br><span class="hl">주택연금 + 펜션 수익</span>, 두 마리 토끼</h2>
         <p class="section-lead">
+          <strong class="lead-warn">연금 가입 여부는 <span class="u">물건을 고르는 순간</span>에 갈립니다. 잘못 고른 물건은 나중에 되돌릴 수 없습니다.</strong>
           10년 넘게 경매 현장을 뛴 실전 경험에, <strong>경주 보문채펜션을 직접 운영하며 익힌 숙박 수익 구조</strong>를 더했습니다.
           공인중개사·법원 매수신청대리인(제12-24-9호) 자격으로 <strong>연금 요건에 맞는 물건 선별 → 현장 임장 → 법원 입찰대리</strong>까지 한 번에 진행합니다.
         </p>
+      </div>
+
+      <div class="pension-hook" data-reveal>
+        <span class="ph-badge">입찰 전 1번 점검</span>
+        <p class="ph-title">경매 순서를 한 번 잘못 밟으면,<br><b>그 물건으로는 평생 연금을 받지 못할 수 있습니다.</b></p>
+        <p class="ph-body">
+          순수 숙박시설로 지어진 건물을 낙찰받으면 주택연금 대상이 아니고,
+          2018년 1월 이후 경매로 취득한 농지는 2년 이상 보유하고 농지 인근에 거주하기 전까지 농지연금 담보가 되지 않습니다.
+          낙찰 뒤에 알면 되돌릴 수 없습니다. <b>입찰 전 1번의 점검</b>으로 시행착오를 막으세요.
+        </p>
+        <ul class="ph-list">
+          <li><b>이 건물, 주택연금 대상인가</b>등기·건축물대장상 주택, 주거용 면적 1/2 이상</li>
+          <li><b>이 농지, 담보가 되나</b>취득 경로·보유기간·거주지 요건</li>
+          <li><b>민박(펜션) 신고가 가능한가</b>지자체 신고 조건·건축물 용도</li>
+        </ul>
+        <p class="ph-foot">가입 심사와 수령액은 한국주택금융공사·한국농어촌공사의 권한입니다. 저희는 요건 진단과 물건 선별·임장·입찰대리까지 돕고, 가입이나 수령액을 보장하지 않습니다.</p>
       </div>
 
       <div class="pension-grid">
