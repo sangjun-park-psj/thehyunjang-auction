@@ -15,6 +15,10 @@
   · v8에서 「은퇴·노후 특화 — 경매 × 주택·농지연금」 섹션(#pension)과 FAQ 3문항을 추가했습니다.
     연금 요건·문의처(한국주택금융공사 1688-8114, 한국농어촌공사 1577-7770)는 바뀔 수 있으니
     수정 시 본문·FAQ·JSON-LD FAQPage 세 곳을 함께 고쳐 주세요.
+  · v10에서 #pension 안에 「만 65세 기준 주택연금 시뮬레이션(가상 예시)」 블록(.psim)을 넣었습니다.
+    A·B표 금액은 HF 「월수령액 및 인출한도 일람표('26.6월)」 일반주택·종신지급 정액형 값을 그대로
+    옮긴 것이므로, 공사 표가 개정되면 .psim 안의 숫자를 함께 고쳐 주세요. 8.5억 원 칸은 공사
+    표에 없는 구간이라 8억·9억의 중간값(참고치)으로 계산해 두었습니다.
   · 등록정보(상호·대표·중개사무소 등록번호·법원 매수신청대리인 등록번호)는
     실제 등록증 기준으로 반영되어 있습니다. 사업자등록번호·사무소 상세주소는 표시하지 않습니다.
   · 아래 두 곳이 같은 등록정보를 표시합니다(한쪽을 고치면 다른 쪽도 함께 고쳐 주세요).
@@ -1228,6 +1232,59 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
 }
 .pension-hook .ph-list b{display:block;color:#fff;font-weight:800;font-size:.86rem;margin-bottom:2px}
 .pension-hook .ph-foot{margin-top:13px;font-size:.79rem;line-height:1.7;color:rgba(255,255,255,.58)}
+/* ---- 주택연금 시뮬레이션 (만 65세 기준 · 가상 예시) ---- */
+.psim{margin-top:26px;padding:34px 32px 30px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.psim-head{max-width:72em}
+.psim-eyebrow{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.14em;color:var(--gold-deep)}
+.psim h3{margin-top:9px;font-size:1.34rem;font-weight:800;color:var(--navy);letter-spacing:-.035em;line-height:1.42}
+.psim h3 .psim-sub{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:0}
+.psim-lead{margin-top:11px;font-size:.9rem;color:var(--muted);line-height:1.82}
+.psim-lead b{color:var(--navy);font-weight:700}
+.psim-h4{display:flex;align-items:center;gap:9px;margin-top:28px;font-size:1rem;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.45}
+.psim-h4 .n{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:none;border-radius:6px;background:var(--gold);color:#fff;font-size:.7rem;font-weight:800}
+.psim-table{width:100%;table-layout:fixed;margin-top:12px;border-collapse:collapse;font-size:.86rem}
+.psim-table caption{caption-side:top;text-align:left;font-size:.76rem;color:var(--muted);line-height:1.62;padding-bottom:8px}
+.psim-table th,.psim-table td{padding:9px 5px;text-align:center;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+.psim-table thead th{background:#F4F7F9;color:var(--navy);font-weight:800;font-size:.76rem;border-bottom:1px solid var(--line)}
+.psim-table thead th sup{font-size:.6rem;color:var(--gold-deep);font-weight:800}
+.psim-table th.age,.psim-table td.age{font-weight:800;color:var(--navy);font-size:.8rem;width:20%}
+.psim-table tbody tr:last-child td{border-bottom:0}
+.psim-table tbody tr.is-65{background:var(--gold-50)}
+.psim-table tbody tr.is-65 td.age{color:var(--gold-deep)}
+.psim-table td.cap{background:#FBF7EE;color:#8A6A1F;font-weight:700}
+.psim-table th.est,.psim-table td.est{background:#FAFCFD;color:#3F5160;font-style:normal}
+.psim-table--text{table-layout:auto}
+.psim-table--text th,.psim-table--text td{text-align:left;white-space:normal;line-height:1.6}
+.psim-table--text td.age{width:34%;padding-right:10px}
+.psim-table--text thead th:first-child{width:34%}
+.psim-table--text sup{color:var(--gold-deep);font-weight:800}
+.psim-tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--gold);color:#fff;font-size:.58rem;font-weight:800;vertical-align:2px;letter-spacing:.02em}
+.psim-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.psim-card{padding:18px 18px 16px;border:1px solid var(--line);border-radius:14px;background:#FCFDFE}
+.psim-card.is-primary{border-color:#E4D5B4;background:linear-gradient(180deg,#FFFDF7,#fff)}
+.psim-card h5{font-size:.95rem;font-weight:800;color:var(--navy);letter-spacing:-.025em;line-height:1.45}
+.psim-card .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.psim-chip{display:inline-block;padding:3px 8px;border-radius:999px;background:#EEF3F7;color:#42525F;font-size:.66rem;font-weight:700;line-height:1.4}
+.psim-chip.gold{background:var(--gold-50);color:var(--gold-deep)}
+.psim-card p{margin-top:10px;font-size:.84rem;color:#42525F;line-height:1.74}
+.psim-card p b{color:var(--navy);font-weight:700}
+.psim-card .fit{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:.79rem;color:var(--muted);line-height:1.66}
+.psim-card .fit b{color:var(--navy)}
+.psim-note{margin-top:20px;padding:17px 19px;border-radius:13px;background:#F4F7F9;border:1px solid var(--line)}
+.psim-note h5{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;font-weight:800;color:var(--navy);line-height:1.5}
+.psim-note h5 .ic{width:18px;height:18px;flex:none;margin-top:2px;color:var(--gold-deep)}
+.psim-note ul{margin-top:10px;display:grid;gap:8px}
+.psim-note li{position:relative;padding-left:13px;font-size:.82rem;color:#4B5C69;line-height:1.74}
+.psim-note li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--gold-deep)}
+.psim-note b{color:var(--navy)}
+.psim-disc{margin-top:16px;padding:15px 17px;border-radius:12px;background:var(--gold-50);border:1px solid #EFE3C8}
+.psim-disc p{font-size:.82rem;color:#5E4B22;line-height:1.78}
+.psim-disc p + p{margin-top:7px}
+.psim-disc b{color:#7A5A12}
+.psim-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media (max-width:1060px){
+  .psim-cards{grid-template-columns:1fr}
+}
 @media (max-width:900px){
   .pension-hook{padding:20px 18px 18px}
   .pension-hook .ph-list{grid-template-columns:1fr}
@@ -1239,10 +1296,33 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
 @media (max-width:720px){
   .pension-steps{grid-template-columns:1fr}
   .pension-cta .btn{flex:1 1 auto}
+  .psim{padding:24px 16px 20px;border-radius:16px}
+  .psim h3{font-size:1.13rem}
+  .psim-lead{font-size:.85rem}
+  .psim-h4{font-size:.92rem;margin-top:24px}
+  .psim-table{font-size:.75rem}
+  .psim-table th,.psim-table td{padding:7px 2px}
+  .psim-table thead th{font-size:.65rem}
+  .psim-table th.age,.psim-table td.age{font-size:.7rem;width:18%}
+  .psim-table caption{font-size:.72rem}
+  .psim-card{padding:16px 15px 14px}
+  .psim-note{padding:15px 15px}
+  .psim-disc{padding:14px 15px}
+  .psim-links .btn{flex:1 1 auto;justify-content:center}
 }
 @media (max-width:560px){
   .pension-card{padding:24px 20px}
   .pension-note{padding:18px 16px}
+  .psim-table{font-size:.7rem}
+  .psim-table th,.psim-table td{padding:6px 1px}
+  .psim-table thead th{font-size:.62rem}
+  .psim-table th.age,.psim-table td.age{font-size:.66rem;width:16%}
+}
+@media (max-width:400px){
+  .psim{padding:20px 12px 18px}
+  .psim-table{font-size:.65rem}
+  .psim-table thead th{font-size:.58rem}
+  .psim-table th.age,.psim-table td.age{font-size:.62rem;width:15%}
 }
 </style>
 
@@ -2265,6 +2345,156 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
             <li>주소지가 농지 소재 시·군·구 연접 지역이거나 직선거리 30km 이내</li>
           </ul>
         </article>
+      </div>
+
+      <!-- ===== 만 65세 기준 주택연금 시뮬레이션 (가상 예시) ===== -->
+      <div class="psim" data-reveal>
+        <div class="psim-head">
+          <span class="psim-eyebrow">SIMULATION · HF 주택연금 월지급금 예시</span>
+          <h3>만 65세 기준 주택연금 시뮬레이션 <span class="psim-sub">(가상 예시)</span></h3>
+          <p class="psim-lead">
+            같은 10억 원대 물건이라도 <b>가입 시점에 HF(한국주택금융공사)가 인정하는 주택가격</b>과 <b>부부 중 연소자(어린 배우자) 나이</b>에 따라 매달 받는 금액이 크게 달라집니다.
+            아래 A·B표는 HF가 공개한 <b>일반주택 · 종신지급방식 · 정액형 월지급금(2026.6.1. 신청접수분 기준)</b>을 그대로 옮긴 것이고, C는 HF의 공식 지급방식·지급유형 구조를 비교한 것입니다.
+          </p>
+        </div>
+
+        <h4 class="psim-h4"><span class="n">A</span>나이 × HF 인정 평가액 — 매달 받는 금액</h4>
+        <table class="psim-table">
+          <caption>일반주택 · 종신지급방식 · 정액형 · 부부 중 연소자 나이 기준 / 단위: 만 원(월) / 출처: HF 「월수령액 및 인출한도 일람표(’26.6월)」</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="age">연령</th>
+              <th scope="col">5억</th>
+              <th scope="col">7억</th>
+              <th scope="col">8억</th>
+              <th scope="col" class="est">8.5억<sup>*</sup></th>
+              <th scope="col">9억</th>
+              <th scope="col">10억</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="age">60세</td><td>105.3</td><td>147.5</td><td>168.5</td><td class="est">179.1</td><td>189.6</td><td>210.7</td></tr>
+            <tr class="is-65"><td class="age">65세</td><td>126.4</td><td>177.0</td><td>202.3</td><td class="est">215.0</td><td>227.6</td><td>252.9</td></tr>
+            <tr><td class="age">70세</td><td>153.9</td><td>215.5</td><td>246.2</td><td class="est">261.6</td><td>277.0</td><td>307.8</td></tr>
+            <tr><td class="age">75세</td><td>190.6</td><td>266.9</td><td>305.0</td><td class="est">324.1</td><td>343.1</td><td class="cap">366.6</td></tr>
+            <tr><td class="age">80세</td><td>241.6</td><td>338.2</td><td>386.5</td><td class="est">396.3</td><td class="cap">406.0</td><td class="cap">406.0</td></tr>
+            <tr><td class="age">85세</td><td>317.6</td><td>444.6</td><td class="cap">473.4</td><td class="cap">473.4</td><td class="cap">473.4</td><td class="cap">473.4</td></tr>
+          </tbody>
+        </table>
+        <p class="psim-cap">
+          <b>연금색 음영</b>은 대출한도 상한에 걸린 칸입니다. 75세는 10억 원, 80세는 9억 원, 85세는 8억 원부터 집값이 더 올라도 금액이 같습니다(65세는 12억 원까지 상한 없이 평가액에 비례).
+          <br><b>* 8.5억 원 칸</b>은 공사 일람표에 없는 구간이라 8억·9억 공식 금액의 중간값으로 계산한 참고치입니다(85세는 8억 원에서 이미 상한이라 473.4만 원).
+          <br><b>나이</b>는 부부 중 나이가 적은 사람 기준입니다. 부부 중 1명만 55세 이상이면 가입할 수 있지만, 금액은 어린 배우자의 나이로 정해집니다.
+        </p>
+
+        <h4 class="psim-h4"><span class="n">B</span>경매 감정가 10억 원 → HF 인정 평가액별 월 수령액 (만 65세)</h4>
+        <table class="psim-table psim-table--text">
+          <caption>감정가 10억 원 물건을 낙찰받아 만 65세에 가입한다고 가정한 가상 시나리오</caption>
+          <thead>
+            <tr>
+              <th scope="col">HF 인정률</th>
+              <th scope="col">인정 평가액</th>
+              <th scope="col">월 수령액</th>
+              <th scope="col">연 수령액</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>100% (감정가 그대로)</td><td>10억 원</td><td><b>252.9만</b></td><td>약 3,035만</td></tr>
+            <tr><td>85%</td><td>8.5억 원</td><td><b>약 215.0만</b><sup>*</sup></td><td>약 2,580만</td></tr>
+            <tr><td>80%</td><td>8억 원</td><td><b>202.3만</b></td><td>약 2,428만</td></tr>
+            <tr><td>70%</td><td>7억 원</td><td><b>177.0만</b></td><td>약 2,124만</td></tr>
+            <tr><td>50%</td><td>5억 원</td><td><b>126.4만</b></td><td>약 1,517만</td></tr>
+          </tbody>
+        </table>
+        <p class="psim-cap">같은 감정가 10억 원이라도 인정 평가액이 반으로 줄면 월 수령액도 반(252.9만 → 126.4만 원)이 됩니다. <b>“얼마에 낙찰받느냐”보다 “가입할 때 HF가 얼마로 봐주느냐”가 수령액을 정합니다.</b></p>
+
+        <div class="psim-note">
+          <h5><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>경매 감정가 ≠ HF 인정 평가액 — 이 한 줄이 월 수령액을 바꿉니다</h5>
+          <ul>
+            <li><b>가입 가능 여부</b>는 부부 합산 공시가격 등 12억 원 이하로 판단하고, <b>월지급금</b>은 HF가 인정한 주택가격(시세)으로 계산합니다. 두 기준이 다릅니다.</li>
+            <li>HF는 신청접수일을 기준으로 <b>① 한국부동산원 인터넷시세 → ② KB국민은행 인터넷시세 → ③ 공시가격(없으면 시가표준액) → ④ 협약 감정평가기관의 최근 6개월 내 감정가액</b> 순서로 주택가격을 정합니다. 아파트는 시세가 우선이고, 시세가 없는 주택·오피스텔은 감정평가로 갑니다.</li>
+            <li>법원 경매의 감정가는 <b>매각을 위한 가격</b>이라 HF 평가와 일치하지 않습니다. 인정 평가액이 감정가보다 낮게 잡히면 월지급금도 그만큼 낮아집니다.</li>
+            <li>시세가 12억 원을 넘어도 월지급금은 <b>12억 원 기준</b>으로 계산됩니다.</li>
+          </ul>
+        </div>
+
+        <h4 class="psim-h4"><span class="n">C</span>지급방식별 비교 — HF 공식 지급방식 · 지급유형</h4>
+        <div class="psim-cards">
+          <article class="psim-card is-primary">
+            <h5>① 종신지급 · 정액형 <span class="psim-tag">A표 기준</span></h5>
+            <div class="tags"><span class="psim-chip">평생 지급</span><span class="psim-chip">매월 같은 금액</span><span class="psim-chip gold">목돈 인출 없음</span></div>
+            <p>인출한도를 두지 않고 <b>평생 같은 금액</b>을 매달 받습니다. 위 A표의 금액이 바로 이 방식입니다.</p>
+            <p class="fit"><b>이런 분께</b> 생활비가 매달 일정해야 하는 분, 구조가 단순하고 예측 가능한 쪽을 원하는 분</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>② 종신지급 · 초기증액형</h5>
+            <div class="tags"><span class="psim-chip">평생 지급</span><span class="psim-chip">초기 3·5·7·10년 증액</span><span class="psim-chip gold">이후 70% 수준</span></div>
+            <p>가입 후 고른 기간(3·5·7·10년 중 선택) 동안은 정액형보다 많이 받고, 그 뒤에는 <b>최초 월지급금의 70% 수준</b>으로 줄어듭니다.</p>
+            <p class="fit"><b>이런 분께</b> 60대 중반에 여행·활동비가 많이 필요한 분, 국민연금 수령 전 공백을 메우려는 분</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>③ 종신지급 · 정기증가형</h5>
+            <div class="tags"><span class="psim-chip">평생 지급</span><span class="psim-chip">36개월마다 4.5% 증가</span><span class="psim-chip gold">시작액은 정액형보다 적음</span></div>
+            <p>시작 금액은 정액형보다 적지만 <b>3년마다 4.5%씩</b> 늘어납니다. 시작액을 100으로 보면 3년 104.5 → 9년 114.1 → 15년 124.7 → 21년 136.1입니다(계산 예시).</p>
+            <p class="fit"><b>이런 분께</b> 물가 상승이 걱정되는 분, 나중에 병원·요양비가 늘어날 것에 대비하려는 분</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>④ 종신혼합방식 <span class="psim-tag">목돈 + 종신</span></h5>
+            <div class="tags"><span class="psim-chip">평생 지급</span><span class="psim-chip">인출한도 대출한도의 50%</span><span class="psim-chip">재건축 분담금은 70%</span></div>
+            <p>인출한도(대출한도의 50%, 재건축 등 분담금은 70%) 안에서 <b>필요할 때 목돈을 찾아 쓰고</b>, 남은 부분은 평생 매달 연금으로 받습니다. 지급유형은 정액형·초기증액형·정기증가형을 고를 수 있습니다.</p>
+            <p class="fit"><b>이런 분께</b> 집수리·병원비 같은 큰 지출과 생활비를 함께 준비하려는 분. <b>인출하면 그만큼 월지급금은 줄어듭니다.</b></p>
+          </article>
+
+          <article class="psim-card">
+            <h5>⑤ 확정기간혼합방식 <span class="psim-tag">기간 한정</span></h5>
+            <div class="tags"><span class="psim-chip">10·15·20·25·30년형</span><span class="psim-chip gold">만 65세는 10·15·20년형</span><span class="psim-chip">인출한도 설정</span></div>
+            <p>인출한도 안에서 목돈을 쓰고, 남은 부분은 <b>정해진 기간 동안만</b> 연금으로 받습니다. 지급이 끝나도 <b>그 집에 계속 사는 것은 보장</b>됩니다. 만 65세는 10년형(65~74세)·15년형(60~74세)·20년형(55~68세)을 고를 수 있고, 25년형(55~63세)·30년형(55~57세)은 대상이 아닙니다.</p>
+            <p class="fit"><b>이런 분께</b> 국민연금 등 다른 소득이 있어 활동기 몇 년만 더 두둑하게 받고 싶은 분. 인출한도의 5%(의무설정인출한도)는 지급 종료 후 관리비·의료비 용도로만 쓸 수 있습니다.</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>⑥ 대출상환방식 <span class="psim-tag">기존 대출 정리</span></h5>
+            <div class="tags"><span class="psim-chip">기존 주담대 상환</span><span class="psim-chip">인출한도 50% 초과~90% 이하</span><span class="psim-chip gold">정액형만</span></div>
+            <p>담보주택에 걸린 <b>기존 주택담보대출 잔액을 갚는 용도</b>로 대출한도의 50% 초과~90% 이하 범위에서 목돈을 인출하고, 남은 부분을 평생 연금으로 받습니다. 폐업 예정 소상공인의 사업자금 대출 상환도 같은 방식으로 쓸 수 있습니다.</p>
+            <p class="fit"><b>이런 분께</b> 경매로 낙찰받으며 남은 근저당·대출이 있는 분, 이자 부담을 연금으로 바꾸려는 분. 대출상환우대방식은 기초연금 수급권자(65세 이상)이면서 부부 기준 2.5억 원 미만 1주택이면 인출한도·월지급금을 더 우대합니다.</p>
+          </article>
+
+          <article class="psim-card">
+            <h5>⑦ 우대 트랙 — 우대지급 · 우대혼합</h5>
+            <div class="tags"><span class="psim-chip">기초연금 수급권자(65세 이상)</span><span class="psim-chip">부부 2.5억 원 미만 1주택</span><span class="psim-chip gold">정액형만</span></div>
+            <p>기초연금 수급권자(65세 이상)이면서 부부 기준 2.5억 원 미만의 1주택만 있으면, 같은 집이라도 <b>종신지급방식보다 많은 월지급금</b>을 받습니다. 목돈 인출을 붙이면 우대혼합방식이 됩니다.</p>
+            <p class="fit"><b>이런 분께</b> 소형 주택으로 기초연금과 주택연금을 함께 받으려는 분</p>
+          </article>
+        </div>
+
+        <table class="psim-table psim-table--text">
+          <caption>지급방식에 따라 고를 수 있는 지급유형 (HF 「주택담보노후연금보증 업무처리기준」)</caption>
+          <thead>
+            <tr><th scope="col">지급방식</th><th scope="col">선택 가능한 지급유형</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="age">종신지급 · 종신혼합</td><td>정액형 · 초기증액형 · 정기증가형</td></tr>
+            <tr><td class="age">확정기간혼합</td><td>정액형</td></tr>
+            <tr><td class="age">대출상환 · 대출상환우대</td><td>정액형</td></tr>
+            <tr><td class="age">우대지급 · 우대혼합</td><td>정액형</td></tr>
+          </tbody>
+        </table>
+        <p class="psim-cap">HF가 예시 금액을 공개하는 것은 <b>종신지급방식 정액형</b>입니다. 초기증액형·정기증가형·혼합·대출상환 방식의 실제 금액은 HF 예상연금조회에서 같은 조건으로 조회해 비교하셔야 합니다.</p>
+
+        <div class="psim-disc">
+          <p><b>본 표는 이해를 돕기 위한 가상 시뮬레이션 예시이며, 실제 가입 가능 여부 및 정확한 월지급금은 한국주택금융공사(HF 1688-8114) 공식 조회 결과를 따릅니다.</b></p>
+          <p>A·B표 금액은 2026.6.1. 신청접수분 일람표(일반주택·종신지급 정액형) 기준입니다. 월지급금표는 생존확률·주택가격상승률·금리 전망을 반영해 해마다 다시 산출되므로, 실제로는 <b>가입 시점의 표</b>가 적용됩니다. 보증료·금리는 별도입니다.</p>
+        </div>
+
+        <div class="psim-links">
+          <a class="btn btn-outline" href="https://www.hf.go.kr" target="_blank" rel="noopener noreferrer">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-chart"/></svg>
+            HF 예상연금조회에서 내 집 금액 확인
+          </a>
+        </div>
       </div>
 
       <div class="pension-steps">
