@@ -12,6 +12,9 @@
   · 자주 바꾸는 값(브랜드명·전화번호·상담시간·카카오톡 오픈채팅 링크)은 바로 아래 SITE_CONFIG 한 곳에서
     수정하면 페이지 전체에 반영됩니다.
   · 요금은 <section id="pricing"> 안의 금액 텍스트를 수정하세요(현재 실제 게시 요금 반영).
+  · v8에서 「은퇴·노후 특화 — 경매 × 주택·농지연금」 섹션(#pension)과 FAQ 3문항을 추가했습니다.
+    연금 요건·문의처(한국주택금융공사 1688-8114, 한국농어촌공사 1577-7770)는 바뀔 수 있으니
+    수정 시 본문·FAQ·JSON-LD FAQPage 세 곳을 함께 고쳐 주세요.
   · 등록정보(상호·대표·중개사무소 등록번호·법원 매수신청대리인 등록번호)는
     실제 등록증 기준으로 반영되어 있습니다. 사업자등록번호·사무소 상세주소는 표시하지 않습니다.
   · 아래 두 곳이 같은 등록정보를 표시합니다(한쪽을 고치면 다른 쪽도 함께 고쳐 주세요).
@@ -33,12 +36,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="더현장 경매임장센터">
 <!-- ▲ PWA 끝 -->
-<meta name="description" content="현업 공인중개사·대구지방법원 매수신청대리인(제12-24-9호)이 직접 수행하는 경매 임장대행 및 법원 경매 입찰대리(대리입찰) 전문 더현장 경매임장센터. 현장조사 리포트부터 낙찰·명도·계약까지 원스톱 지원.">
-<meta name="keywords" content="경매 임장대행, 경매 입찰대리, 법원경매 대리입찰, 매수신청대리, 부동산 경매 현장조사, 경매 대리입찰, 더현장 경매임장센터, 포항 경매, 경주 경매, 경북 경매, 경남 경매, 부산 경매, 울산 경매, 대구 경매, 스마트팜공인중개사사무소">
+<meta name="description" content="현업 공인중개사·대구지방법원 매수신청대리인(제12-24-9호)이 직접 수행하는 경매 임장대행 및 법원 경매 입찰대리 전문 더현장 경매임장센터. 은퇴·노후 특화 주택연금·농지연금(펜션 수익 병행) 연계 컨설팅까지 원스톱 지원.">
+<meta name="keywords" content="경매 임장대행, 경매 입찰대리, 법원경매 대리입찰, 매수신청대리, 부동산 경매 현장조사, 경매 대리입찰, 주택연금 경매, 농지연금, 농지연금 컨설팅, 농어촌민박, 펜션 경매, 은퇴 노후 설계, 더현장 경매임장센터, 포항 경매, 경주 경매, 경북 경매, 경남 경매, 부산 경매, 울산 경매, 대구 경매, 스마트팜공인중개사사무소">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sangjun-park-psj.github.io/thehyunjang-auction/">
 <meta property="og:title" content="경매 임장대행 · 법원 경매 입찰대리 | 더현장 경매임장센터">
-<meta property="og:description" content="현업 공인중개사·대구지방법원 매수신청대리인(제12-24-9호)이 직접 수행하는 경매 임장대행과 법원 경매 입찰대리(대리입찰). 현장조사 리포트부터 낙찰·명도·계약까지 원스톱 지원.">
+<meta property="og:description" content="현업 공인중개사·대구지방법원 매수신청대리인(제12-24-9호)이 직접 수행하는 경매 임장대행과 법원 경매 입찰대리. 주택연금·농지연금(펜션 수익 병행) 연계 컨설팅까지 원스톱 지원.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="더현장 경매임장센터">
 <meta property="og:locale" content="ko_KR">
@@ -198,11 +201,11 @@ section{scroll-margin-top:92px}
 .brand-sub{font-size:.6rem;font-weight:600;color:var(--muted);letter-spacing:.13em;margin-top:3px}
 
 .site-nav{margin-left:auto}
-.site-nav ul{display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(12px,2vw,26px)}
+.site-nav ul{display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(10px,1.4vw,20px)}
 .site-nav li{flex:none}
 .site-nav a{
   position:relative;display:inline-block;padding:6px 2px;white-space:nowrap;
-  font-size:.92rem;font-weight:600;color:#35485A;letter-spacing:-.01em;
+  font-size:.9rem;font-weight:600;color:#35485A;letter-spacing:-.01em;
 }
 .site-nav a::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
@@ -1123,6 +1126,65 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
 @media print{
   .value-band,.section-figure,.analyze-panel,.cta-band-img{display:none !important}
 }
+
+/* ==========================================================
+   19. 은퇴·노후 특화 — 경매 × 주택·농지연금 (v8)
+   ========================================================== */
+.pension .section-title .hl{color:var(--gold-deep)}
+.pension-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pension-card{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:30px 28px 28px;box-shadow:0 10px 28px rgba(15,37,55,.06);overflow:hidden;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.pension-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D8E0E6}
+.pension-card::before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--gold),rgba(200,155,60,.12));
+}
+.p-label{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.1em;color:var(--gold-deep)}
+.pension-card h3{margin-top:12px;font-size:1.14rem;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.45}
+.pension-card > p{margin-top:10px;font-size:.9rem;color:var(--muted);line-height:1.78}
+.pension-card > p b{color:var(--navy);font-weight:700}
+.pension-req{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.pension-req li{position:relative;padding-left:17px;margin:6px 0;font-size:.855rem;color:#42525F;line-height:1.62}
+.pension-req li::before{
+  content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;
+  background:var(--gold-soft);border:1px solid var(--gold);
+}
+.pension-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.pension-step{
+  background:linear-gradient(160deg,#143049 0%,#0F2537 100%);
+  border-radius:14px;padding:20px 18px;color:rgba(255,255,255,.72);
+}
+.pension-step .n{font-size:.64rem;font-weight:800;letter-spacing:.14em;color:var(--gold-soft)}
+.pension-step h4{margin-top:8px;font-size:.94rem;font-weight:800;color:#fff;letter-spacing:-.015em;line-height:1.45}
+.pension-step p{margin-top:6px;font-size:.8rem;line-height:1.66}
+.pension-note{
+  margin-top:22px;background:var(--gold-50);border:1px solid #F0E2BE;border-left:3px solid var(--gold);
+  border-radius:12px;padding:20px 22px;
+}
+.pension-note h4{display:flex;align-items:center;gap:8px;font-size:.95rem;font-weight:800;color:var(--navy)}
+.pension-note h4 .ic{width:18px;height:18px;flex:none;color:var(--gold-deep)}
+.pension-note ul{margin-top:11px;display:grid;gap:8px}
+.pension-note li{position:relative;padding-left:14px;font-size:.845rem;color:#4B5C69;line-height:1.72}
+.pension-note li::before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--gold-deep)}
+.pension-note b{color:var(--navy)}
+.pension-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;justify-content:center}
+.pension-foot{margin-top:14px;text-align:center;font-size:.83rem;color:var(--muted);line-height:1.7}
+.pension-foot b{color:var(--navy)}
+@media (max-width:1060px){
+  .pension-grid{grid-template-columns:1fr}
+  .pension-steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .pension-steps{grid-template-columns:1fr}
+  .pension-cta .btn{flex:1 1 auto}
+}
+@media (max-width:560px){
+  .pension-card{padding:24px 20px}
+  .pension-note{padding:18px 16px}
+}
 </style>
 
 <!-- ▼ 검색엔진 구조화 데이터 (JSON-LD) — ProfessionalService -->
@@ -1160,8 +1222,8 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
     {"@type": "Country", "name": "대한민국"},
     {"@type": "AdministrativeArea", "name": "영남권 (포항·경주·경북·경남·부산·울산·대구)"}
   ],
-  "serviceType": ["경매 임장대행", "법원 경매 입찰대리", "매수신청대리", "부동산 경매 현장조사"],
-  "knowsAbout": ["부동산 경매", "법원경매 권리분석", "경매 현장조사", "매수신청대리", "경매 입찰가 분석"],
+  "serviceType": ["경매 임장대행", "법원 경매 입찰대리", "매수신청대리", "부동산 경매 현장조사", "주택연금·농지연금 연계 경매 컨설팅"],
+  "knowsAbout": ["부동산 경매", "법원경매 권리분석", "경매 현장조사", "매수신청대리", "경매 입찰가 분석", "주택연금 가입 요건", "농지연금 가입 요건", "농어촌민박"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "경매 임장대행 · 입찰대리 서비스",
@@ -1266,6 +1328,21 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
       "@type": "Question",
       "name": "카카오톡으로도 상담할 수 있나요?",
       "acceptedAnswer": {"@type": "Answer", "text": "네. 카카오톡 오픈채팅으로도 상담 받으실 수 있습니다. 페이지 곳곳의 카톡 상담 버튼을 누르면 오픈채팅방이 열리고, 의뢰를 접수하신 뒤에는 접수 내용이 자동으로 복사되어 대화창에 붙여넣기만 하면 됩니다. 사건번호·법원·매각기일을 남겨 주시면 확인 후 방문 가능일과 확정 요금을 회신드립니다(상담 09:00 ~ 21:00)."}
+    },
+    {
+      "@type": "Question",
+      "name": "경매로 낙찰받은 집으로 바로 주택연금에 가입할 수 있나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "낙찰만으로 가입되는 것은 아닙니다. 등기·건축물대장상 주택(주거용 면적 1/2 이상)이어야 하고, 부부 중 1명이 만 55세 이상·부부합산 공시가격 등 12억원 이하, 가입자나 배우자가 실제 거주(주민등록 전입)해야 합니다. 보증금 있는 임대차나 저당권·압류가 남아 있으면 잔금 전에 정리되어야 하며, 소유권이전 후 한국주택금융공사(1688-8114) 심사를 거칩니다. 그래서 입찰 전에 미리 요건을 확인해 두는 것이 안전합니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "숙박시설(펜션)로 지어진 건물도 주택연금이 되나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "생활숙박시설·숙박업 신고 건물처럼 등기·건축물대장상 주택이 아닌 건물은 주택연금 담보주택이 될 수 없습니다. 농어촌민박은 주택을 이용해 운영하는 형태라 주택연금과 함께 검토할 수 있지만, 겸영 가능 여부와 신고 조건은 계약 방식·지자체 조례에 따라 다르므로 한국주택금융공사와 해당 지자체에 사전 확인이 필요합니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "경매로 산 농지로 농지연금을 받을 수 있나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "경매·공매로 취득한 농지는 2018년 1월 1일 이후 취득분이 원칙적으로 담보에서 제외됩니다. 다만 신청일 기준 2년 이상 보유하고 농지 소재 시·군·구 또는 직선거리 30km 이내에 거주하면 담보로 제공할 수 있습니다. 만 60세 이상·영농경력 5년 이상, 지목 전·답·과수원, 실제 영농 이용 요건도 함께 충족해야 하므로 한국농어촌공사(1577-7770)에서 먼저 확인하시길 권합니다."}
     }
   ]
 }
@@ -1328,7 +1405,8 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
         <li><a href="#process">진행 절차</a></li>
         <li><a href="#pricing">요금 안내</a></li>
         <li><a href="#report">샘플 리포트</a></li>
-        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#pension">연금 컨설팅</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
 
@@ -2050,6 +2128,99 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
     </div>
   </section>
 
+  <!-- ==================== 은퇴·노후 특화: 경매 × 주택·농지연금 ==================== -->
+  <section class="section pension" id="pension" aria-labelledby="pensionTitle">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Retirement · Pension</span>
+        <h2 class="section-title" id="pensionTitle">은퇴·노후 특화<br><span class="hl">주택연금 + 펜션 수익</span>, 두 마리 토끼</h2>
+        <p class="section-lead">
+          10년 넘게 경매 현장을 뛴 실전 경험에, <strong>경주 보문채펜션을 직접 운영하며 익힌 숙박 수익 구조</strong>를 더했습니다.
+          공인중개사·법원 매수신청대리인(제12-24-9호) 자격으로 <strong>연금 요건에 맞는 물건 선별 → 현장 임장 → 법원 입찰대리</strong>까지 한 번에 진행합니다.
+        </p>
+      </div>
+
+      <div class="pension-grid">
+        <article class="pension-card" data-reveal>
+          <span class="p-label">01 · 주택연금 × 펜션(농어촌민박)</span>
+          <h3>실거주 주택으로 연금을, 남는 공간으로 민박 수익을</h3>
+          <p>
+            등기·건축물대장상 <b>주택</b>이면서 주거용 면적이 건물의 1/2 이상인 물건을 골라,
+            낙찰 후 직접 거주하며 <b>주택연금 월지급금</b>과 <b>농어촌민박(펜션) 운영 수익</b>을 함께 노리는 구조입니다.
+            순수 숙박시설 건물은 주택연금 대상이 아니므로 서류 단계에서 먼저 걸러냅니다.
+          </p>
+          <ul class="pension-req">
+            <li>부부 중 1명 만 55세 이상 · 부부합산 공시가격 등 12억원 이하</li>
+            <li>가입자 또는 배우자가 실제 거주(주민등록 전입)할 수 있는 물건</li>
+            <li>보증금 있는 임대차·저당권·압류 등 권리침해가 없는 물건</li>
+          </ul>
+        </article>
+
+        <article class="pension-card" data-reveal>
+          <span class="p-label">02 · 농지연금</span>
+          <h3>은퇴·귀농 농업인을 위한 농지 경매 선별</h3>
+          <p>
+            농지연금은 지목이 <b>전·답·과수원</b>이고 실제 영농에 쓰이는 농지만 담보가 됩니다.
+            나이와 영농경력·보유기간·거주지 요건을 먼저 따져 <b>가입 가능성이 있는 농지</b>만 후보로 올리고, 입찰까지 연결합니다.
+          </p>
+          <ul class="pension-req">
+            <li>만 60세 이상 · 영농경력 5년 이상</li>
+            <li>지목 전·답·과수원, 실제 영농 이용, 2년 이상 보유</li>
+            <li>주소지가 농지 소재 시·군·구 연접 지역이거나 직선거리 30km 이내</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="pension-steps">
+        <article class="pension-step" data-reveal>
+          <div class="n">STEP 01</div>
+          <h4>연금 요건 진단</h4>
+          <p>나이·주택 수·공시가격, 영농경력과 보유 농지까지 먼저 확인해 가입 가능한 방향을 정합니다.</p>
+        </article>
+        <article class="pension-step" data-reveal>
+          <div class="n">STEP 02</div>
+          <h4>물건 선별</h4>
+          <p>법원 매각공고·탱크옥션에서 요건에 맞는 후보를 추리고, 등기·건축물대장·매각물건명세서로 1차 검증합니다.</p>
+        </article>
+        <article class="pension-step" data-reveal>
+          <div class="n">STEP 03</div>
+          <h4>현장 임장 · 권리분석</h4>
+          <p>주거용 면적, 위반건축물, 진입로, 민박 신고 가능성까지 현장에서 확인하고 리포트로 정리합니다.</p>
+        </article>
+        <article class="pension-step" data-reveal>
+          <div class="n">STEP 04</div>
+          <h4>입찰대리 · 낙찰 후</h4>
+          <p>매수신청대리인으로 입찰하고, 낙찰 후 연금 서류 준비와 민박 신고 절차를 함께 챙깁니다.</p>
+        </article>
+      </div>
+
+      <div class="pension-note">
+        <h4><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>입찰 전에 꼭 확인하세요</h4>
+        <ul>
+          <li><b>순수 숙박시설(생활숙박시설·숙박업 신고 건물)은 주택연금 가입 대상이 아닙니다.</b> 등기·건축물대장상 주택(주거용 면적 1/2 이상)인지가 1차 기준입니다.</li>
+          <li><b>최종 가입 가능 여부와 농어촌민박 겸영 가능 여부는 입찰 전에 한국주택금융공사(1688-8114)와 지자체에 사전 확인</b>하셔야 합니다. 계약 방식과 지자체 신고 조건에 따라 달라질 수 있습니다.</li>
+          <li><b>경매·공매로 취득한 농지는 2018년 1월 1일 이후 취득분이 원칙적으로 담보에서 제외</b>됩니다. 2년 이상 보유하고 농지 인근(30km 이내)에 거주해야 담보로 쓸 수 있으니, 한국농어촌공사(1577-7770)에서 먼저 확인하세요.</li>
+          <li>연금 가입 심사와 지급은 한국주택금융공사·한국농어촌공사의 권한입니다. 저희는 <b>요건 진단과 물건 선별·임장·입찰대리</b>까지 돕고, 가입이나 수령액을 보장하지 않습니다.</li>
+        </ul>
+      </div>
+
+      <div class="pension-cta">
+        <a class="btn btn-primary" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-kakao"/></svg>
+          연금 컨설팅 카톡 상담
+        </a>
+        <a class="btn btn-outline" href="tel:01032031347" data-site="phoneHref">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-phone"/></svg>
+          전화 상담
+        </a>
+        <a class="btn btn-outline" href="#request">상담 신청서 작성</a>
+      </div>
+      <p class="pension-foot">
+        상담 시 <b>나이 · 거주 지역 · 보유 주택(농지) 여부</b>를 알려주시면, 진행 범위와 비용을 사전에 확정해 안내드립니다.
+      </p>
+    </div>
+  </section>
+
   <!-- ============================ 의뢰 폼 ============================ -->
   <section class="section section--soft" id="request" aria-labelledby="requestTitle">
     <div class="container">
@@ -2324,6 +2495,45 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
             <a href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">카카오톡 오픈채팅 바로 열기 →</a>
           </div>
         </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>경매로 낙찰받은 집으로 바로 주택연금에 가입할 수 있나요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            낙찰만으로 가입되는 것은 아닙니다. <b>등기·건축물대장상 주택(주거용 면적 1/2 이상)</b>이어야 하고,
+            부부 중 1명이 만 55세 이상·부부합산 공시가격 등 12억원 이하, 가입자나 배우자가 <b>실제 거주(주민등록 전입)</b>해야 합니다.
+            보증금 있는 임대차나 저당권·압류가 남아 있으면 잔금 전에 정리되어야 하며, 소유권이전 후 <b>한국주택금융공사(1688-8114) 심사</b>를 거칩니다.
+            그래서 입찰 전에 미리 요건을 확인해 두는 것이 안전합니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>숙박시설(펜션)로 지어진 건물도 주택연금이 되나요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            <b>생활숙박시설·숙박업 신고 건물처럼 등기·건축물대장상 주택이 아닌 건물은 주택연금 담보주택이 될 수 없습니다.</b>
+            농어촌민박은 주택을 이용해 운영하는 형태라 주택연금과 함께 검토할 수 있지만,
+            겸영 가능 여부와 신고 조건은 계약 방식·지자체 조례에 따라 다르므로 <b>한국주택금융공사와 해당 지자체에 사전 확인</b>이 필요합니다.
+            저희는 서류 단계에서 주택 여부와 주거용 면적을 먼저 확인해 드립니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="q"><span class="qmark">Q</span><span>경매로 산 농지로 농지연금을 받을 수 있나요?</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <div class="faq-body">
+            <b>경매·공매로 취득한 농지는 2018년 1월 1일 이후 취득분이 원칙적으로 담보에서 제외</b>됩니다.
+            다만 신청일 기준 <b>2년 이상 보유</b>하고 농지 소재 시·군·구 또는 직선거리 30km 이내에 거주하면 담보로 제공할 수 있습니다.
+            만 60세 이상·영농경력 5년 이상, 지목 전·답·과수원, 실제 영농 이용 요건도 함께 충족해야 하므로
+            <b>한국농어촌공사(1577-7770)</b>에서 먼저 확인하시길 권합니다.
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -2389,6 +2599,7 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
           <li><a href="#pricing">요금 안내</a></li>
           <li><a href="#report">샘플 리포트</a></li>
           <li><a href="#agency">매수신청대리 · 대리입찰</a></li>
+          <li><a href="#pension">주택·농지연금 컨설팅</a></li>
           <li><a href="#request">임장 의뢰</a></li>
           <li><a href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">카톡 오픈채팅 상담</a></li>
           <li><a href="https://thehyunjang-auction.blogspot.com/" target="_blank" rel="noopener noreferrer">블로그 — 경매 물건 분석</a></li>
