@@ -17,6 +17,9 @@
     물건 유형별 기준 요금(기본 15만·특수 25만·긴급 30만 원~)은 .price-kinds 목록에 그대로 남아 있습니다.
     v13(sw v12)에서 #pricing 카드 아래에 13교시 「접수 마감 기준」(.deadline) 한 줄을 추가했습니다 —
     매각기일 3일 전 접수 마감 · 주 5건 진행. 숫자를 바꿀 때는 이 블록과 하단 CTA 배지(주 5건 한정)를 함께 고쳐 주세요.
+    v14(sw v13)에서 14교시 「지인 소개 우대」(.referral) 블록을 .deadline 바로 아래에 추가했습니다 —
+    소개자 다음 임장 1회 우대 · 신규 의뢰인 사전 서류 점검 우선 배정. 혜택 내용을 바꿀 때는 이 블록과
+    카톡·블로그 템플릿(documents/14교시_지인소개_카톡_블로그_템플릿_2026-12-08.md)을 함께 고쳐 주세요.
   · v8에서 「은퇴·노후 특화 — 경매 × 주택·농지연금」 섹션(#pension)과 FAQ 3문항을 추가했습니다.
     연금 요건·문의처(한국주택금융공사 1688-8114, 한국농어촌공사 1577-7770)는 바뀔 수 있으니
     수정 시 본문·FAQ·JSON-LD FAQPage 세 곳을 함께 고쳐 주세요.
@@ -526,6 +529,25 @@ body.nav-open .nav-toggle .ic-close{display:block}
   .deadline{padding:16px;gap:11px}
   .deadline-ic{width:32px;height:32px;font-size:15px}
   .deadline p{font-size:.84rem}
+}
+/* 14교시 — 지인 소개 우대(양방향 추천 혜택) */
+.referral{
+  margin-top:14px;display:flex;gap:14px;align-items:flex-start;
+  padding:18px 22px;border-radius:14px;
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold-deep);
+  box-shadow:0 6px 18px rgba(15,37,55,.04);
+}
+.referral-ic{
+  flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold-50);border:1px solid #E7D2A6;font-size:16px;line-height:1;
+}
+.referral p{margin:0;min-width:0;font-size:.88rem;line-height:1.7;color:#40525F;word-break:keep-all;overflow-wrap:anywhere}
+.referral .rf-k{display:block;margin-bottom:4px;font-size:.66rem;font-weight:800;letter-spacing:.16em;color:var(--gold-deep)}
+.referral b{color:var(--navy);font-weight:800}
+@media (max-width:720px){
+  .referral{padding:15px 16px;gap:11px;border-left-width:3px}
+  .referral-ic{width:32px;height:32px;font-size:15px}
+  .referral p{font-size:.84rem}
 }
 .price-kinds{
   margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:14px;
@@ -2181,6 +2203,15 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
           임장은 대표 공인중개사가 직접 다녀오기 때문에 <b>한 주에 5건</b>만 진행하고,
           원격지 일정까지 계산해 <b>매각기일 3일 전</b>에 접수를 마감합니다.
           기일이 3일 안으로 남은 건은 <b>긴급 당일 임장</b>으로 우선 배정이 가능한지 먼저 확인해 드립니다.
+        </p>
+      </div>
+
+      <div class="referral" role="note" aria-label="지인 소개 우대">
+        <span class="referral-ic" aria-hidden="true">🎁</span>
+        <p>
+          <span class="rf-k">지인 소개 우대</span>
+          기존 의뢰인·공인중개사 소개로 임장을 의뢰하시면 <b>소개해 주신 분의 다음 임장 1회를 우대</b>하고,
+          <b>새로 의뢰하신 분의 사전 서류 점검은 우선 배정</b>합니다. 상담·접수 시 소개자 성함을 말씀해 주세요.
         </p>
       </div>
 
