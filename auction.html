@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>더현장 옥션 — 포항·경주·대구·경북 법원경매 물건 무료 열람 | 더현장 경매임장센터</title>
+<meta name="description" content="대법원 법원경매정보 공개 공고를 바탕으로 포항·경주·대구·경북 진행 중 경매 물건을 감정가·최저가·할인율·유찰횟수·매각기일 D-day로 정리했습니다. 무료 회원 등록 후 전체 열람, 임장대행·입찰대리 의뢰까지 연결됩니다.">
+<meta name="keywords" content="포항 경매, 경주 경매, 대구 경매, 경북 경매, 법원경매 물건, 경매 최저가, 유찰 물건, 매각기일, 경매 물건 검색, 더현장 옥션, 경매 임장대행, 입찰대리, 매수신청대리">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="더현장 경매임장센터">
+<meta property="og:title" content="더현장 옥션 — 포항·경주·대구·경북 법원경매 물건 무료 열람">
+<meta property="og:description" content="감정가·최저가·할인율·유찰횟수·매각기일 D-day로 정리한 진행 중 경매 물건 34건. 무료 회원 열람.">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/thehyunjang-auction/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1116">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"CollectionPage",
+  "name":"더현장 옥션 — 법원경매 물건 정보",
+  "url":"https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html",
+  "about":"포항·경주·대구·경북 진행 중 법원경매 물건",
+  "isPartOf":{"@type":"WebSite","name":"더현장 경매임장센터","url":"https://sangjun-park-psj.github.io/thehyunjang-auction/"},
+  "provider":{"@type":"ProfessionalService","name":"더현장 경매임장센터","telephone":"+82-10-3203-1347"}
+}
+</script>
+<style>
+/* ============================================================
+   더현장 옥션 (auction.html) — 독립 디자인 시스템 "레저"
+   · 색: 종이빛 배경 + 잉크 글자 + 딥틸(신뢰) + 시그널 레드(D-day)
+   · 숫자는 tabular-nums, 라벨은 대문자 letterspacing
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#12161B; --ink-2:#333C47; --muted:#6A7380; --faint:#98A0AA;
+  --paper:#F6F3ED; --paper-2:#EFEBE2; --card:#FFFFFF;
+  --line:#E3DDD1; --line-2:#CFC8B8;
+  --teal:#12594A; --teal-2:#0C4034; --mint:#DCEFE6; --mint-2:#EAF6F0;
+  --signal:#CF3B26; --signal-soft:#FBEAE6; --amber:#9A6A16; --amber-soft:#FBF1DC;
+  --violet:#4B3AA8;
+  --r:14px; --r-lg:20px;
+  --shadow:0 1px 2px rgba(18,22,27,.05),0 8px 24px -18px rgba(18,22,27,.4);
+  --shadow-lg:0 2px 4px rgba(18,22,27,.06),0 24px 60px -32px rgba(18,22,27,.5);
+  --max:1180px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);
+  -webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;
+  background-image:radial-gradient(circle at 12% -8%,#FFFFFF 0%,rgba(255,255,255,0) 46%);
+}
+h1,h2,h3,h4{margin:0;line-height:1.28;letter-spacing:-.025em;font-weight:800}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font-family:inherit;font-size:.95rem;color:inherit}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px;border-radius:6px}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.lbl{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+/* ---------- 상단 바 ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(12,17,22,.94);backdrop-filter:blur(14px) saturate(1.3);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar-in{display:flex;align-items:center;gap:18px;height:62px}
+.tb-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.tb-mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(150deg,#1E7D66,#0C4034);color:#fff;font-weight:900;font-size:.95rem;letter-spacing:-.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.tb-name{font-weight:900;font-size:1.02rem;letter-spacing:-.02em;line-height:1.1}
+.tb-name em{font-style:normal;color:#8FD9C2}
+.tb-sub{display:block;font-size:.6rem;letter-spacing:.16em;color:rgba(255,255,255,.5);font-weight:700;margin-top:2px}
+.tb-nav{display:flex;gap:2px;margin-left:10px;overflow:auto;scrollbar-width:none}
+.tb-nav::-webkit-scrollbar{display:none}
+.tb-nav a{padding:8px 11px;border-radius:8px;font-size:.86rem;font-weight:600;color:rgba(255,255,255,.72);white-space:nowrap;transition:background-color .15s,color .15s}
+.tb-nav a:hover{background:rgba(255,255,255,.09);color:#fff}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.tb-state{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:#9FE3CE;background:rgba(30,125,102,.22);border:1px solid rgba(143,217,194,.34);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.tb-state.is-locked{color:rgba(255,255,255,.72);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.tb-state i{width:6px;height:6px;border-radius:99px;background:currentColor;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-weight:800;letter-spacing:-.01em;transition:transform .12s,background-color .15s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-solid{background:var(--teal);color:#fff;padding:10px 15px;font-size:.9rem;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 6px 16px -10px rgba(12,64,52,.9)}
+.btn-solid:hover{background:var(--teal-2)}
+.btn-kakao{background:#FEE500;color:#391C1A;padding:10px 15px;font-size:.9rem}
+.btn-kakao:hover{background:#F5DC00}
+.btn-line{border:1.5px solid var(--line-2);color:var(--ink-2);background:#fff;padding:9px 14px;font-size:.87rem}
+.btn-line:hover{border-color:var(--ink-2);background:var(--paper-2)}
+.btn-ghost{color:rgba(255,255,255,.86);border:1.5px solid rgba(255,255,255,.26);padding:9px 13px;font-size:.84rem}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:7px 11px;font-size:.82rem;border-radius:8px}
+
+/* ---------- 히어로 ---------- */
+.hero{position:relative;background:#0C1116;color:#fff;overflow:hidden;padding:clamp(30px,4.4vw,54px) 0 clamp(26px,3.6vw,44px)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 420px at 82% -10%,rgba(30,125,102,.42) 0%,rgba(30,125,102,0) 62%),
+  radial-gradient(600px 360px at 4% 108%,rgba(75,58,168,.24) 0%,rgba(75,58,168,0) 66%);
+  pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:76px 76px;
+  -webkit-mask-image:radial-gradient(760px 420px at 68% 0%,#000 0%,transparent 78%);
+          mask-image:radial-gradient(760px 420px at 68% 0%,#000 0%,transparent 78%)}
+.hero .container{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.24fr .76fr;gap:clamp(22px,3.4vw,44px);align-items:end}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.12em;color:#8FD9C2;border:1px solid rgba(143,217,194,.32);background:rgba(30,125,102,.16);padding:6px 11px;border-radius:99px;margin-bottom:16px}
+.hero-kicker i{width:5px;height:5px;border-radius:99px;background:#8FD9C2}
+.hero h1{font-size:clamp(1.85rem,3.9vw,3.05rem);letter-spacing:-.04em;line-height:1.14}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.2em;height:.32em;background:rgba(143,217,194,.22);border-radius:2px;z-index:-1}
+.hero-lead{margin-top:16px;font-size:clamp(.94rem,1.25vw,1.04rem);color:rgba(255,255,255,.76);max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 15px}
+.fact b{display:block;font-size:1.5rem;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.1}
+.fact b span{font-size:.82rem;font-weight:700;color:rgba(255,255,255,.6);margin-left:2px}
+.fact .lbl{color:rgba(255,255,255,.46);display:block;margin-top:5px}
+.fact.is-key{background:linear-gradient(155deg,rgba(30,125,102,.34),rgba(12,64,52,.3));border-color:rgba(143,217,194,.32);grid-column:1/-1}
+.fact.is-key b{color:#B7F0DD}
+
+/* 상단 고지 */
+.disclaim{display:flex;gap:11px;align-items:flex-start;background:rgba(207,59,38,.1);border:1px solid rgba(207,59,38,.3);border-radius:12px;padding:12px 14px;margin-top:24px;color:rgba(255,255,255,.82);font-size:.82rem;line-height:1.62}
+.disclaim svg{flex:0 0 auto;width:17px;height:17px;margin-top:2px;color:#F2A08E}
+.disclaim b{color:#FFD9D1}
+
+/* ---------- 필터 ---------- */
+.filters{position:sticky;top:62px;z-index:50;background:rgba(246,243,237,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0 11px}
+.f-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.search{position:relative;flex:1 1 230px;min-width:170px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint)}
+.search input{width:100%;padding:10px 12px 10px 35px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;font-size:.92rem}
+.search input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(18,89,74,.1)}
+.f-sel{position:relative}
+.f-sel select{appearance:none;padding:10px 32px 10px 12px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;font-size:.88rem;font-weight:600;color:var(--ink-2)}
+.f-sel::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:99px;border:1.5px solid var(--line-2);background:#fff;font-size:.83rem;font-weight:700;color:var(--ink-2);transition:all .14s}
+.chip:hover{border-color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .c{font-size:.72rem;opacity:.62;font-variant-numeric:tabular-nums}
+.f-meta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
+.f-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.f-reset{font-size:.8rem;font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 섹션 ---------- */
+section{scroll-margin-top:130px}
+.sec{padding:clamp(34px,4.6vw,58px) 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.35rem,2.5vw,1.85rem)}
+.sec-head p{color:var(--muted);font-size:.9rem;margin-top:7px;max-width:62ch}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:.68rem;font-weight:900;letter-spacing:.16em;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+.eyebrow::before{content:"";width:16px;height:2px;background:var(--teal);border-radius:2px}
+
+/* ---------- 물건 카드 ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:border-color .16s,box-shadow .16s,transform .16s}
+.card:hover{border-color:var(--line-2);box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.card-top{display:flex;align-items:center;gap:8px;padding:13px 16px 0;flex-wrap:wrap}
+.case{font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.court{font-size:.7rem;font-weight:700;color:var(--muted);padding:2px 7px;border-radius:5px;background:var(--paper-2)}
+.dday{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:900;padding:4px 9px;border-radius:99px;background:var(--signal-soft);color:var(--signal);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.dday.is-soon{background:#FFE9E4;color:#B72E19}
+.dday.is-week{background:var(--amber-soft);color:var(--amber)}
+.dday.is-later{background:var(--paper-2);color:var(--ink-2)}
+.dday.is-past{background:#EDEAE3;color:var(--faint)}
+.card-body{padding:10px 16px 0;flex:1}
+.card-title{font-size:1.03rem;font-weight:800;letter-spacing:-.02em;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-addr{font-size:.8rem;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.price-row{display:flex;align-items:flex-end;gap:14px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.price-main{flex:0 0 auto}
+.price-main .lbl{display:block;margin-bottom:2px}
+.price-main b{font-size:1.34rem;font-weight:900;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--teal)}
+.price-main b span{font-size:.78rem;font-weight:800;margin-left:1px}
+.price-side{flex:1;min-width:0;text-align:right}
+.price-side s{display:block;font-size:.82rem;color:var(--faint);font-variant-numeric:tabular-nums}
+.disc{display:inline-flex;align-items:baseline;gap:3px;margin-top:3px;font-size:.8rem;font-weight:800;color:var(--signal);font-variant-numeric:tabular-nums}
+.disc b{font-size:1.02rem;letter-spacing:-.03em}
+.gauge{height:5px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-top:9px}
+.gauge i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1E7D66,#4B3AA8)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:11px;font-size:.78rem;color:var(--ink-2)}
+.meta span{display:inline-flex;align-items:center;gap:4px}
+.meta em{font-style:normal;color:var(--faint);font-size:.72rem;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tag{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--mint-2);color:var(--teal);border:1px solid #CDE7DA}
+.tag.warn{background:var(--amber-soft);color:var(--amber);border-color:#EFDCB6}
+.tag.alert{background:var(--signal-soft);color:var(--signal);border-color:#F3C9C0}
+.card-foot{display:flex;gap:7px;padding:13px 16px;margin-top:13px;border-top:1px solid var(--line);background:linear-gradient(180deg,#FFF,#FCFBF8)}
+.card-foot .btn{flex:1}
+/* 잠금 카드 */
+.card.is-locked{filter:blur(5px) saturate(.5);pointer-events:none;user-select:none;opacity:.72}
+.gate{position:relative;margin-top:18px;background:linear-gradient(155deg,#0F2C25,#0C1F1A);color:#fff;border-radius:var(--r-lg);padding:clamp(22px,3.4vw,34px);overflow:hidden;border:1px solid rgba(143,217,194,.2);box-shadow:var(--shadow-lg)}
+.gate::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 300px at 88% -20%,rgba(30,125,102,.5),transparent 62%)}
+.gate-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,38px);align-items:center}
+.gate h3{font-size:clamp(1.24rem,2.2vw,1.6rem);line-height:1.32;letter-spacing:-.03em}
+.gate h3 em{font-style:normal;color:#9FE3CE}
+.gate p{color:rgba(255,255,255,.72);font-size:.9rem;margin-top:10px}
+.gate ul{margin-top:16px;display:grid;gap:7px}
+.gate li{display:flex;gap:8px;font-size:.86rem;color:rgba(255,255,255,.8)}
+.gate li svg{width:15px;height:15px;flex:0 0 auto;color:#8FD9C2;margin-top:2px}
+.gate-form{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px}
+.gate-form .gf-title{font-size:.95rem;font-weight:800;color:#fff;margin-bottom:3px}
+.gate-form .gf-sub{font-size:.78rem;color:rgba(255,255,255,.62);margin-bottom:13px}
+.field{margin-bottom:9px}
+.field label{display:block;font-size:.74rem;font-weight:800;letter-spacing:.04em;color:rgba(255,255,255,.66);margin-bottom:4px}
+.field input{width:100%;padding:10px 12px;border-radius:9px;border:1.5px solid rgba(255,255,255,.2);background:rgba(0,0,0,.24);color:#fff;font-size:.92rem}
+.field input::placeholder{color:rgba(255,255,255,.38)}
+.field input:focus{border-color:#8FD9C2;outline:none;box-shadow:0 0 0 3px rgba(143,217,194,.16)}
+.consent{display:flex;gap:9px;align-items:flex-start;margin:11px 0 13px;font-size:.75rem;line-height:1.55;color:rgba(255,255,255,.66)}
+.consent input{margin-top:2px;width:16px;height:16px;accent-color:#8FD9C2;flex:0 0 auto}
+.consent b{color:#FFD9D1;font-weight:700}
+.form-msg{font-size:.78rem;font-weight:700;color:#FFB4A4;min-height:1.1em;margin-top:7px}
+.gate-form .btn{width:100%;justify-content:center;padding:12px;font-size:.95rem;margin-top:1px}
+.gf-note{font-size:.72rem;color:rgba(255,255,255,.5);margin-top:10px;text-align:center;line-height:1.6}
+/* 회원 상태 표시 */
+.member-bar{display:flex;align-items:center;gap:10px;background:var(--mint-2);border:1px solid #CDE7DA;border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:.85rem;color:var(--teal);flex-wrap:wrap}
+.member-bar svg{width:16px;height:16px;flex:0 0 auto}
+.member-bar b{font-weight:800}
+.member-bar button{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 캘린더 ---------- */
+.cal-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.cal{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
+.cal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cal-head b{font-size:.98rem;font-weight:800;font-variant-numeric:tabular-nums}
+.cal-head .cal-nav{display:flex;gap:6px}
+.cal-nav button{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line-2);display:grid;place-items:center;color:var(--ink-2);background:#fff}
+.cal-nav button:hover{border-color:var(--ink-2)}
+.cal-nav button:disabled{opacity:.35;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal-dow{font-size:.68rem;font-weight:900;letter-spacing:.1em;color:var(--faint);text-align:center;padding:9px 0;background:#FCFBF8;border-bottom:1px solid var(--line)}
+.cal-dow:nth-child(1){color:var(--signal)}
+.cal-cell{position:relative;aspect-ratio:1/.92;padding:5px;border-right:1px solid #F2EEE6;border-bottom:1px solid #F2EEE6;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;background:#fff;transition:background-color .12s}
+.cal-cell:nth-child(7n){border-right:0}
+.cal-cell .d{font-size:.78rem;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;width:22px;height:22px;display:grid;place-items:center;border-radius:99px}
+.cal-cell.is-empty{background:#FCFBF8}
+.cal-cell.has{cursor:pointer}
+.cal-cell.has:hover{background:var(--mint-2)}
+.cal-cell.has .d{font-weight:900;color:var(--ink)}
+.cal-cell .cnt{font-size:.62rem;font-weight:900;color:var(--teal);background:var(--mint);border-radius:99px;padding:1px 5px;font-variant-numeric:tabular-nums;line-height:1.5}
+.cal-cell.is-today .d{background:var(--ink);color:#fff}
+.cal-cell.is-active{background:#E4F2EC;box-shadow:inset 0 0 0 2px var(--teal)}
+.cal-legend{display:flex;gap:12px;padding:10px 16px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+.cal-legend i{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--teal);margin-right:5px}
+.cal-side{display:grid;gap:10px}
+.next-item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);text-align:left;width:100%;transition:border-color .14s,transform .14s}
+.next-item:hover{border-color:var(--teal);transform:translateX(2px)}
+.next-date{flex:0 0 auto;text-align:center;border-right:1px solid var(--line);padding-right:12px;min-width:52px}
+.next-date b{display:block;font-size:1.02rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.next-date span{font-size:.66rem;font-weight:800;color:var(--signal);letter-spacing:.04em}
+.next-body{min-width:0;flex:1}
+.next-body b{display:block;font-size:.86rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-body span{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- 읽는 법 ---------- */
+.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.how-card{border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;background:linear-gradient(180deg,#FFF,#FCFBF8);position:relative;overflow:hidden}
+.how-card::after{content:attr(data-n);position:absolute;right:10px;top:2px;font-size:2.6rem;font-weight:900;color:#F1EDE4;letter-spacing:-.06em;line-height:1}
+.how-card h4{font-size:.95rem;margin-bottom:6px;position:relative}
+.how-card p{font-size:.82rem;color:var(--muted);position:relative;line-height:1.65}
+.how-card code{font-size:.8rem;background:var(--paper-2);border-radius:4px;padding:1px 5px;font-variant-numeric:tabular-nums}
+
+/* ---------- 계산기 ---------- */
+.calc{background:#0C1116;color:#fff;border-radius:var(--r-lg);padding:clamp(22px,3.2vw,34px);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.calc::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 300px at 92% 8%,rgba(75,58,168,.4),transparent 64%);pointer-events:none}
+.calc-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-items:center}
+.calc h3{font-size:clamp(1.2rem,2.1vw,1.5rem)}
+.calc p{color:rgba(255,255,255,.7);font-size:.88rem;margin-top:9px}
+.calc-form{display:flex;flex-direction:column;gap:10px}
+.calc-field{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:4px 12px}
+.calc-field input{flex:1;min-width:0;background:none;border:0;color:#fff;padding:9px 0;font-size:1.02rem;font-weight:800;font-variant-numeric:tabular-nums;outline:none}
+.calc-field span{font-size:.84rem;color:rgba(255,255,255,.5);font-weight:700}
+.calc-check{display:flex;align-items:center;gap:8px;font-size:.84rem;color:rgba(255,255,255,.76)}
+.calc-check input{width:17px;height:17px;accent-color:#8FD9C2}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:3px}
+.calc-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:12px 13px}
+.calc-box .lbl{color:rgba(255,255,255,.48)}
+.calc-box b{display:block;font-size:1.16rem;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:3px;color:#B7F0DD}
+.calc-box.is-main{background:rgba(30,125,102,.24);border-color:rgba(143,217,194,.36)}
+.calc-note{font-size:.72rem;color:rgba(255,255,255,.46);margin-top:2px}
+
+/* ---------- CTA ---------- */
+.cta-band{background:linear-gradient(160deg,#F0EAE0,#F8F5EF);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cta-in{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,3vw,40px);align-items:center}
+.cta-in h2{font-size:clamp(1.35rem,2.6vw,1.95rem);line-height:1.3}
+.cta-in p{color:var(--muted);margin-top:10px;font-size:.92rem;max-width:56ch}
+.cta-actions{display:flex;flex-direction:column;gap:9px}
+.cta-actions .btn{padding:13px 16px;font-size:.95rem;justify-content:flex-start}
+.cta-actions small{font-size:.74rem;color:var(--muted);text-align:center}
+
+/* ---------- 푸터 ---------- */
+.ft{background:#0C1116;color:rgba(255,255,255,.66);padding:clamp(28px,3.4vw,44px) 0 26px;font-size:.84rem}
+.ft-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+.ft h4{color:#fff;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:11px;font-weight:900}
+.ft a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ft ul{display:grid;gap:7px}
+.ft-brand{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.ft-brand .tb-mark{width:26px;height:26px;font-size:.82rem;border-radius:8px}
+.ft-brand b{color:#fff;font-size:.98rem;font-weight:900}
+.ft-disclaim{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:.78rem;line-height:1.75;color:rgba(255,255,255,.56)}
+.ft-disclaim b{color:rgba(255,255,255,.8)}
+.ft-bottom{margin-top:14px;font-size:.74rem;color:rgba(255,255,255,.38);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- 상세 드로어 ---------- */
+.drawer-bg{position:fixed;inset:0;background:rgba(10,14,18,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s;z-index:80}
+.drawer-bg.is-open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--paper);z-index:81;transform:translateX(102%);transition:transform .28s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;box-shadow:-30px 0 70px -40px rgba(0,0,0,.6)}
+.drawer.is-open{transform:none}
+.dr-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:12px;background:#fff;position:relative}
+.dr-head .case{font-size:.8rem}
+.dr-head h3{font-size:1.08rem;margin-top:3px;line-height:1.36;padding-right:34px}
+.dr-close{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted);background:var(--paper-2)}
+.dr-close:hover{background:var(--line)}
+.dr-body{overflow:auto;padding:16px 20px 26px;flex:1}
+.dr-sec{margin-bottom:18px}
+.dr-sec h4{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin-bottom:8px;font-weight:900}
+.dr-price{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dr-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.dr-box .lbl{display:block;margin-bottom:3px;color:var(--faint)}
+.dr-box b{font-size:1.08rem;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dr-box.is-key b{color:var(--teal)}
+.dr-box s{font-size:.8rem;color:var(--faint);font-variant-numeric:tabular-nums}
+.dr-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.85rem}
+.dr-table th{width:33%;text-align:left;padding:9px 12px;background:#FCFBF8;border-bottom:1px solid var(--line);color:var(--muted);font-weight:700;font-size:.76rem;vertical-align:top}
+.dr-table td{padding:9px 12px;border-bottom:1px solid var(--line);font-weight:600;word-break:break-all}
+.dr-table tr:last-child th,.dr-table tr:last-child td{border-bottom:0}
+.dr-flags{display:grid;gap:8px}
+.dr-flag{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:11px 12px}
+.dr-flag.is-alert{border-left-color:var(--signal)}
+.dr-flag b{font-size:.84rem;font-weight:800;display:block}
+.dr-flag p{font-size:.79rem;color:var(--muted);margin-top:2px;line-height:1.6}
+.dr-bigo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:.82rem;line-height:1.75;color:var(--ink-2);white-space:pre-wrap}
+.dr-check{list-style:none;display:grid;gap:6px}
+.dr-check li{display:flex;gap:8px;font-size:.81rem;color:var(--ink-2);line-height:1.6}
+.dr-check li::before{content:"✓";color:var(--teal);font-weight:900;flex:0 0 auto}
+.dr-foot{padding:13px 20px;border-top:1px solid var(--line);background:#fff;display:flex;gap:8px}
+.dr-foot .btn{flex:1;padding:12px;font-size:.9rem}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:.86rem;font-weight:700;padding:11px 18px;border-radius:99px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* 빈 결과 */
+.empty{grid-column:1/-1;text-align:center;padding:44px 20px;border:1.5px dashed var(--line-2);border-radius:var(--r-lg);color:var(--muted);background:#FCFBF8}
+.empty b{display:block;color:var(--ink);font-size:1rem;margin-bottom:6px}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-facts{grid-template-columns:repeat(2,1fr)}
+  .fact.is-key{grid-column:auto}
+  .gate-in,.calc-in,.cta-in,.cal-wrap{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:1fr 1fr}
+  .ft-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .tb-nav{display:none}
+  .tb-sub{display:none}
+  .tb-right .tb-state span{display:none}
+  .cards{grid-template-columns:1fr}
+  .filters{top:62px}
+  .hero-facts{grid-template-columns:1fr 1fr}
+  .fact b{font-size:1.24rem}
+  .how-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr}
+  .ft-disclaim{margin-top:18px}
+  .dr-price{grid-template-columns:1fr 1fr}
+  .price-main b{font-size:1.24rem}
+  .cal-cell{aspect-ratio:1/1;padding:3px}
+  .cal-cell .cnt{font-size:.56rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link sr" href="#list">물건 목록으로 바로가기</a>
+
+<!-- ===================== 상단 바 ===================== -->
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="tb-brand" href="index.html" aria-label="더현장 경매임장센터 홈으로">
+      <span class="tb-mark" aria-hidden="true">더</span>
+      <span class="tb-name">더현장 <em>옥션</em><span class="tb-sub">AUCTION LEDGER</span></span>
+    </a>
+    <nav class="tb-nav" aria-label="더현장 옥션 메뉴">
+      <a href="#list">물건찾기</a>
+      <a href="#calendar">기일 캘린더</a>
+      <a href="#howto">읽는 법</a>
+      <a href="#calc">보증금 계산</a>
+      <a href="#request">임장·입찰 의뢰</a>
+    </nav>
+    <div class="tb-right">
+      <span class="tb-state is-locked" id="tbState"><i></i><span>무료 열람 전</span></span>
+      <a class="btn btn-ghost btn-sm" href="index.html">임장센터 홈</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 히어로 ===================== -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-kicker"><i></i>대법원 법원경매정보 공개 공고 기준 · 2026.12.12 조회</span>
+        <h1 id="heroTitle">경매 물건은,<br><span class="u">숫자로 먼저</span> 읽습니다.</h1>
+        <p class="hero-lead">
+          포항·경주·대구·경북에서 지금 입찰이 남아 있는 물건을 감정가·최저가·할인율·유찰횟수·매각기일로 정리했습니다.
+          광고 문구 대신 공고에 적힌 숫자와 유의사항만 담았습니다. 무료 회원으로 등록하면 전체 목록과 상세가 열립니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#list" id="heroCta">물건 보기</a>
+          <a class="btn btn-line" href="#request">임장대행·입찰대리 의뢰</a>
+        </div>
+      </div>
+      <div class="hero-facts" aria-label="수록 현황">
+        <div class="fact is-key"><b class="num">{N}<span>건</span></b><span class="lbl">진행 중 수록 물건</span></div>
+        <div class="fact"><b class="num">{AVG}<span>%</span></b><span class="lbl">평균 할인율</span></div>
+        <div class="fact"><b class="num">{MAXD}<span>%</span></b><span class="lbl">최대 할인</span></div>
+        <div class="fact"><b class="num">{NDATE}<span>일</span></b><span class="lbl">매각기일</span></div>
+        <div class="fact"><b class="num">{NREG}<span>개 지역</span></b><span class="lbl">포항·경주·대구·경북</span></div>
+      </div>
+    </div>
+    <div class="disclaim">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5"/><path d="M12 17.2v.1"/></svg>
+      <p><b>투자 책임 고지</b> — 본 사이트에 제공되는 경매 정보는 대법원 공개 공고를 바탕으로 정리한 참고 자료이며, 최종 권리분석·현장 확인·입찰 및 투자 결정과 그 결과에 대한 모든 법적·경제적 책임은 이용자 본인에게 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 필터 ===================== -->
+<div class="filters" id="filters">
+  <div class="container">
+    <div class="f-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.4"/><path d="m15.4 15.4 4.4 4.4"/></svg>
+        <input id="q" type="search" placeholder="지역·건물명·사건번호로 찾기 (예: 구룡포, 아파트, 2025타경389)" aria-label="물건 검색">
+      </div>
+      <div class="f-sel">
+        <select id="fDate" aria-label="매각기일">
+          <option value="">기일 전체</option>
+        </select>
+      </div>
+      <div class="f-sel">
+        <select id="fPrice" aria-label="최저가 구간">
+          <option value="">최저가 전체</option>
+          <option value="0-3000">3,000만 원 이하</option>
+          <option value="3000-10000">3,000만 ~ 1억</option>
+          <option value="10000-30000">1억 ~ 3억</option>
+          <option value="30000-99999999">3억 이상</option>
+        </select>
+      </div>
+      <div class="f-sel">
+        <select id="fChance" aria-label="유찰 횟수">
+          <option value="">유찰 전체</option>
+          <option value="new">신건(유찰 0회)</option>
+          <option value="1-2">유찰 1~2회</option>
+          <option value="3-5">유찰 3~5회</option>
+          <option value="6-99">유찰 6회 이상</option>
+        </select>
+      </div>
+      <div class="f-sel">
+        <select id="fSort" aria-label="정렬">
+          <option value="date">매각기일 임박순</option>
+          <option value="discount">할인율 높은순</option>
+          <option value="price">최저가 낮은순</option>
+          <option value="appraisal">감정가 높은순</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="regionChips" role="group" aria-label="지역 선택">
+      <button class="chip" data-region="" aria-pressed="true">전체 <span class="c" data-c="all"></span></button>
+      <button class="chip" data-region="포항" aria-pressed="false">포항 <span class="c" data-c="포항"></span></button>
+      <button class="chip" data-region="경주" aria-pressed="false">경주 <span class="c" data-c="경주"></span></button>
+      <button class="chip" data-region="대구" aria-pressed="false">대구 <span class="c" data-c="대구"></span></button>
+      <button class="chip" data-region="경북" aria-pressed="false">경북 <span class="c" data-c="경북"></span></button>
+      <span style="width:1px;height:20px;background:var(--line-2);margin:0 4px" aria-hidden="true"></span>
+      <button class="chip" data-kind="apt" aria-pressed="false">아파트</button>
+      <button class="chip" data-kind="house" aria-pressed="false">주택</button>
+      <button class="chip" data-kind="villa" aria-pressed="false">빌라</button>
+      <button class="chip" data-kind="comm" aria-pressed="false">상가·근린</button>
+      <button class="chip" data-kind="land" aria-pressed="false">대지·임야</button>
+      <button class="chip" data-kind="farm" aria-pressed="false">농지</button>
+    </div>
+    <div class="f-meta">
+      <span><b id="resultCount">0</b>건 표시</span>
+      <span id="filterSummary"></span>
+      <button class="f-reset" id="resetBtn" type="button">필터 초기화</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 목록 ===================== -->
+<section class="sec" id="list" aria-labelledby="listTitle" style="padding-top:26px">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Auction list</span>
+        <h2 id="listTitle">진행 중 경매 물건</h2>
+        <p>감정가 대비 최저가가 얼마인지, 몇 번 유찰됐는지, 기일이 언제인지 먼저 보세요. 카드를 누르면 공고 기재사항과 확인 포인트가 열립니다.</p>
+      </div>
+      <span class="lbl" id="asOf"></span>
+    </div>
+
+    <div class="member-bar" id="memberBar" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+      <span><b id="memberName">회원</b>님 — 무료 열람 중입니다. 전체 <b data-n></b>건과 상세를 모두 보실 수 있습니다.</span>
+      <button type="button" id="logoutBtn">등록 정보 지우기</button>
+    </div>
+
+    <div class="cards" id="cards"></div>
+    <p id="gateAnchor"></p>
+    <div class="gate" id="gate" hidden>
+      <div class="gate-in">
+        <div>
+          <h3>지금은 <em>무료 회원</em>으로<br>전체 물건을 엽니다.</h3>
+          <p>이름과 연락처만 남기면 바로 전체 열람이 열립니다. 결제·문자 광고 없이, 등록 정보는 이 브라우저에만 저장됩니다.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>진행 중 물건 <b data-n></b>건 전체 목록·상세</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>공고 기재 유의사항과 확인 포인트</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>기일 캘린더·입찰 보증금 계산</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>공인중개사·매수신청대리인에게 바로 문의</li>
+          </ul>
+        </div>
+        <form class="gate-form" id="gateForm" novalidate>
+          <div class="gf-title">무료 열람 등록</div>
+          <div class="gf-sub">30초면 끝납니다. 이름과 연락처(휴대폰 또는 이메일) 중 편한 것.</div>
+          <div class="field">
+            <label for="gName">이름</label>
+            <input id="gName" name="name" type="text" autocomplete="name" placeholder="홍길동" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="gContact">연락처 (휴대폰 또는 이메일)</label>
+            <input id="gContact" name="contact" type="text" autocomplete="tel" placeholder="010-0000-0000 또는 me@example.com" maxlength="60">
+          </div>
+          <label class="consent" for="gAgree">
+            <input id="gAgree" type="checkbox">
+            <span>[필수] <b>본 사이트에 제공되는 경매 정보는 대법원 공개 공고를 바탕으로 정리한 참고 자료이며, 최종 권리분석·현장 확인·입찰 및 투자 결정과 그 결과에 대한 모든 법적·경제적 책임은 이용자 본인에게 있음</b>에 동의합니다.</span>
+          </label>
+          <button class="btn btn-kakao" type="submit" style="background:#8FD9C2;color:#062A22">무료로 전체 열람하기</button>
+          <p class="form-msg" id="gateMsg" role="alert"></p>
+          <p class="gf-note">입력한 정보는 서버로 전송되지 않고 이 기기의 저장소(localStorage)에만 남습니다. 언제든 지울 수 있습니다.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 캘린더 ===================== -->
+<section class="sec" id="calendar" aria-labelledby="calTitle" style="background:linear-gradient(180deg,#FBF9F5,#F6F3ED);border-top:1px solid var(--line)">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Calendar</span>
+        <h2 id="calTitle">매각기일 캘린더</h2>
+        <p>날짜에 표시된 숫자는 그날 법정에 나온 물건 수입니다. 날짜를 누르면 아래 목록이 그 기일로 좁혀집니다.</p>
+      </div>
+    </div>
+    <div class="cal-wrap">
+      <div class="cal">
+        <div class="cal-head">
+          <b id="calMonth">2026년 12월</b>
+          <div class="cal-nav">
+            <button type="button" id="calPrev" aria-label="이전 달">‹</button>
+            <button type="button" id="calNext" aria-label="다음 달">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend"><span><i></i>매각기일 있음</span><span>숫자 = 그날 물건 수</span><span>※ 기일은 법원 사정으로 변경·취소될 수 있습니다.</span></div>
+      </div>
+      <div class="cal-side" id="calSide"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 읽는 법 ===================== -->
+<section class="sec how" id="howto" aria-labelledby="howTitle">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">How to read</span>
+        <h2 id="howTitle">숫자 네 개만 보면 절반은 보입니다</h2>
+        <p>경매 사이트마다 용어가 달라 헷갈립니다. 이 페이지에서 쓰는 숫자의 뜻은 이렇습니다.</p>
+      </div>
+    </div>
+    <div class="how-grid">
+      <div class="how-card" data-n="1">
+        <h4>감정가</h4>
+        <p>감정평가사가 매긴 기준 가격입니다. 시세와 다를 수 있고, 낡은 감정은 실제와 벌어집니다. <code>감정가 ≠ 시세</code></p>
+      </div>
+      <div class="how-card" data-n="2">
+        <h4>최저매각가</h4>
+        <p>이 가격 이상으로만 입찰할 수 있는 하한선입니다. 유찰될 때마다 보통 20~30%씩 내려갑니다.</p>
+      </div>
+      <div class="how-card" data-n="3">
+        <h4>할인율</h4>
+        <p>감정가 대비 최저가가 얼마나 낮은지를 % 로 표시합니다. 높다고 무조건 좋은 물건은 아닙니다 — 유찰 이유를 봐야 합니다.</p>
+      </div>
+      <div class="how-card" data-n="4">
+        <h4>유찰·회차</h4>
+        <p>신건은 1회차(유찰 0회)입니다. 회차가 높을수록 싸지만, 권리·점유 문제가 남아 있을 가능성도 함께 커집니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 계산기 ===================== -->
+<section class="sec" id="calc" aria-labelledby="calcTitle">
+  <div class="container">
+    <div class="calc">
+      <div class="calc-in">
+        <div>
+          <h3 id="calcTitle">입찰 보증금, 얼마를 준비해야 할까</h3>
+          <p>최저매각가를 넣으면 매수신청보증금이 바로 계산됩니다. 보통 최저가의 10%, 재매각·특별매각 조건은 20%입니다. 잔금은 매각허가결정 확정 후 한 달 안에 냅니다.</p>
+          <p style="font-size:.78rem;opacity:.6;margin-top:12px">※ 보증금 비율은 공고문에 표시된 조건이 우선합니다. 이 계산기는 준비 금액을 가늠하기 위한 참고값입니다.</p>
+        </div>
+        <div class="calc-form">
+          <div class="calc-field">
+            <input id="calcMin" type="text" inputmode="numeric" value="100,000,000" aria-label="최저매각가(원)">
+            <span>원</span>
+          </div>
+          <label class="calc-check"><input type="checkbox" id="calcRe"> 재매각·특별매각 조건(보증금 20%)</label>
+          <div class="calc-out">
+            <div class="calc-box is-main"><span class="lbl">매수신청보증금</span><b id="calcDep">10,000,000원</b></div>
+            <div class="calc-box"><span class="lbl">잔금(보증금 제외)</span><b id="calcBal">90,000,000원</b></div>
+          </div>
+          <p class="calc-note">입찰 당일 은행 보증서·현금 준비 여부를 미리 확인하세요. 보증금을 내지 못하면 입찰 자체가 무효가 됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="sec cta-band" id="request" aria-labelledby="ctaTitle">
+  <div class="container">
+    <div class="cta-in">
+      <div>
+        <span class="eyebrow">Field inspection</span>
+        <h2 id="ctaTitle">숫자 다음은, 사람이 직접 가서 봐야 합니다</h2>
+        <p>
+          공고에는 안 적혀 있는 것이 현장에 있습니다. 누가 살고 있는지, 비가 새는지, 주차가 되는지, 관리비가 밀렸는지.
+          공인중개사이자 대구지방법원 등록 매수신청대리인(제12-24-9호)이 직접 다녀와 사진과 체크리스트로 정리해 드립니다.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-kakao" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.6 1.7 4.9 4.3 6.3-.2.7-.8 2.4-.9 2.8 0 .5.4.5.8.3.3-.2 2.1-1.4 2.9-1.9.7.1 1.4.2 2.1.2 5.1 0 9.2-3.2 9.2-7.2S17.1 3 12 3Z"/></svg>
+          카카오톡으로 임장 문의
+        </a>
+        <a class="btn btn-solid" href="tel:01032031347">전화 상담 010-3203-1347</a>
+        <a class="btn btn-line" href="index.html#pricing">요금·절차 보기</a>
+        <small>기본 임장 15만 원~ · 특수 물건 25만 원~ · 긴급 당일 30만 원~</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 푸터 ===================== -->
+<footer class="ft">
+  <div class="container">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand"><span class="tb-mark" aria-hidden="true">더</span><b>더현장 옥션</b></div>
+        <p style="line-height:1.7">대법원 법원경매정보 공개 공고를 정리한 무료 경매 정보 페이지입니다. 운영: 더현장 경매임장센터 · 스마트팜공인중개사사무소</p>
+        <p style="margin-top:10px">대표 박상준 (공인중개사)<br>대구지방법원 매수신청대리인 제12-24-9호</p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="#list">물건 목록</a></li>
+          <li><a href="#calendar">기일 캘린더</a></li>
+          <li><a href="#howto">숫자 읽는 법</a></li>
+          <li><a href="#calc">보증금 계산</a></li>
+          <li><a href="index.html">더현장 경매임장센터</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <ul>
+          <li><a href="tel:01032031347">010-3203-1347</a></li>
+          <li><a href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a></li>
+          <li><a href="https://www.courtauction.go.kr/" target="_blank" rel="noopener noreferrer">대법원 법원경매정보</a></li>
+          <li><a href="index.html#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-disclaim">
+      <b>투자 책임 고지.</b> 본 사이트에 제공되는 경매 정보는 대법원 공개 공고를 바탕으로 정리한 참고 자료이며, 최종 권리분석·현장 확인·입찰 및 투자 결정과 그 결과에 대한 모든 법적·경제적 책임은 이용자 본인에게 있습니다.
+      수록된 물건 정보는 2026년 12월 12일 조회 기준이며, 매각기일·최저매각가격·권리관계는 법원의 정정·취소 공고로 달라질 수 있습니다. 입찰 전 반드시 대법원 법원경매정보의 해당 사건 공고문과 등기사항전부증명서·매각물건명세서를 직접 확인하시기 바랍니다.
+      본 페이지는 특정 물건의 매수 권유나 투자 자문이 아니며, 법률·세무 자문은 해당 전문가의 영역입니다.
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 더현장 경매임장센터. All rights reserved.</span>
+      <span>데이터 출처: 대법원 법원경매정보(courtauction.go.kr) 공개 공고</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== 상세 드로어 ===================== -->
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" aria-hidden="true">
+  <div class="dr-head">
+    <div style="min-width:0">
+      <span class="case num" id="drCase"></span> <span class="court" id="drCourt"></span>
+      <h3 id="drTitle"></h3>
+    </div>
+    <button class="dr-close" id="drClose" type="button" aria-label="닫기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-foot">
+    <a class="btn btn-line" id="drCopy" href="#">사건번호 복사</a>
+    <a class="btn btn-kakao" id="drKakao" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer">임장·입찰대리 의뢰</a>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="auction-data.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var ITEMS=(typeof THX_ITEMS!=='undefined')?THX_ITEMS:[];
+  var FLAGS=(typeof THX_FLAGS!=='undefined')?THX_FLAGS:{};
+  var META=(typeof THX_META!=='undefined')?THX_META:{asOf:''};
+  var STORE_KEY='thx_auction_member_v1';
+  var lockOpen=false;
+  var member=null;
+
+  /* ---------- 유틸 ---------- */
+  function won(n){return n.toLocaleString('ko-KR')}
+  function manwon(n){
+    if(n>=100000000){var eok=n/100000000;return (eok>=10?Math.round(eok):(Math.round(eok*10)/10))+'억';}
+    return Math.round(n/10000).toLocaleString('ko-KR')+'만';
+  }
+  function priceLabel(n){
+    if(n>=100000000){
+      var eok=Math.floor(n/100000000), rest=Math.round((n%100000000)/10000);
+      return eok.toLocaleString('ko-KR')+'억'+(rest?' '+rest.toLocaleString('ko-KR')+'만':'');
+    }
+    return Math.round(n/10000).toLocaleString('ko-KR')+'만';
+  }
+  function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+  function parseDate(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  function dday(s){return Math.round((parseDate(s)-today())/86400000)}
+  function dlabel(n){return n===0?'D-DAY':(n>0?'D-'+n:'D+'+(-n))}
+  function dclass(n){return n<0?'is-past':(n<=2?'is-soon':(n<=7?'is-week':'is-later'))}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('is-on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('is-on')},2200)}
+
+  /* ---------- 통계 ---------- */
+  var stats={n:ITEMS.length,avg:0,max:0,dates:{},regions:{}};
+  (function(){
+    var sum=0;
+    ITEMS.forEach(function(it){
+      sum+=it.discount; if(it.discount>stats.max)stats.max=it.discount;
+      stats.dates[it.date]=(stats.dates[it.date]||0)+1;
+      stats.regions[it.region]=(stats.regions[it.region]||0)+1;
+    });
+    stats.avg=Math.round(sum/ITEMS.length);
+  })();
+  var ndates=Object.keys(stats.dates).length;
+  (function fillHero(){
+    var hc=document.getElementById('heroCta');
+    if(hc) hc.textContent='물건 '+stats.n+'건 보기';
+    var f=$$('.hero-facts .fact');
+    f[0].querySelector('b').innerHTML=stats.n+'<span>건</span>';
+    f[1].querySelector('b').innerHTML=stats.avg+'<span>%</span>';
+    f[2].querySelector('b').innerHTML=stats.max+'<span>%</span>';
+    f[3].querySelector('b').innerHTML=ndates+'<span>일</span>';
+    f[4].querySelector('b').innerHTML=Object.keys(stats.regions).length+'<span>개 지역</span>';
+    $$('[data-n]').forEach(function(el){el.textContent=stats.n});
+    $$('[data-c]').forEach(function(el){
+      var k=el.getAttribute('data-c');
+      el.textContent=(k==='all')?stats.n:(stats.regions[k]||0);
+    });
+    $('#asOf').textContent='기준일 '+META.asOf+' · 대법원 공개 공고';
+  })();
+
+  /* ---------- 회원 ---------- */
+  function loadMember(){
+    try{var raw=localStorage.getItem(STORE_KEY);if(raw){var m=JSON.parse(raw);if(m&&m.name){return m}}}catch(e){}
+    return null;
+  }
+  function saveMember(m){try{localStorage.setItem(STORE_KEY,JSON.stringify(m))}catch(e){}}
+  function clearMember(){try{localStorage.removeItem(STORE_KEY)}catch(e){}}
+  function renderMember(){
+    var st=$('#tbState'), bar=$('#memberBar'), gate=$('#gate');
+    if(member){
+      lockOpen=true;
+      st.classList.remove('is-locked');
+      st.innerHTML='<i></i><span>'+esc(member.name)+'님 무료 열람 중</span>';
+      bar.hidden=false;
+      $('#memberName').textContent=member.name;
+      gate.hidden=true;
+    }else{
+      lockOpen=false;
+      st.classList.add('is-locked');
+      st.innerHTML='<i></i><span>무료 열람 전</span>';
+      bar.hidden=true;
+      gate.hidden=false;
+    }
+  }
+  member=loadMember();
+
+  $('#gateForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=$('#gName').value.trim(), contact=$('#gContact').value.trim(), ok=$('#gAgree').checked, msg=$('#gateMsg');
+    if(name.length<2){msg.textContent='이름을 두 글자 이상 입력해 주세요.';$('#gName').focus();return}
+    var isMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+    var isPhone=/^[0-9\-+() ]{9,20}$/.test(contact)&&contact.replace(/[^0-9]/g,'').length>=9;
+    if(!isMail&&!isPhone){msg.textContent='휴대폰 번호 또는 이메일 형식으로 입력해 주세요.';$('#gContact').focus();return}
+    if(!ok){msg.textContent='투자 책임 고지에 동의해 주셔야 열람할 수 있습니다.';return}
+    msg.textContent='';
+    member={name:name,contact:contact,at:new Date().toISOString()};
+    saveMember(member);
+    renderMember();
+    render();
+    toast(name+'님, 무료 열람이 열렸습니다.');
+    var first=document.getElementById('list'); if(first) first.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('#logoutBtn').addEventListener('click',function(){
+    if(!confirm('이 브라우저에 저장된 등록 정보를 지울까요? 다시 열람하려면 재등록이 필요합니다.'))return;
+    clearMember();member=null;renderMember();render();toast('등록 정보를 지웠습니다.');
+  });
+
+  /* ---------- 필터 상태 ---------- */
+  var state={q:'',region:'',kind:'',date:'',price:'',chance:'',sort:'date'};
+
+  /* 기일 셀렉트 채우기 */
+  (function(){
+    var sel=$('#fDate');var ds=Object.keys(stats.dates).sort();
+    ds.forEach(function(d){
+      var dt=parseDate(d);var n=dday(d);
+      var label=(dt.getMonth()+1)+'월 '+dt.getDate()+'일 ('+['일','월','화','수','목','금','토'][dt.getDay()]+') · '+stats.dates[d]+'건';
+      if(n<0)label+=' 지남';
+      var o=document.createElement('option');o.value=d;o.textContent=label;sel.appendChild(o);
+    });
+  })();
+
+  function inRange(v,r){var p=r.split('-');return v>=+p[0]&&v<=+p[1]}
+
+  function filtered(){
+    return ITEMS.filter(function(it){
+      if(state.region&&it.region!==state.region)return false;
+      if(state.kind&&it.kcode!==state.kind)return false;
+      if(state.date&&it.date!==state.date)return false;
+      if(state.price&&!inRange(it.min,state.price))return false;
+      if(state.chance){
+        var c=it.chance;
+        if(state.chance==='new'&&c!==0)return false;
+        if(state.chance==='1-2'&&!(c>=1&&c<=2))return false;
+        if(state.chance==='3-5'&&!(c>=3&&c<=5))return false;
+        if(state.chance==='6-99'&&c<6)return false;
+      }
+      if(state.q){
+        var q=state.q.toLowerCase();
+        var hay=[it.caseNo,it.kind,it.sigu,it.dong,it.addr,it.bld,it.court].join(' ').toLowerCase();
+        if(hay.indexOf(q)<0)return false;
+      }
+      return true;
+    }).sort(function(a,b){
+      if(state.sort==='discount')return b.discount-a.discount;
+      if(state.sort==='price')return a.min-b.min;
+      if(state.sort==='appraisal')return b.appraisal-a.appraisal;
+      var da=dday(a.date),db=dday(b.date);
+      var pa=da<0?1:0,pb=db<0?1:0;
+      if(pa!==pb)return pa-pb;
+      return da-db||a.min-b.min;
+    });
+  }
+
+  function cardHTML(it,locked){
+    var n=dday(it.date);
+    var tags=it.flags.slice(0,3).map(function(k){
+      var f=FLAGS[k];if(!f)return '';
+      var cls=(k==='지분'||k==='재매각'||k==='전세사기')?'alert':((k==='농지'||k==='맹지'||k==='분묘')?'warn':'');
+      return '<span class="tag '+cls+'">'+esc(f.label)+'</span>';
+    }).join('');
+    return '<article class="card'+(locked?' is-locked':'')+'" data-id="'+esc(it.id)+'">'+
+      '<div class="card-top">'+
+        '<span class="case num">'+esc(it.caseNo)+'</span>'+
+        '<span class="court">'+esc(it.courtShort)+'</span>'+
+        '<span class="dday '+dclass(n)+'">'+dlabel(n)+'</span>'+
+      '</div>'+
+      '<div class="card-body">'+
+        '<h3 class="card-title">'+esc(it.kind)+' · '+esc(it.bld||it.dong)+'</h3>'+
+        '<p class="card-addr">'+esc(it.addr)+'</p>'+
+        '<div class="price-row">'+
+          '<div class="price-main"><span class="lbl">최저매각가</span><b class="num">'+priceLabel(it.min)+'<span>원</span></b></div>'+
+          '<div class="price-side"><s class="num">감정 '+won(it.appraisal)+'원</s>'+
+            '<span class="disc"><b class="num">'+it.discount+'%</b> 할인</span>'+
+            '<div class="gauge" aria-hidden="true"><i style="width:'+Math.max(3,Math.min(100,it.ratio))+'%"></i></div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="meta">'+
+          '<span><em>기일</em> '+(it.date.slice(5).replace('-','.'))+' '+(it.time||'')+'</span>'+
+          '<span><em>회차</em> '+(it.chance===0?'신건':it.chance+'회 유찰')+'</span>'+
+          (it.area?'<span><em>면적</em> '+esc(it.area)+'</span>':'')+
+          (it.lots>1?'<span><em>물건</em> '+it.lots+'건 일괄</span>':'')+
+        '</div>'+
+        (tags?'<div class="tags">'+tags+(it.flags.length>3?'<span class="tag">+'+ (it.flags.length-3)+'</span>':'')+'</div>':'')+
+      '</div>'+
+      '<div class="card-foot">'+
+        '<button class="btn btn-line" type="button" data-open="'+esc(it.id)+'">상세 보기</button>'+
+        '<a class="btn btn-solid" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-kakao="'+esc(it.caseNo)+'">임장·입찰대리 의뢰</a>'+
+      '</div>'+
+    '</article>';
+  }
+
+  function render(){
+    var list=filtered();
+    var wrap=$('#cards');
+    var FREE=3;
+    var html='';
+    if(!list.length){
+      html='<div class="empty"><b>조건에 맞는 물건이 없습니다</b>필터를 조금 넓혀 보세요. 전체 '+stats.n+'건 중에서 찾아드립니다.<br><button class="f-reset" type="button" id="emptyReset" style="margin-top:10px">필터 초기화</button></div>';
+      wrap.innerHTML=html;
+      $('#resultCount').textContent='0';
+      $('#gate').hidden=true;
+      $('[id=emptyReset]').addEventListener('click',resetAll);
+      return;
+    }
+    list.forEach(function(it,i){
+      var locked=!lockOpen&&i>=FREE;
+      html+=cardHTML(it,locked);
+    });
+    wrap.innerHTML=html;
+    $('#resultCount').textContent=list.length;
+    $('#gate').hidden=lockOpen;
+    // 요약
+    var parts=[];
+    if(state.region)parts.push(state.region);
+    if(state.kind)parts.push($$('[data-kind="'+state.kind+'"]')[0].textContent);
+    if(state.date){var d=parseDate(state.date);parts.push((d.getMonth()+1)+'/'+d.getDate()+' 기일');}
+    if(state.price)parts.push($('#fPrice').selectedOptions[0].textContent);
+    if(state.chance)parts.push($('#fChance').selectedOptions[0].textContent);
+    if(state.q)parts.push('"'+state.q+'"');
+    $('#filterSummary').textContent=parts.length?('· '+parts.join(' · ')):'';
+    if(!lockOpen&&list.length>FREE){
+      $('#filterSummary').innerHTML+=' <span style="color:var(--signal);font-weight:700">· 무료 등록 후 '+(list.length-FREE)+'건 더</span>';
+    }
+  }
+
+  function resetAll(){
+    state={q:'',region:'',kind:'',date:'',price:'',chance:'',sort:state.sort};
+    $('#q').value='';$('#fDate').value='';$('#fPrice').value='';$('#fChance').value='';
+    $$('#regionChips .chip').forEach(function(c){c.setAttribute('aria-pressed','false')});
+    $$('#regionChips .chip[data-region=""]')[0].setAttribute('aria-pressed','true');
+    render();renderCal();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  var qTimer;
+  $('#q').addEventListener('input',function(e){
+    clearTimeout(qTimer);
+    var v=e.target.value.trim();
+    qTimer=setTimeout(function(){state.q=v;render()},160);
+  });
+  $('#fDate').addEventListener('change',function(e){state.date=e.target.value;render();renderCal()});
+  $('#fPrice').addEventListener('change',function(e){state.price=e.target.value;render()});
+  $('#fChance').addEventListener('change',function(e){state.chance=e.target.value;render()});
+  $('#fSort').addEventListener('change',function(e){state.sort=e.target.value;render()});
+  $('#resetBtn').addEventListener('click',resetAll);
+  $$('#regionChips .chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      if(chip.hasAttribute('data-region')){
+        state.region=chip.getAttribute('data-region');
+        $$('#regionChips .chip[data-region]').forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false')});
+      }else{
+        var k=chip.getAttribute('data-kind');
+        var on=chip.getAttribute('aria-pressed')!=='true';
+        chip.setAttribute('aria-pressed',on?'true':'false');
+        state.kind=on?k:'';
+        if(on){$$('#regionChips .chip[data-kind]').forEach(function(c){if(c!==chip)c.setAttribute('aria-pressed','false')})}
+      }
+      render();
+    });
+  });
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-open]');
+    if(t){openDrawer(t.getAttribute('data-open'));return}
+    var k=e.target.closest('[data-kakao]');
+    if(k){
+      var it=ITEMS.filter(function(x){return x.caseNo===k.getAttribute('data-kakao')})[0];
+      if(it){copyText(kakaoMsg(it),'문의 문구를 복사했습니다. 카카오톡에 붙여넣으세요.')}
+    }
+  });
+
+  function kakaoMsg(it){
+    return '[더현장 옥션] '+it.caseNo+' ('+it.courtShort+')\n'+it.addr+'\n최저매각가 '+won(it.min)+'원 / 매각기일 '+it.date+' '+(it.time||'')+'\n임장·권리분석 상담 문의드립니다.';
+  }
+  function copyText(text,okMsg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast(okMsg)},function(){fallbackCopy(text,okMsg)});
+    }else fallbackCopy(text,okMsg);
+  }
+  function fallbackCopy(text,okMsg){
+    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast(okMsg)}catch(e){toast('복사가 차단되었습니다. 길게 눌러 복사해 주세요.')}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 드로어 ---------- */
+  function typeChecks(it){
+    var base=[];
+    if(it.kcode==='apt'||it.kcode==='villa'){base.push('전입세대 열람으로 임차인·점유자를 확인하세요.','관리비 체납액과 인수 범위를 관리사무소에 문의하세요.')}
+    else if(it.kcode==='house'){base.push('다가구는 임차인별 보증금·확정일자를 매각물건명세서로 확인하세요.','건물과 토지 소유자가 같은지, 지상권·법정지상권 여부를 보세요.')}
+    else if(it.kcode==='comm'||it.kcode==='offi'){base.push('임대차 계약과 권리금, 보증금 승계 여부를 확인하세요.','위반건축물·용도 불일치, 공용부분 관리비 체납을 확인하세요.')}
+    else if(it.kcode==='farm'){base.push('농지취득자격증명 발급 가능 여부를 미리 확인하세요(미제출 시 보증금 몰수).','현황 지목과 실제 이용 상태(경작·도로·묘지)를 확인하세요.')}
+    else{base.push('지목·이용현황과 도로 접면 여부를 확인하세요.','입목·분묘·점유자가 있는지 현장과 지적도를 함께 보세요.')}
+    base.push('등기부 갑구의 말소기준권리와 을구의 근저당·가압류를 확인하세요.');
+    return base;
+  }
+
+  var drawer=$('#drawer'),dbg=$('#drawerBg');
+  function openDrawer(id){
+    var it=ITEMS.filter(function(x){return x.id===id})[0];if(!it)return;
+    var n=dday(it.date);
+    $('#drCase').textContent=it.caseNo;
+    $('#drCourt').textContent=it.court;
+    $('#drTitle').textContent=it.kind+' · '+(it.bld||it.dong);
+    var flagHTML=it.flags.map(function(k){
+      var f=FLAGS[k];if(!f)return '';
+      var cls=(k==='지분'||k==='재매각'||k==='전세사기')?'is-alert':'';
+      return '<div class="dr-flag '+cls+'"><div><b>'+esc(f.label)+'</b><p>'+esc(f.why)+'</p></div></div>';
+    }).join('');
+    var checks=typeChecks(it).map(function(c){return '<li>'+esc(c)+'</li>'}).join('');
+    $('#drBody').innerHTML=
+      '<div class="dr-sec"><div class="dr-price">'+
+        '<div class="dr-box"><span class="lbl">감정가</span><b class="num">'+won(it.appraisal)+'</b></div>'+
+        '<div class="dr-box is-key"><span class="lbl">최저매각가</span><b class="num">'+won(it.min)+'</b></div>'+
+        '<div class="dr-box"><span class="lbl">할인율</span><b class="num">'+it.discount+'%</b></div>'+
+        '<div class="dr-box"><span class="lbl">최저가율</span><b class="num">'+it.ratio+'%</b></div>'+
+      '</div></div>'+
+      '<div class="dr-sec"><h4>기일 정보</h4><table class="dr-table">'+
+        '<tr><th>매각기일</th><td><b>'+it.date+' ('+['일','월','화','수','목','금','토'][parseDate(it.date).getDay()]+') '+(it.time||'')+'</b> <span class="dday '+dclass(n)+'" style="margin-left:6px">'+dlabel(n)+'</span></td></tr>'+
+        '<tr><th>법정</th><td>'+esc(it.place||'-')+'</td></tr>'+
+        (it.resultDate?'<tr><th>매각결정기일</th><td>'+it.resultDate+'</td></tr>':'')+
+        '<tr><th>담당계</th><td>'+esc(it.court)+' '+esc(it.dept||'')+'</td></tr>'+
+        (it.tel?'<tr><th>법원 연락처</th><td>'+esc(it.tel)+'</td></tr>':'')+
+        '<tr><th>진행 회차</th><td>'+(it.chance===0?'신건 (유찰 0회)':it.round+'회차 · 유찰 '+it.chance+'회')+'</td></tr>'+
+      '</table></div>'+
+      '<div class="dr-sec"><h4>물건 정보</h4><table class="dr-table">'+
+        '<tr><th>사건번호</th><td><b>'+esc(it.caseNo)+'</b></td></tr>'+
+        '<tr><th>물건종류</th><td>'+esc(it.usage)+'</td></tr>'+
+        '<tr><th>소재지</th><td>'+esc(it.addr)+'</td></tr>'+
+        (it.bld?'<tr><th>건물</th><td>'+esc(it.bld)+'</td></tr>':'')+
+        (it.area?'<tr><th>전용/대지 면적</th><td>'+esc(it.area)+'</td></tr>':'')+
+        (it.lots>1?'<tr><th>매각 단위</th><td>'+it.lots+'개 물건 일괄매각</td></tr>':'')+
+      '</table></div>'+
+      (it.bigo?'<div class="dr-sec"><h4>공고 기재 유의사항</h4><div class="dr-bigo">'+esc(it.bigo)+'</div></div>':'')+
+      (flagHTML?'<div class="dr-sec"><h4>핵심 확인 포인트</h4><div class="dr-flags">'+flagHTML+'</div></div>':'')+
+      '<div class="dr-sec"><h4>입찰 전 체크리스트</h4><ul class="dr-check">'+checks+'</ul></div>'+
+      '<div class="dr-sec"><h4>원문 확인</h4><div style="font-size:.81rem;color:var(--muted);line-height:1.7">'+
+        '대법원 법원경매정보(<a href="https://www.courtauction.go.kr/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--teal)">courtauction.go.kr</a>)에서 사건번호 <b>'+esc(it.caseNo)+'</b>로 검색하면 매각공고문·감정평가서·매각물건명세서를 볼 수 있습니다. '+esc(it.court)+' '+esc(it.dept||'')+'에 직접 문의해도 됩니다.'+
+      '</div></div>';
+    $('#drKakao').setAttribute('href','https://open.kakao.com/o/grqahUZi');
+    $('#drKakao').onclick=function(){copyText(kakaoMsg(it),'문의 문구를 복사했습니다. 카카오톡에 붙여넣으세요.')};
+    $('#drCopy').onclick=function(){copyText(it.caseNo,'사건번호 '+it.caseNo+' 복사 완료')};
+    drawer.classList.add('is-open');dbg.classList.add('is-open');
+    drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  }
+  function closeDrawer(){
+    drawer.classList.remove('is-open');dbg.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden','true');document.body.style.overflow='';
+  }
+  $('#drClose').addEventListener('click',closeDrawer);
+  dbg.addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
+
+  /* ---------- 캘린더 ---------- */
+  var calRef=new Date(2026,11,1);
+  function renderCal(){
+    var y=calRef.getFullYear(),m=calRef.getMonth();
+    $('#calMonth').textContent=y+'년 '+(m+1)+'월';
+    var first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate();
+    var html=['일','월','화','수','목','금','토'].map(function(d){return '<div class="cal-dow">'+d+'</div>'}).join('');
+    for(var i=0;i<start;i++)html+='<div class="cal-cell is-empty" aria-hidden="true"></div>';
+    var tdy=today();
+    for(var d=1;d<=days;d++){
+      var key=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+      var cnt=stats.dates[key]||0;
+      var cls='cal-cell'+(cnt?' has':'');
+      if(key===tdy.getFullYear()+'-'+String(tdy.getMonth()+1).padStart(2,'0')+'-'+String(tdy.getDate()).padStart(2,'0'))cls+=' is-today';
+      if(state.date===key)cls+=' is-active';
+      html+='<div class="'+cls+'" '+(cnt?'data-day="'+key+'" role="button" tabindex="0" aria-label="'+key+' 매각기일 '+cnt+'건"':'')+'>'+
+        '<span class="d num">'+d+'</span>'+(cnt?'<span class="cnt">'+cnt+'</span>':'')+'</div>';
+    }
+    $('#calGrid').innerHTML=html;
+    // 사이드: 가장 임박한 4건
+    var upcoming=ITEMS.filter(function(x){return dday(x.date)>=0}).sort(function(a,b){return dday(a.date)-dday(b.date)||a.min-b.min}).slice(0,4);
+    var side='<div style="display:flex;align-items:center;justify-content:space-between"><span class="lbl">가장 임박한 기일</span><span style="font-size:.72rem;color:var(--muted)">D-day 기준</span></div>';
+    if(!upcoming.length){side+='<div class="next-item"><div class="next-body"><b>예정된 기일이 없습니다</b><span>다음 공고를 기다려 주세요.</span></div></div>'}
+    upcoming.forEach(function(it){
+      var dt=parseDate(it.date);
+      side+='<button class="next-item" type="button" data-open="'+esc(it.id)+'">'+
+        '<div class="next-date"><b>'+(dt.getMonth()+1)+'/'+dt.getDate()+'</b><span>'+dlabel(dday(it.date))+'</span></div>'+
+        '<div class="next-body"><b>'+esc(it.kind)+' · '+esc(it.dong)+'</b><span>'+esc(it.caseNo)+' · 최저 '+priceLabel(it.min)+'원 · '+it.discount+'% 할인</span></div>'+
+      '</button>';
+    });
+    side+='<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.79rem;color:var(--muted);line-height:1.7">기일은 법원 사정으로 <b style="color:var(--ink)">변경·연기·취소</b>될 수 있습니다. 입찰 하루 전에는 대법원 법원경매정보에서 해당 사건의 기일을 다시 확인하세요.</div>';
+    $('#calSide').innerHTML=side;
+  }
+  $('#calGrid').addEventListener('click',function(e){
+    var c=e.target.closest('[data-day]');if(!c)return;
+    var d=c.getAttribute('data-day');
+    state.date=(state.date===d)?'':d;
+    $('#fDate').value=state.date;
+    render();renderCal();
+    document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('#calGrid').addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.hasAttribute('data-day')){e.preventDefault();e.target.click()}
+  });
+  $('#calPrev').addEventListener('click',function(){calRef=new Date(calRef.getFullYear(),calRef.getMonth()-1,1);renderCal()});
+  $('#calNext').addEventListener('click',function(){calRef=new Date(calRef.getFullYear(),calRef.getMonth()+1,1);renderCal()});
+
+  /* ---------- 계산기 ---------- */
+  function calc(){
+    var raw=$('#calcMin').value.replace(/[^0-9]/g,'');
+    var v=parseInt(raw||'0',10);
+    var rate=$('#calcRe').checked?0.2:0.1;
+    var dep=Math.round(v*rate);
+    $('#calcMin').value=v?v.toLocaleString('ko-KR'):'';
+    $('#calcDep').textContent=won(dep)+'원';
+    $('#calcBal').textContent=won(Math.max(0,v-dep))+'원';
+  }
+  $('#calcMin').addEventListener('input',calc);
+  $('#calcRe').addEventListener('change',calc);
+  calc();
+
+  /* ---------- 시작 ---------- */
+  renderMember();
+  render();
+  renderCal();
+})();
+</script>
+</body>
+</html>

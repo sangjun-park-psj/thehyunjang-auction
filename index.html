@@ -243,6 +243,14 @@ section{scroll-margin-top:92px}
 }
 .site-nav a:hover{color:var(--navy)}
 .site-nav a:hover::after{transform:scaleX(1)}
+/* ── 더현장 옥션(경매 정보 메뉴) 강조 ── */
+.site-nav a.nav-auction{
+  background:linear-gradient(150deg,#C89B3C,#A97B22);color:#fff;font-weight:800;
+  padding:7px 13px;border-radius:99px;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 14px -8px rgba(169,123,34,.9);
+}
+.site-nav a.nav-auction::after{display:none}
+.site-nav a.nav-auction:hover{color:#fff;filter:brightness(1.06);transform:translateY(-1px)}
+.site-nav a.nav-auction .nw{font-size:.58rem;font-weight:900;letter-spacing:.04em;background:#0F2537;color:#F2DCAB;padding:1px 5px;border-radius:99px;margin-left:5px;vertical-align:1px}
 
 .header-actions{display:flex;align-items:center;gap:10px;flex:none}
 .header-phone{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.92rem;color:var(--navy);white-space:nowrap}
@@ -1750,6 +1758,7 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
         <li><a href="#beforeafter">전후 비교</a></li>
         <li><a href="#report">샘플 리포트</a></li>
         <li><a href="#pension">연금 컨설팅</a></li>
+        <li><a href="auction.html" class="nav-auction">더현장 옥션<span class="nw">무료</span></a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
@@ -3443,6 +3452,7 @@ table.check-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width
           <li><a href="#report">샘플 리포트</a></li>
           <li><a href="#agency">매수신청대리 · 대리입찰</a></li>
           <li><a href="#pension">주택·농지연금 컨설팅</a></li>
+          <li><a href="auction.html">더현장 옥션 — 경매 물건 무료 열람</a></li>
           <li><a href="#request">임장 의뢰</a></li>
           <li><a href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer" data-site="kakaoHref">카톡 오픈채팅 상담</a></li>
           <li><a href="https://thehyunjang-auction.blogspot.com/" target="_blank" rel="noopener noreferrer">블로그 — 경매 물건 분석</a></li>

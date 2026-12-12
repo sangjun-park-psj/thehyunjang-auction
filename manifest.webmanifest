@@ -39,6 +39,13 @@
   ],
   "shortcuts": [
     {
+      "name": "더현장 옥션 — 경매 물건",
+      "short_name": "더현장 옥션",
+      "description": "포항·경주·대구·경북 진행 중 경매 물건 무료 열람",
+      "url": "/thehyunjang-auction/auction.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
       "name": "임장 의뢰하기",
       "short_name": "임장 의뢰",
       "url": "/thehyunjang-auction/#request",
