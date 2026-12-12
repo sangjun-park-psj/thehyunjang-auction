@@ -1127,6 +1127,7 @@ section{scroll-margin-top:26px}
         (it.bld?'<tr><th>건물</th><td>'+esc(it.bld)+'</td></tr>':'')+
         (it.area&&it.area!=='0㎡'?'<tr><th>전용/대지 면적</th><td>'+esc(it.area)+'</td></tr>':'')+
         (it.lots>1?'<tr><th>매각 단위</th><td>'+it.lots+'개 물건 일괄매각</td></tr>':'')+
+        (it.flags.indexOf('일괄')>=0?'<tr><th>가격 기준</th><td style="font-size:.82rem;color:var(--muted)">일괄매각 사건입니다. 화면 가격이 목록별 기준으로 표시된 경우가 있으니 매각공고문에서 총액을 확인하세요.</td></tr>':'')+
       '</table></div>'+
       (it.bigo?'<div class="dr-sec"><h4>공고 기재 유의사항</h4><div class="dr-bigo">'+esc(it.bigo)+'</div></div>':'')+
       (flagHTML?'<div class="dr-sec"><h4>핵심 확인 포인트</h4><div class="dr-flags">'+flagHTML+'</div></div>':'')+
