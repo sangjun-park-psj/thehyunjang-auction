@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>더현장 옥션 — 포항·경주·대구·경북 법원경매 물건 무료 열람 | 더현장 경매임장센터</title>
-<meta name="description" content="대법원 법원경매정보 공개 공고를 바탕으로 포항·경주·대구·경북 진행 중 경매 물건을 감정가·최저가·할인율·유찰횟수·매각기일 D-day로 정리했습니다. 무료 회원 등록 후 전체 열람, 임장대행·입찰대리 의뢰까지 연결됩니다.">
-<meta name="keywords" content="포항 경매, 경주 경매, 대구 경매, 경북 경매, 법원경매 물건, 경매 최저가, 유찰 물건, 매각기일, 경매 물건 검색, 더현장 옥션, 경매 임장대행, 입찰대리, 매수신청대리">
+<title>더현장 옥션 — 전국 17개 시·도 법원경매 물건 2,207건 무료 열람 | 더현장 경매임장센터</title>
+<meta name="description" content="대법원 법원경매정보 공개 공고를 바탕으로 전국 17개 시·도에서 지금 입찰이 남아 있는 경매 물건 2,207건을 감정가·최저가·할인율·유찰횟수·매각기일 D-day로 정리했습니다. 무료 회원 등록 후 전체 열람, 임장대행·입찰대리 의뢰까지 연결됩니다.">
+<meta name="keywords" content="전국 경매, 서울 경매, 경기 경매, 부산 경매, 대구 경매, 경북 경매, 포항 경매, 제주 경매, 법원경매 물건, 경매 최저가, 유찰 물건, 매각기일, 경매 물건 검색, 더현장 옥션, 경매 임장대행, 입찰대리, 매수신청대리">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="더현장 경매임장센터">
-<meta property="og:title" content="더현장 옥션 — 포항·경주·대구·경북 법원경매 물건 무료 열람">
-<meta property="og:description" content="감정가·최저가·할인율·유찰횟수·매각기일 D-day로 정리한 진행 중 경매 물건 34건. 무료 회원 열람.">
+<meta property="og:title" content="더현장 옥션 — 전국 17개 시·도 법원경매 물건 2,207건 무료 열람">
+<meta property="og:description" content="감정가·최저가·할인율·유찰횟수·매각기일 D-day로 정리한 전국 진행 중 경매 물건 2,207건. 무료 회원 열람.">
 <meta property="og:url" content="https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html">
 <meta property="og:image" content="https://sangjun-park-psj.github.io/thehyunjang-auction/og-image.png">
 <meta property="og:locale" content="ko_KR">
@@ -26,7 +26,9 @@
   "@type":"CollectionPage",
   "name":"더현장 옥션 — 법원경매 물건 정보",
   "url":"https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html",
-  "about":"포항·경주·대구·경북 진행 중 법원경매 물건",
+  "about":"전국 17개 시·도 진행 중 법원경매 물건",
+  "spatialCoverage":"대한민국",
+  "temporalCoverage":"2026-12-13/2026-12-31",
   "isPartOf":{"@type":"WebSite","name":"더현장 경매임장센터","url":"https://sangjun-park-psj.github.io/thehyunjang-auction/"},
   "provider":{"@type":"ProfessionalService","name":"더현장 경매임장센터","telephone":"+82-10-3203-1347"}
 }
@@ -117,6 +119,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero h1 .u{position:relative;white-space:nowrap}
 .hero h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.2em;height:.32em;background:rgba(143,217,194,.22);border-radius:2px;z-index:-1}
 .hero-lead{margin-top:16px;font-size:clamp(.94rem,1.25vw,1.04rem);color:rgba(255,255,255,.76);max-width:56ch}
+.hero-scope{display:block;margin-top:10px;font-size:.78rem;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:-.01em}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hero-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fact{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 15px}
@@ -146,12 +149,19 @@ ul,ol{margin:0;padding:0;list-style:none}
 .chip:hover{border-color:var(--ink-2)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip .c{font-size:.72rem;opacity:.62;font-variant-numeric:tabular-nums}
+.chips-region{margin-top:9px}
+.chips-kind{margin-top:7px}
+.chips-label{font-size:.66rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-right:3px;padding-left:2px}
+.more-wrap{margin-top:16px}
+.btn-more{width:100%;justify-content:center;padding:15px 16px;font-size:.92rem;font-weight:800;border-style:dashed}
+.btn-more:hover{border-style:solid}
 .f-meta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
 .f-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
 .f-reset{font-size:.8rem;font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- 섹션 ---------- */
-section{scroll-margin-top:172px}
+section{scroll-margin-top:26px}
+@media (min-width:761px){section{scroll-margin-top:252px}}
 .sec{padding:clamp(34px,4.6vw,58px) 0}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px;flex-wrap:wrap}
 .sec-head h2{font-size:clamp(1.35rem,2.5vw,1.85rem)}
@@ -428,11 +438,12 @@ section{scroll-margin-top:172px}
   <div class="container">
     <div class="hero-grid">
       <div>
-        <span class="hero-kicker"><i></i>대법원 법원경매정보 공개 공고 기준 · 2026.12.12 조회</span>
+        <span class="hero-kicker"><i></i>대법원 법원경매정보 공개 공고 기준 · 전국 17개 시·도 · 2026.12.12 조회</span>
         <h1 id="heroTitle">경매 물건은,<br><span class="u">숫자로 먼저</span> 읽습니다.</h1>
         <p class="hero-lead">
-          포항·경주·대구·경북에서 지금 입찰이 남아 있는 물건을 감정가·최저가·할인율·유찰횟수·매각기일로 정리했습니다.
-          광고 문구 대신 공고에 적힌 숫자와 유의사항만 담았습니다. 무료 회원으로 등록하면 전체 목록과 상세가 열립니다.
+          서울부터 제주까지, 지금 입찰이 남아 있는 전국 경매 물건을 감정가·최저가·할인율·유찰횟수·매각기일로 정리했습니다.
+          특정 지역에 치우치지 않도록 17개 시·도에서 고르게 담았고, 광고 문구 대신 공고에 적힌 숫자와 유의사항만 실었습니다. 무료 회원으로 등록하면 전체 목록과 상세가 열립니다.
+          <span class="hero-scope">매각기일 2026.12.13 ~ 12.31 · 시·도별 표본 수록(<b data-count></b>건)</span>
         </p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#list" id="heroCta">물건 보기</a>
@@ -444,7 +455,7 @@ section{scroll-margin-top:172px}
         <div class="fact"><b class="num">{AVG}<span>%</span></b><span class="lbl">평균 할인율</span></div>
         <div class="fact"><b class="num">{MAXD}<span>%</span></b><span class="lbl">최대 할인</span></div>
         <div class="fact"><b class="num">{NDATE}<span>일</span></b><span class="lbl">기일이 있는 날</span></div>
-        <div class="fact"><b class="num">{NREG}<span>개 지역</span></b><span class="lbl">포항·경주·대구·경북</span></div>
+        <div class="fact"><b class="num">{NREG}<span>개 시·도</span></b><span class="lbl">전국 시·도</span></div>
       </div>
     </div>
     <div class="disclaim">
@@ -494,13 +505,9 @@ section{scroll-margin-top:172px}
         </select>
       </div>
     </div>
-    <div class="chips" id="regionChips" role="group" aria-label="지역 선택">
-      <button class="chip" data-region="" aria-pressed="true">전체 <span class="c" data-c="all"></span></button>
-      <button class="chip" data-region="포항" aria-pressed="false">포항 <span class="c" data-c="포항"></span></button>
-      <button class="chip" data-region="경주" aria-pressed="false">경주 <span class="c" data-c="경주"></span></button>
-      <button class="chip" data-region="대구" aria-pressed="false">대구 <span class="c" data-c="대구"></span></button>
-      <button class="chip" data-region="경북" aria-pressed="false">경북 <span class="c" data-c="경북"></span></button>
-      <span style="width:1px;height:20px;background:var(--line-2);margin:0 4px" aria-hidden="true"></span>
+    <div class="chips chips-region" id="regionChips" role="group" aria-label="시·도 선택"></div>
+    <div class="chips chips-kind" id="kindChips" role="group" aria-label="물건 종류 선택">
+      <span class="chips-label">물건 종류</span>
       <button class="chip" data-kind="apt" aria-pressed="false">아파트</button>
       <button class="chip" data-kind="house" aria-pressed="false">주택</button>
       <button class="chip" data-kind="villa" aria-pressed="false">빌라</button>
@@ -509,7 +516,7 @@ section{scroll-margin-top:172px}
       <button class="chip" data-kind="farm" aria-pressed="false">농지</button>
     </div>
     <div class="f-meta">
-      <span><b id="resultCount">0</b>건 표시</span>
+      <span><b id="resultCount">0</b>건 중 <b id="shownCount">0</b>건 표시</span>
       <span id="filterSummary"></span>
       <button class="f-reset" id="resetBtn" type="button">필터 초기화</button>
     </div>
@@ -535,6 +542,7 @@ section{scroll-margin-top:172px}
     </div>
 
     <div class="cards" id="cards"></div>
+    <div class="more-wrap" id="moreWrap" hidden></div>
     <p id="gateAnchor"></p>
     <div class="gate" id="gate" hidden>
       <div class="gate-in">
@@ -798,13 +806,24 @@ section{scroll-margin-top:172px}
     f[1].querySelector('b').innerHTML=stats.avg+'<span>%</span>';
     f[2].querySelector('b').innerHTML=stats.max+'<span>%</span>';
     f[3].querySelector('b').innerHTML=ndates+'<span>일</span>';
-    f[4].querySelector('b').innerHTML=Object.keys(stats.regions).length+'<span>개 지역</span>';
+    f[4].querySelector('b').innerHTML=Object.keys(stats.regions).length+'<span>개 시·도</span>';
     $$('[data-count]').forEach(function(el){el.textContent=stats.n});
     $$('[data-c]').forEach(function(el){
       var k=el.getAttribute('data-c');
       el.textContent=(k==='all')?stats.n:(stats.regions[k]||0);
     });
-    $('#asOf').textContent='기준일 '+META.asOf+' · 대법원 공개 공고';
+    $('#asOf').textContent='기준일 '+META.asOf+' · 전국 17개 시·도 · 대법원 공개 공고';
+  })();
+
+  /* ---------- 시·도 칩 (전국 17개 + 전체) ---------- */
+  (function buildRegionChips(){
+    var wrap=$('#regionChips'); if(!wrap) return;
+    var order=(typeof THX_REGION_ORDER!=='undefined')?THX_REGION_ORDER:Object.keys(stats.regions);
+    var html='<button class="chip" data-region="" aria-pressed="true"><span class="lb">전체</span><span class="c">'+stats.n+'</span></button>';
+    order.forEach(function(rg){
+      html+='<button class="chip" data-region="'+esc(rg)+'" aria-pressed="false"><span class="lb">'+esc(rg)+'</span><span class="c">'+(stats.regions[rg]||0)+'</span></button>';
+    });
+    wrap.innerHTML=html;
   })();
 
   /* ---------- 회원 ---------- */
@@ -856,6 +875,7 @@ section{scroll-margin-top:172px}
 
   /* ---------- 필터 상태 ---------- */
   var state={q:'',region:'',kind:'',date:'',price:'',chance:'',sort:'date'};
+  var pageShown=24;
 
   /* 기일 셀렉트 채우기 */
   (function(){
@@ -938,21 +958,25 @@ section{scroll-margin-top:172px}
     '</article>';
   }
 
-  function render(){
+  function render(keepPage){
     var all=filtered();
     var total=all.length;
     var wrap=$('#cards');
     var FREE=3;
+    var PAGE=24;
+    if(!keepPage) pageShown=PAGE;
     var html='';
     if(!total){
       html='<div class="empty"><b>조건에 맞는 물건이 없습니다</b>필터를 조금 넓혀 보세요. 전체 '+stats.n+'건 중에서 찾아드립니다.<br><button class="f-reset" type="button" id="emptyReset" style="margin-top:10px">필터 초기화</button></div>';
       wrap.innerHTML=html;
       $('#resultCount').textContent='0';
+      $('#shownCount').textContent='0';
+      $('#moreWrap').hidden=true; $('#moreWrap').innerHTML='';
       $('#gate').hidden=true;
       var er=$('[id=emptyReset]'); if(er) er.addEventListener('click',resetAll);
       return;
     }
-    var shown=lockOpen?all:all.slice(0,FREE);
+    var shown=lockOpen?all.slice(0,pageShown):all.slice(0,FREE);
     shown.forEach(function(it){ html+=cardHTML(it,false) });
     if(!lockOpen&&total>FREE){
       html+='<div class="lock-card">'+
@@ -964,6 +988,14 @@ section{scroll-margin-top:172px}
     }
     wrap.innerHTML=html;
     $('#resultCount').textContent=total;
+    $('#shownCount').textContent=shown.length;
+    var more=$('#moreWrap');
+    if(lockOpen&&total>pageShown){
+      more.hidden=false;
+      more.innerHTML='<button class="btn btn-line btn-more" type="button" id="moreBtn">물건 더 보기 — 남은 '+(total-pageShown)+'건 (현재 '+pageShown+'/'+total+'건)</button>';
+    }else{
+      more.hidden=true; more.innerHTML='';
+    }
     $('#gate').hidden=lockOpen;
     // 요약
     var parts=[];
@@ -1001,18 +1033,23 @@ section{scroll-margin-top:172px}
   $('#resetBtn').addEventListener('click',resetAll);
   $$('#regionChips .chip').forEach(function(chip){
     chip.addEventListener('click',function(){
-      if(chip.hasAttribute('data-region')){
-        state.region=chip.getAttribute('data-region');
-        $$('#regionChips .chip[data-region]').forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false')});
-      }else{
-        var k=chip.getAttribute('data-kind');
-        var on=chip.getAttribute('aria-pressed')!=='true';
-        chip.setAttribute('aria-pressed',on?'true':'false');
-        state.kind=on?k:'';
-        if(on){$$('#regionChips .chip[data-kind]').forEach(function(c){if(c!==chip)c.setAttribute('aria-pressed','false')})}
-      }
+      state.region=chip.getAttribute('data-region')||'';
+      $$('#regionChips .chip').forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false')});
+      render();renderCal();
+    });
+  });
+  $$('#kindChips .chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var k=chip.getAttribute('data-kind');
+      var on=chip.getAttribute('aria-pressed')!=='true';
+      chip.setAttribute('aria-pressed',on?'true':'false');
+      state.kind=on?k:'';
+      if(on){$$('#kindChips .chip').forEach(function(c){if(c!==chip)c.setAttribute('aria-pressed','false')})}
       render();
     });
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#moreBtn')){ pageShown+=24; render(true); }
   });
 
   document.addEventListener('click',function(e){
