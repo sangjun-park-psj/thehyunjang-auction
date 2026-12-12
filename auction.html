@@ -1018,6 +1018,7 @@ section{scroll-margin-top:26px}
     $('#q').value='';$('#fDate').value='';$('#fPrice').value='';$('#fChance').value='';
     $$('#regionChips .chip').forEach(function(c){c.setAttribute('aria-pressed','false')});
     $$('#regionChips .chip[data-region=""]')[0].setAttribute('aria-pressed','true');
+    $$('#kindChips .chip').forEach(function(c){c.setAttribute('aria-pressed','false')});
     render();renderCal();
   }
 
