@@ -917,7 +917,7 @@ section{scroll-margin-top:26px}
       var da=dday(a.date),db=dday(b.date);
       var pa=da<0?1:0,pb=db<0?1:0;
       if(pa!==pb)return pa-pb;
-      return da-db||b.appraisal-a.appraisal||a.min-b.min;
+      return da-db||(a.caseNo<b.caseNo?-1:(a.caseNo>b.caseNo?1:0));
     });
   }
 
