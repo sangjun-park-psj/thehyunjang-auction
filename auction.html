@@ -726,7 +726,7 @@ section{scroll-margin-top:130px}
   </div>
   <div class="dr-body" id="drBody"></div>
   <div class="dr-foot">
-    <a class="btn btn-line" id="drCopy" href="#">사건번호 복사</a>
+    <button class="btn btn-line" id="drCopy" type="button">사건번호 복사</button>
     <a class="btn btn-kakao" id="drKakao" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener noreferrer">임장·입찰대리 의뢰</a>
   </div>
 </aside>
@@ -1056,8 +1056,8 @@ section{scroll-margin-top:130px}
     var checks=typeChecks(it).map(function(c){return '<li>'+esc(c)+'</li>'}).join('');
     $('#drBody').innerHTML=
       '<div class="dr-sec"><div class="dr-price">'+
-        '<div class="dr-box"><span class="lbl">감정가</span><b class="num">'+won(it.appraisal)+'</b></div>'+
-        '<div class="dr-box is-key"><span class="lbl">최저매각가</span><b class="num">'+won(it.min)+'</b></div>'+
+        '<div class="dr-box"><span class="lbl">감정가</span><b class="num">'+won(it.appraisal)+'원</b></div>'+
+        '<div class="dr-box is-key"><span class="lbl">최저매각가</span><b class="num">'+won(it.min)+'원</b></div>'+
         '<div class="dr-box"><span class="lbl">할인율</span><b class="num">'+it.discount+'%</b></div>'+
         '<div class="dr-box"><span class="lbl">최저가율</span><b class="num">'+it.ratio+'%</b></div>'+
       '</div></div>'+
@@ -1066,7 +1066,7 @@ section{scroll-margin-top:130px}
         '<tr><th>법정</th><td>'+esc(it.place||'-')+'</td></tr>'+
         (it.resultDate?'<tr><th>매각결정기일</th><td>'+it.resultDate+'</td></tr>':'')+
         '<tr><th>담당계</th><td>'+esc(it.court)+' '+esc(it.dept||'')+'</td></tr>'+
-        (it.tel?'<tr><th>법원 연락처</th><td>'+esc(it.tel)+'</td></tr>':'')+
+        (it.tel?'<tr><th>법원 연락처</th><td><a href="tel:'+esc(it.tel.replace(/[^0-9+]/g,''))+'" style="color:var(--teal);text-decoration:underline">'+esc(it.tel)+'</a></td></tr>':'')+
         '<tr><th>진행 회차</th><td>'+(it.chance===0?'신건 (유찰 0회)':it.round+'회차 · 유찰 '+it.chance+'회')+'</td></tr>'+
       '</table></div>'+
       '<div class="dr-sec"><h4>물건 정보</h4><table class="dr-table">'+
