@@ -28,7 +28,7 @@
   "url":"https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html",
   "about":"전국 17개 시·도 진행 중 법원경매 물건",
   "spatialCoverage":"대한민국",
-  "temporalCoverage":"2026-12-13/2026-12-31",
+  "temporalCoverage":"2026-12-14/2026-12-31",
   "isPartOf":{"@type":"WebSite","name":"더현장 경매임장센터","url":"https://sangjun-park-psj.github.io/thehyunjang-auction/"},
   "provider":{"@type":"ProfessionalService","name":"더현장 경매임장센터","telephone":"+82-10-3203-1347"}
 }
@@ -265,6 +265,7 @@ section{scroll-margin-top:26px}
 .cal-cell.is-active{background:#E4F2EC;box-shadow:inset 0 0 0 2px var(--teal)}
 .cal-legend{display:flex;gap:12px;padding:10px 16px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);flex-wrap:wrap}
 .cal-legend i{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--teal);margin-right:5px}
+.cal-mcount{font-size:.72rem;font-weight:700;color:var(--teal);margin-left:6px}
 .cal-side{display:grid;gap:10px}
 .next-item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);text-align:left;width:100%;transition:border-color .14s,transform .14s}
 .next-item:hover{border-color:var(--teal);transform:translateX(2px)}
@@ -444,7 +445,7 @@ section{scroll-margin-top:26px}
         <p class="hero-lead">
           서울부터 제주까지, 지금 입찰이 남아 있는 전국 경매 물건을 감정가·최저가·할인율·유찰횟수·매각기일로 정리했습니다.
           특정 지역에 치우치지 않도록 17개 시·도에서 고르게 담았고, 광고 문구 대신 공고에 적힌 숫자와 유의사항만 실었습니다. 무료 회원으로 등록하면 전체 목록과 상세가 열립니다.
-          <span class="hero-scope">매각기일 2026.12.13 ~ 12.31 · 시·도별 표본 수록(<b data-count></b>건)</span>
+          <span class="hero-scope">매각기일 <b data-range></b> · 시·도별 표본 수록(<b data-count></b>건)</span>
         </p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#list" id="heroCta">물건 보기</a>
@@ -601,7 +602,7 @@ section{scroll-margin-top:26px}
           </div>
         </div>
         <div class="cal-grid" id="calGrid"></div>
-        <div class="cal-legend"><span><i></i>매각기일 있음</span><span>숫자 = 그날 물건 수</span><span>※ 기일은 법원 사정으로 변경·취소될 수 있습니다.</span></div>
+        <div class="cal-legend"><span><i></i>매각기일 있음</span><span>숫자 = 그날 물건 수</span><span>‹ › 로 다음 달 기일도 볼 수 있습니다<span id="calRangeNote"></span>.</span><span>※ 기일은 법원 사정으로 변경·취소될 수 있습니다.</span></div>
       </div>
       <div class="cal-side" id="calSide"></div>
     </div>
@@ -722,7 +723,7 @@ section{scroll-margin-top:26px}
     </div>
     <div class="ft-disclaim">
       <b>투자 책임 고지.</b> 본 사이트에 제공되는 경매 정보는 대법원 공개 공고를 바탕으로 정리한 참고 자료이며, 최종 권리분석·현장 확인·입찰 및 투자 결정과 그 결과에 대한 모든 법적·경제적 책임은 이용자 본인에게 있습니다.
-      수록된 물건 정보는 2026년 12월 12일 조회 기준이며, 매각기일·최저매각가격·권리관계는 법원의 정정·취소 공고로 달라질 수 있습니다. 입찰 전 반드시 대법원 법원경매정보의 해당 사건 공고문과 등기사항전부증명서·매각물건명세서를 직접 확인하시기 바랍니다.
+      수록된 물건 정보는 <b id="discDate">2026년 12월 13일</b> 조회 기준이며, 매각기일·최저매각가격·권리관계는 법원의 정정·취소 공고로 달라질 수 있습니다. 입찰 전 반드시 대법원 법원경매정보의 해당 사건 공고문과 등기사항전부증명서·매각물건명세서를 직접 확인하시기 바랍니다.
       본 페이지는 특정 물건의 매수 권유나 투자 자문이 아니며, 법률·세무 자문은 해당 전문가의 영역입니다.
     </div>
     <div class="ft-bottom">
@@ -810,11 +811,16 @@ section{scroll-margin-top:26px}
     f[3].querySelector('b').innerHTML=ndates+'<span>일</span>';
     f[4].querySelector('b').innerHTML=Object.keys(stats.regions).length+'<span>개 시·도</span>';
     $$('[data-count]').forEach(function(el){el.textContent=num(stats.n)});
+    var rf=(META.from||'').split('-'),rt=(META.to||'').split('-');
+    if(rf.length===3&&rt.length===3){
+      $$('[data-range]').forEach(function(el){el.textContent=rf.join('.')+' ~ '+rt.join('.')});
+    }
     $$('[data-c]').forEach(function(el){
       var k=el.getAttribute('data-c');
       el.textContent=(k==='all')?stats.n:(stats.regions[k]||0);
     });
     $('#asOf').textContent='기준일 '+META.asOf+' · 전국 17개 시·도 · 대법원 공개 공고';
+    if(META.asOf&&META.asOf.length===10){var dd=$('#discDate');if(dd)dd.textContent=(+META.asOf.slice(0,4))+'년 '+(+META.asOf.slice(5,7))+'월 '+(+META.asOf.slice(8,10))+'일';}
   })();
 
   /* ---------- 시·도 칩 (전국 17개 + 전체) ---------- */
@@ -879,14 +885,17 @@ section{scroll-margin-top:26px}
   var state={q:'',region:'',kind:'',date:'',price:'',chance:'',sort:'date'};
   var pageShown=24;
 
-  /* 기일 셀렉트 채우기 */
+  /* 기일 셀렉트 채우기 (달별 묶음) */
   (function(){
     var sel=$('#fDate');var ds=Object.keys(stats.dates).sort();
+    var g=null,gk='';
     ds.forEach(function(d){
       var dt=parseDate(d);var n=dday(d);
-      var label=(dt.getMonth()+1)+'월 '+dt.getDate()+'일 ('+['일','월','화','수','목','금','토'][dt.getDay()]+') · '+stats.dates[d]+'건';
+      var mk=d.slice(0,4)+'-'+d.slice(5,7);
+      if(mk!==gk){gk=mk;g=document.createElement('optgroup');g.label=d.slice(0,4)+'년 '+(+d.slice(5,7))+'월';sel.appendChild(g);}
+      var label=dt.getDate()+'일 ('+['일','월','화','수','목','금','토'][dt.getDay()]+') · '+stats.dates[d]+'건';
       if(n<0)label+=' 지남';
-      var o=document.createElement('option');o.value=d;o.textContent=label;sel.appendChild(o);
+      var o=document.createElement('option');o.value=d;o.textContent=label;g.appendChild(o);
     });
   })();
 
@@ -1150,10 +1159,16 @@ section{scroll-margin-top:26px}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
 
   /* ---------- 캘린더 ---------- */
-  var calRef=new Date(2026,11,1);
+  // 기일이 있는 첫 달(오늘 이후)부터 보여 준다
+  var calRef=(function(){
+    var t=today(),keys=Object.keys(stats.dates).sort();
+    for(var i=0;i<keys.length;i++){ if(dday(keys[i])>=0) return new Date(+keys[i].slice(0,4),+keys[i].slice(5,7)-1,1); }
+    return new Date(t.getFullYear(),t.getMonth(),1);
+  })();
   function renderCal(){
     var y=calRef.getFullYear(),m=calRef.getMonth();
-    $('#calMonth').textContent=y+'년 '+(m+1)+'월';
+    var mcnt=0;Object.keys(stats.dates).forEach(function(k){if(k.slice(0,7)===y+'-'+String(m+1).padStart(2,'0'))mcnt+=stats.dates[k]});
+    $('#calMonth').innerHTML=y+'년 '+(m+1)+'월'+(mcnt?' <span class="cal-mcount">물건 '+mcnt+'건</span>':'');
     var first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate();
     var html=['일','월','화','수','목','금','토'].map(function(d){return '<div class="cal-dow">'+d+'</div>'}).join('');
     for(var i=0;i<start;i++)html+='<div class="cal-cell is-empty" aria-hidden="true"></div>';
@@ -1180,6 +1195,7 @@ section{scroll-margin-top:26px}
       '</button>';
     });
     side+='<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.79rem;color:var(--muted);line-height:1.7">기일은 법원 사정으로 <b style="color:var(--ink)">변경·연기·취소</b>될 수 있습니다. 입찰 하루 전에는 대법원 법원경매정보에서 해당 사건의 기일을 다시 확인하세요.</div>';
+    var note=$('#calRangeNote');if(note)note.textContent=(META.to&&META.to>'2026-12-31')?'(강원·전북은 '+META.to.slice(0,4)+'년 '+ (+META.to.slice(5,7))+'월 중순까지 수록)':'';
     $('#calSide').innerHTML=side;
   }
   $('#calGrid').addEventListener('click',function(e){
