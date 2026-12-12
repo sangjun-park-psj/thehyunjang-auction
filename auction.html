@@ -766,6 +766,7 @@ section{scroll-margin-top:26px}
   var member=null;
 
   /* ---------- 유틸 ---------- */
+  function num(n){return Number(n).toLocaleString('ko-KR')}
   function won(n){return n.toLocaleString('ko-KR')}
   function manwon(n){
     if(n>=100000000){var eok=n/100000000;return (eok>=10?Math.round(eok):(Math.round(eok*10)/10))+'억';}
@@ -800,14 +801,14 @@ section{scroll-margin-top:26px}
   var ndates=Object.keys(stats.dates).length;
   (function fillHero(){
     var hc=document.getElementById('heroCta');
-    if(hc) hc.textContent='물건 '+stats.n+'건 보기';
+    if(hc) hc.textContent='물건 '+num(stats.n)+'건 보기';
     var f=$$('.hero-facts .fact');
-    f[0].querySelector('b').innerHTML=stats.n+'<span>건</span>';
+    f[0].querySelector('b').innerHTML=num(stats.n)+'<span>건</span>';
     f[1].querySelector('b').innerHTML=stats.avg+'<span>%</span>';
     f[2].querySelector('b').innerHTML=stats.max+'<span>%</span>';
     f[3].querySelector('b').innerHTML=ndates+'<span>일</span>';
     f[4].querySelector('b').innerHTML=Object.keys(stats.regions).length+'<span>개 시·도</span>';
-    $$('[data-count]').forEach(function(el){el.textContent=stats.n});
+    $$('[data-count]').forEach(function(el){el.textContent=num(stats.n)});
     $$('[data-c]').forEach(function(el){
       var k=el.getAttribute('data-c');
       el.textContent=(k==='all')?stats.n:(stats.regions[k]||0);
@@ -819,9 +820,9 @@ section{scroll-margin-top:26px}
   (function buildRegionChips(){
     var wrap=$('#regionChips'); if(!wrap) return;
     var order=(typeof THX_REGION_ORDER!=='undefined')?THX_REGION_ORDER:Object.keys(stats.regions);
-    var html='<button class="chip" data-region="" aria-pressed="true"><span class="lb">전체</span><span class="c">'+stats.n+'</span></button>';
+    var html='<button class="chip" data-region="" aria-pressed="true"><span class="lb">전체</span><span class="c">'+num(stats.n)+'</span></button>';
     order.forEach(function(rg){
-      html+='<button class="chip" data-region="'+esc(rg)+'" aria-pressed="false"><span class="lb">'+esc(rg)+'</span><span class="c">'+(stats.regions[rg]||0)+'</span></button>';
+      html+='<button class="chip" data-region="'+esc(rg)+'" aria-pressed="false"><span class="lb">'+esc(rg)+'</span><span class="c">'+num(stats.regions[rg]||0)+'</span></button>';
     });
     wrap.innerHTML=html;
   })();
@@ -916,7 +917,7 @@ section{scroll-margin-top:26px}
       var da=dday(a.date),db=dday(b.date);
       var pa=da<0?1:0,pb=db<0?1:0;
       if(pa!==pb)return pa-pb;
-      return da-db||a.min-b.min;
+      return da-db||b.appraisal-a.appraisal||a.min-b.min;
     });
   }
 
@@ -967,7 +968,7 @@ section{scroll-margin-top:26px}
     if(!keepPage) pageShown=PAGE;
     var html='';
     if(!total){
-      html='<div class="empty"><b>조건에 맞는 물건이 없습니다</b>필터를 조금 넓혀 보세요. 전체 '+stats.n+'건 중에서 찾아드립니다.<br><button class="f-reset" type="button" id="emptyReset" style="margin-top:10px">필터 초기화</button></div>';
+      html='<div class="empty"><b>조건에 맞는 물건이 없습니다</b>필터를 조금 넓혀 보세요. 전체 '+num(stats.n)+'건 중에서 찾아드립니다.<br><button class="f-reset" type="button" id="emptyReset" style="margin-top:10px">필터 초기화</button></div>';
       wrap.innerHTML=html;
       $('#resultCount').textContent='0';
       $('#shownCount').textContent='0';
@@ -981,18 +982,18 @@ section{scroll-margin-top:26px}
     if(!lockOpen&&total>FREE){
       html+='<div class="lock-card">'+
         '<span class="lk" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>'+
-        '<b>'+ (total-FREE) +'건이 더 있습니다</b>'+
+        '<b>'+ num(total-FREE) +'건이 더 있습니다</b>'+
         '<p>무료 회원으로 등록하면 남은 물건과 상세·확인 포인트가 바로 열립니다.</p>'+
         '<a class="btn btn-solid btn-sm" href="#gate">무료로 열기</a>'+
       '</div>';
     }
     wrap.innerHTML=html;
-    $('#resultCount').textContent=total;
-    $('#shownCount').textContent=shown.length;
+    $('#resultCount').textContent=num(total);
+    $('#shownCount').textContent=num(shown.length);
     var more=$('#moreWrap');
     if(lockOpen&&total>pageShown){
       more.hidden=false;
-      more.innerHTML='<button class="btn btn-line btn-more" type="button" id="moreBtn">물건 더 보기 — 남은 '+(total-pageShown)+'건 (현재 '+pageShown+'/'+total+'건)</button>';
+      more.innerHTML='<button class="btn btn-line btn-more" type="button" id="moreBtn">물건 더 보기 — 남은 '+num(total-pageShown)+'건 (현재 '+num(pageShown)+'/'+num(total)+'건)</button>';
     }else{
       more.hidden=true; more.innerHTML='';
     }
@@ -1007,7 +1008,7 @@ section{scroll-margin-top:26px}
     if(state.q)parts.push('"'+state.q+'"');
     $('#filterSummary').textContent=parts.length?('· '+parts.join(' · ')):'';
     if(!lockOpen&&total>FREE){
-      $('#filterSummary').innerHTML+=' <span style="color:var(--signal);font-weight:700">· 무료 등록 후 '+(total-FREE)+'건 더</span>';
+      $('#filterSummary').innerHTML+=' <span style="color:var(--signal);font-weight:700">· 무료 등록 후 '+num(total-FREE)+'건 더</span>';
     }
   }
 
