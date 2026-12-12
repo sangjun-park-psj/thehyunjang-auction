@@ -5,7 +5,7 @@
    · 전략: 페이지(HTML)는 네트워크 우선 → 실패하면 캐시, 그 밖의 파일은 캐시 우선
    · 배포 후 내용을 바꾸면 CACHE_VERSION 숫자를 올려 주세요.
    ============================================================ */
-const CACHE_VERSION = 'thehyunjang-v19';
+const CACHE_VERSION = 'thehyunjang-v20';
 const CACHE_NAME = CACHE_VERSION;
 
 /* 미리 저장할 파일 (설치 시) — 하나가 실패해도 설치는 계속 진행 */
@@ -65,6 +65,24 @@ self.addEventListener('fetch', (event) => {
       } catch (e) {
         const cache = await caches.open(CACHE_NAME);
         return (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  /* 물건 데이터: 네트워크 우선(항상 최신 목록), 오프라인이면 캐시 */
+  if (url.pathname.indexOf('auction-data.js') !== -1) {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req, { cache: 'no-cache' });
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put(req, fresh.clone()).catch(() => {});
+        }
+        return fresh;
+      } catch (e) {
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match(req)) || Response.error();
       }
     })());
     return;
