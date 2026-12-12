@@ -63,6 +63,7 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,select{font-family:inherit;font-size:.95rem;color:inherit}
 ul,ol{margin:0;padding:0;list-style:none}
+[hidden]{display:none!important}
 :focus-visible{outline:2.5px solid var(--teal);outline-offset:2px;border-radius:6px}
 .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -194,6 +195,12 @@ section{scroll-margin-top:130px}
 .card-foot{display:flex;gap:7px;padding:13px 16px;margin-top:13px;border-top:1px solid var(--line);background:linear-gradient(180deg,#FFF,#FCFBF8)}
 .card-foot .btn{flex:1}
 /* 잠금 카드 */
+/* 잠금 카드 */
+.lock-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;border:1.5px dashed var(--line-2);background:linear-gradient(160deg,#FCFBF8,#F1EDE4);border-radius:var(--r-lg);padding:34px 22px;min-height:230px}
+.lock-card .lk{width:44px;height:44px;border-radius:14px;background:var(--ink);color:#F2DCAB;display:grid;place-items:center}
+.lock-card b{font-size:1.02rem}
+.lock-card p{font-size:.83rem;color:var(--muted);max-width:30ch}
+.lock-card .btn{margin-top:2px}
 .card.is-locked{filter:blur(5px) saturate(.5);pointer-events:none;user-select:none;opacity:.72}
 .gate{position:relative;margin-top:18px;background:linear-gradient(155deg,#0F2C25,#0C1F1A);color:#fff;border-radius:var(--r-lg);padding:clamp(22px,3.4vw,34px);overflow:hidden;border:1px solid rgba(143,217,194,.2);box-shadow:var(--shadow-lg)}
 .gate::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 300px at 88% -20%,rgba(30,125,102,.5),transparent 62%)}
@@ -425,7 +432,7 @@ section{scroll-margin-top:130px}
         <div class="fact is-key"><b class="num">{N}<span>건</span></b><span class="lbl">진행 중 수록 물건</span></div>
         <div class="fact"><b class="num">{AVG}<span>%</span></b><span class="lbl">평균 할인율</span></div>
         <div class="fact"><b class="num">{MAXD}<span>%</span></b><span class="lbl">최대 할인</span></div>
-        <div class="fact"><b class="num">{NDATE}<span>일</span></b><span class="lbl">매각기일</span></div>
+        <div class="fact"><b class="num">{NDATE}<span>일</span></b><span class="lbl">기일이 있는 날</span></div>
         <div class="fact"><b class="num">{NREG}<span>개 지역</span></b><span class="lbl">포항·경주·대구·경북</span></div>
       </div>
     </div>
@@ -512,7 +519,7 @@ section{scroll-margin-top:130px}
 
     <div class="member-bar" id="memberBar" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
-      <span><b id="memberName">회원</b>님 — 무료 열람 중입니다. 전체 <b data-n></b>건과 상세를 모두 보실 수 있습니다.</span>
+      <span><b id="memberName">회원</b>님 — 무료 열람 중입니다. 전체 <b data-count></b>건과 상세를 모두 보실 수 있습니다.</span>
       <button type="button" id="logoutBtn">등록 정보 지우기</button>
     </div>
 
@@ -524,7 +531,7 @@ section{scroll-margin-top:130px}
           <h3>지금은 <em>무료 회원</em>으로<br>전체 물건을 엽니다.</h3>
           <p>이름과 연락처만 남기면 바로 전체 열람이 열립니다. 결제·문자 광고 없이, 등록 정보는 이 브라우저에만 저장됩니다.</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>진행 중 물건 <b data-n></b>건 전체 목록·상세</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>진행 중 물건 <b data-count></b>건 전체 목록·상세</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>공고 기재 유의사항과 확인 포인트</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>기일 캘린더·입찰 보증금 계산</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>공인중개사·매수신청대리인에게 바로 문의</li>
@@ -781,7 +788,7 @@ section{scroll-margin-top:130px}
     f[2].querySelector('b').innerHTML=stats.max+'<span>%</span>';
     f[3].querySelector('b').innerHTML=ndates+'<span>일</span>';
     f[4].querySelector('b').innerHTML=Object.keys(stats.regions).length+'<span>개 지역</span>';
-    $$('[data-n]').forEach(function(el){el.textContent=stats.n});
+    $$('[data-count]').forEach(function(el){el.textContent=stats.n});
     $$('[data-c]').forEach(function(el){
       var k=el.getAttribute('data-c');
       el.textContent=(k==='all')?stats.n:(stats.regions[k]||0);
@@ -908,7 +915,7 @@ section{scroll-margin-top:130px}
         '<div class="meta">'+
           '<span><em>기일</em> '+(it.date.slice(5).replace('-','.'))+' '+(it.time||'')+'</span>'+
           '<span><em>회차</em> '+(it.chance===0?'신건':it.chance+'회 유찰')+'</span>'+
-          (it.area?'<span><em>면적</em> '+esc(it.area)+'</span>':'')+
+          (it.area&&it.area!=='0㎡'?'<span><em>면적</em> '+esc(it.area)+'</span>':'')+
           (it.lots>1?'<span><em>물건</em> '+it.lots+'건 일괄</span>':'')+
         '</div>'+
         (tags?'<div class="tags">'+tags+(it.flags.length>3?'<span class="tag">+'+ (it.flags.length-3)+'</span>':'')+'</div>':'')+
@@ -921,24 +928,31 @@ section{scroll-margin-top:130px}
   }
 
   function render(){
-    var list=filtered();
+    var all=filtered();
+    var total=all.length;
     var wrap=$('#cards');
     var FREE=3;
     var html='';
-    if(!list.length){
+    if(!total){
       html='<div class="empty"><b>조건에 맞는 물건이 없습니다</b>필터를 조금 넓혀 보세요. 전체 '+stats.n+'건 중에서 찾아드립니다.<br><button class="f-reset" type="button" id="emptyReset" style="margin-top:10px">필터 초기화</button></div>';
       wrap.innerHTML=html;
       $('#resultCount').textContent='0';
       $('#gate').hidden=true;
-      $('[id=emptyReset]').addEventListener('click',resetAll);
+      var er=$('[id=emptyReset]'); if(er) er.addEventListener('click',resetAll);
       return;
     }
-    list.forEach(function(it,i){
-      var locked=!lockOpen&&i>=FREE;
-      html+=cardHTML(it,locked);
-    });
+    var shown=lockOpen?all:all.slice(0,FREE);
+    shown.forEach(function(it){ html+=cardHTML(it,false) });
+    if(!lockOpen&&total>FREE){
+      html+='<div class="lock-card">'+
+        '<span class="lk" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>'+
+        '<b>'+ (total-FREE) +'건이 더 있습니다</b>'+
+        '<p>무료 회원으로 등록하면 남은 물건과 상세·확인 포인트가 바로 열립니다.</p>'+
+        '<a class="btn btn-solid btn-sm" href="#gate">무료로 열기</a>'+
+      '</div>';
+    }
     wrap.innerHTML=html;
-    $('#resultCount').textContent=list.length;
+    $('#resultCount').textContent=total;
     $('#gate').hidden=lockOpen;
     // 요약
     var parts=[];
@@ -949,8 +963,8 @@ section{scroll-margin-top:130px}
     if(state.chance)parts.push($('#fChance').selectedOptions[0].textContent);
     if(state.q)parts.push('"'+state.q+'"');
     $('#filterSummary').textContent=parts.length?('· '+parts.join(' · ')):'';
-    if(!lockOpen&&list.length>FREE){
-      $('#filterSummary').innerHTML+=' <span style="color:var(--signal);font-weight:700">· 무료 등록 후 '+(list.length-FREE)+'건 더</span>';
+    if(!lockOpen&&total>FREE){
+      $('#filterSummary').innerHTML+=' <span style="color:var(--signal);font-weight:700">· 무료 등록 후 '+(total-FREE)+'건 더</span>';
     }
   }
 
@@ -1060,7 +1074,7 @@ section{scroll-margin-top:130px}
         '<tr><th>물건종류</th><td>'+esc(it.usage)+'</td></tr>'+
         '<tr><th>소재지</th><td>'+esc(it.addr)+'</td></tr>'+
         (it.bld?'<tr><th>건물</th><td>'+esc(it.bld)+'</td></tr>':'')+
-        (it.area?'<tr><th>전용/대지 면적</th><td>'+esc(it.area)+'</td></tr>':'')+
+        (it.area&&it.area!=='0㎡'?'<tr><th>전용/대지 면적</th><td>'+esc(it.area)+'</td></tr>':'')+
         (it.lots>1?'<tr><th>매각 단위</th><td>'+it.lots+'개 물건 일괄매각</td></tr>':'')+
       '</table></div>'+
       (it.bigo?'<div class="dr-sec"><h4>공고 기재 유의사항</h4><div class="dr-bigo">'+esc(it.bigo)+'</div></div>':'')+
