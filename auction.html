@@ -1168,7 +1168,7 @@ section{scroll-margin-top:26px}
   function renderCal(){
     var y=calRef.getFullYear(),m=calRef.getMonth();
     var mcnt=0;Object.keys(stats.dates).forEach(function(k){if(k.slice(0,7)===y+'-'+String(m+1).padStart(2,'0'))mcnt+=stats.dates[k]});
-    $('#calMonth').innerHTML=y+'년 '+(m+1)+'월'+(mcnt?' <span class="cal-mcount">물건 '+mcnt+'건</span>':'');
+    $('#calMonth').innerHTML=y+'년 '+(m+1)+'월'+(mcnt?' <span class="cal-mcount">물건 '+num(mcnt)+'건</span>':'');
     var first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate();
     var html=['일','월','화','수','목','금','토'].map(function(d){return '<div class="cal-dow">'+d+'</div>'}).join('');
     for(var i=0;i<start;i++)html+='<div class="cal-cell is-empty" aria-hidden="true"></div>';
