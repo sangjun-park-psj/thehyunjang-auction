@@ -148,7 +148,9 @@ footer.site-footer b{color:#fff}
   .summary b{font-size:15px}
   .presets{gap:6px}.preset{font-size:12px;padding:7px 11px}
 }
-</style>
+
+:root{--brand:#0F2537;--brand-2:#22455F;--brand-3:#EEF3F6;--accent:#C89B3C;--accent-soft:#FBF6EA}
+.hero{background:radial-gradient(900px 380px at 88% -30%,rgba(200,155,60,.24),transparent 62%),linear-gradient(160deg,#0F2537 0%,#0A1A26 100%)}</style>
 </head>
 <body>
 <header class="site-header">
@@ -351,6 +353,12 @@ footer.site-footer b{color:#fff}
   });
 
   function esc(s) { return String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c])); }
+  function wonShort(n) {
+    if (!n) return '—';
+    if (n >= 100000000) { const e = n / 100000000; return (Number.isInteger(e) ? e : e.toFixed(1)) + '억'; }
+    if (n >= 10000) { return Math.round(n / 10000).toLocaleString('ko-KR') + '만'; }
+    return D.won(n);
+  }
   function endDate(it) { return it.end ? new Date(it.end + 'T23:59:59') : null; }
   function days(it) {
     const e = endDate(it); if (!e) return null;
