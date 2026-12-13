@@ -264,6 +264,8 @@ section{scroll-margin-top:26px}
 .cal-cell.is-today .d{background:var(--ink);color:#fff}
 .cal-cell.is-active{background:#E4F2EC;box-shadow:inset 0 0 0 2px var(--teal)}
 .cal-legend{display:flex;gap:12px;padding:10px 16px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+.cal-empty{padding:0 16px 12px;font-size:.76rem;color:var(--muted)}
+.cal-empty b{color:var(--ink-2)}
 .cal-legend i{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--teal);margin-right:5px}
 .cal-mcount{font-size:.72rem;font-weight:700;color:var(--teal);margin-left:6px}
 .cal-side{display:grid;gap:10px}
@@ -602,6 +604,7 @@ section{scroll-margin-top:26px}
           </div>
         </div>
         <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-empty" id="calEmptyNote" hidden><b>이 달에 수록된 매각기일이 없습니다.</b> 법원 기일 공고는 보통 1~2개월 전에 나오므로, 다음 달은 공고가 나오면 채워집니다.</div>
         <div class="cal-legend"><span><i></i>매각기일 있음</span><span>숫자 = 그날 물건 수</span><span>‹ › 로 다음 달 기일도 볼 수 있습니다<span id="calRangeNote"></span>.</span><span>※ 기일은 법원 사정으로 변경·취소될 수 있습니다.</span></div>
       </div>
       <div class="cal-side" id="calSide"></div>
@@ -1183,6 +1186,7 @@ section{scroll-margin-top:26px}
         '<span class="d num">'+d+'</span>'+(cnt?'<span class="cnt">'+cnt+'</span>':'')+'</div>';
     }
     $('#calGrid').innerHTML=html;
+    var emptyNote=$('#calEmptyNote');if(emptyNote)emptyNote.hidden=!!mcnt;
     // 사이드: 가장 임박한 4건
     var upcoming=ITEMS.filter(function(x){return dday(x.date)>=0}).sort(function(a,b){return dday(a.date)-dday(b.date)||a.min-b.min}).slice(0,4);
     var side='<div style="display:flex;align-items:center;justify-content:space-between"><span class="lbl">가장 임박한 기일</span><span style="font-size:.72rem;color:var(--muted)">D-day 기준</span></div>';
@@ -1195,7 +1199,7 @@ section{scroll-margin-top:26px}
       '</button>';
     });
     side+='<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.79rem;color:var(--muted);line-height:1.7">기일은 법원 사정으로 <b style="color:var(--ink)">변경·연기·취소</b>될 수 있습니다. 입찰 하루 전에는 대법원 법원경매정보에서 해당 사건의 기일을 다시 확인하세요.</div>';
-    var note=$('#calRangeNote');if(note)note.textContent=(META.to&&META.to>'2026-12-31')?'(강원·전북은 '+META.to.slice(0,4)+'년 '+ (+META.to.slice(5,7))+'월 중순까지 수록)':'';
+    var note=$('#calRangeNote');if(note)note.textContent=(META.to&&META.to>'2026-12-31')?'(강원·전북은 '+META.to.replace(/-/g,'.')+' 기일까지 수록)':'';
     $('#calSide').innerHTML=side;
   }
   $('#calGrid').addEventListener('click',function(e){
