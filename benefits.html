@@ -100,6 +100,15 @@ section.alt{background:var(--bg-soft)}
 .miss{display:flex;gap:8px;flex-wrap:wrap;font-size:.72rem;color:var(--muted);margin-top:10px}
 footer.site-footer{background:var(--navy);color:rgba(255,255,255,.62);font-size:.78rem;line-height:1.9;padding:26px 0}
 footer.site-footer b{color:#fff}
+
+.tier{margin:18px 0 4px;font-size:.82rem;font-weight:900;color:#0F2537;letter-spacing:-.01em;border-left:4px solid #C89B3C;padding-left:9px;line-height:1.5}
+.tier:first-child{margin-top:0}
+
+@media(max-width:560px){
+  nav.site-nav ul{gap:1px}
+  nav.site-nav a{font-size:.76rem;padding:6px 6px}
+  nav.site-nav a .nw{font-size:.5rem;padding:0 4px}
+}
 </style>
 </head>
 <body>
@@ -250,6 +259,14 @@ footer.site-footer b{color:#fff}
     return true;
   }
 
+
+  function tierOf(p) { return p >= 5 ? 'a' : p >= 4 ? 'b' : 'c'; }
+  function tierTitle(t) {
+    return t === 'a' ? '① 먼저 확인 — 놓치기 매우 쉬운 돈'
+         : t === 'b' ? '② 이어서 확인 — 신청 한 번이면 되는 혜택'
+         : '③ 알아두면 좋은 혜택';
+  }
+
   function render() {
     document.getElementById('cnt').textContent = picked.size;
     const arr = DATA.items.filter(matched).slice().sort((a, b) => b.priority - a.priority || b.gainMax - a.gainMax);
@@ -262,7 +279,14 @@ footer.site-footer b{color:#fff}
       : '<span>전체 혜택 <b>' + arr.length + '</b>건</span><span style="flex:1 1 100%;font-size:.75rem;color:#8A6A32">위에서 내 상황을 고르면 놓치기 쉬운 순서로 추려 드립니다.</span>';
     const box = document.getElementById('list');
     if (!arr.length) { box.innerHTML = '<div class="empty">조건에 맞는 혜택이 없습니다. 선택을 줄이거나 검색어를 지워 보세요.</div>'; return; }
-    box.innerHTML = arr.map((it, i) => card(it, i + 1)).join('');
+    let html = '', last = '', n = 0;
+    arr.forEach(it => {
+      const t = tierOf(it.priority);
+      if (t !== last) { html += '<div class="tier">' + tierTitle(t) + '</div>'; last = t; }
+      n += 1;
+      html += card(it, n);
+    });
+    box.innerHTML = html;
   }
 
   function priBadge(p) {
