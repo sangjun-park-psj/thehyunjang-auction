@@ -444,7 +444,7 @@ section{scroll-margin-top:26px}
   <div class="container">
     <div class="hero-grid">
       <div>
-        <span class="hero-kicker"><i></i>대법원 법원경매정보 공개 공고 기준 · 전국 17개 시·도 · 2026.12.13 조회</span>
+        <span class="hero-kicker"><i></i>대법원 법원경매정보 공개 공고 기준 · 전국 17개 시·도 · <b id="asOfKick" style="font-weight:inherit">2026.12.14</b> 조회</span>
         <h1 id="heroTitle">경매 물건은,<br><span class="u">숫자로 먼저</span> 읽습니다.</h1>
         <p class="hero-lead">
           서울부터 제주까지, 지금 입찰이 남아 있는 전국 경매 물건을 감정가·최저가·할인율·유찰횟수·매각기일로 정리했습니다.
@@ -825,6 +825,7 @@ section{scroll-margin-top:26px}
       el.textContent=(k==='all')?stats.n:(stats.regions[k]||0);
     });
     $('#asOf').textContent='기준일 '+META.asOf+' · 전국 17개 시·도 · 대법원 공개 공고';
+    var _ak=$('#asOfKick'); if(_ak&&META.asOf)_ak.textContent=META.asOf.replace(/-/g,'.');
     if(META.asOf&&META.asOf.length===10){var dd=$('#discDate');if(dd)dd.textContent=(+META.asOf.slice(0,4))+'년 '+(+META.asOf.slice(5,7))+'월 '+(+META.asOf.slice(8,10))+'일';}
   })();
 
