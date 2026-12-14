@@ -1189,7 +1189,7 @@ section{scroll-margin-top:26px}
     }
     $('#calGrid').innerHTML=html;
     var emptyNote=$('#calEmptyNote');if(emptyNote)emptyNote.hidden=!!mcnt;
-    // 사이드: 가장 임박한 4건
+    // 사이드: 가장 임박한 2,550건
     var upcoming=ITEMS.filter(function(x){return dday(x.date)>=0}).sort(function(a,b){return dday(a.date)-dday(b.date)||a.min-b.min}).slice(0,4);
     var side='<div style="display:flex;align-items:center;justify-content:space-between"><span class="lbl">가장 임박한 기일</span><span style="font-size:.72rem;color:var(--muted)">D-day 기준</span></div>';
     if(!upcoming.length){side+='<div class="next-item"><div class="next-body"><b>예정된 기일이 없습니다</b><span>다음 공고를 기다려 주세요.</span></div></div>'}
