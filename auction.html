@@ -235,6 +235,15 @@ section{scroll-margin-top:26px}
 .form-msg{font-size:.78rem;font-weight:700;color:#FFB4A4;min-height:1.1em;margin-top:7px}
 .gate-form .btn{width:100%;justify-content:center;padding:12px;font-size:.95rem;margin-top:1px}
 .gf-note{font-size:.72rem;color:rgba(255,255,255,.5);margin-top:10px;text-align:center;line-height:1.6}
+.gate .gf-priv{margin-top:12px;padding:11px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.gate .gf-priv-t{margin:0 0 6px;font-size:.72rem;font-weight:800;letter-spacing:.04em;color:#9FE3CE}
+.gate .gf-priv ul{margin:0;display:grid;gap:4px}
+.gate .gf-priv li{display:block;font-size:.72rem;line-height:1.62;color:rgba(255,255,255,.7)}
+.gate .gf-priv li b{color:#fff;font-weight:700;margin-right:4px}
+.gate .gf-priv .gf-priv-link{margin:7px 0 0;font-size:.72rem;line-height:1.5;color:rgba(255,255,255,.55)}
+.gate .gf-priv a{color:#9FE3CE;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.gf-note a{color:#9FE3CE;text-decoration:underline;text-underline-offset:2px}
+.gate-form .consent.pi{margin-top:11px}
 /* 회원 상태 표시 */
 .member-bar{display:flex;align-items:center;gap:10px;background:var(--mint-2);border:1px solid #CDE7DA;border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:.85rem;color:var(--teal);flex-wrap:wrap}
 .member-bar svg{width:16px;height:16px;flex:0 0 auto}
@@ -327,6 +336,7 @@ section{scroll-margin-top:26px}
 .ft-disclaim{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:.78rem;line-height:1.75;color:rgba(255,255,255,.56)}
 .ft-disclaim b{color:rgba(255,255,255,.8)}
 .ft-bottom{margin-top:14px;font-size:.74rem;color:rgba(255,255,255,.38);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ft-bottom a{color:#9FE3CE;text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- 상세 드로어 ---------- */
 .drawer-bg{position:fixed;inset:0;background:rgba(10,14,18,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s;z-index:80}
@@ -554,7 +564,7 @@ section{scroll-margin-top:26px}
       <div class="gate-in">
         <div>
           <h3>지금은 <em>무료 회원</em>으로<br>전체 물건을 엽니다.</h3>
-          <p>이름과 연락처만 남기면 바로 전체 열람이 열립니다. 결제·문자 광고 없이, 등록 정보는 이 브라우저에만 저장됩니다.</p>
+          <p>이름과 연락처만 남기면 바로 전체 열람이 열립니다. 결제·문자 광고 없이, 등록 정보는 이 브라우저에만 저장되고 운영자에게 전송되지 않습니다.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>진행 중 물건 <b data-count></b>건 전체 목록·상세</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>공고 기재 유의사항과 확인 포인트</li>
@@ -573,13 +583,28 @@ section{scroll-margin-top:26px}
             <label for="gContact">연락처 (휴대폰 또는 이메일)</label>
             <input id="gContact" name="contact" type="text" autocomplete="tel" placeholder="010-0000-0000 또는 me@example.com" maxlength="60">
           </div>
+          <div class="gf-priv" aria-label="개인정보 수집·이용 안내">
+            <p class="gf-priv-t">개인정보 수집·이용 안내</p>
+            <ul>
+              <li><b>수집 항목</b>이름, 연락처(휴대폰 번호 또는 이메일)</li>
+              <li><b>수집 목적</b>무료 열람 회원 확인과 열람 상태 유지, 관심 물건·임장 상담 안내</li>
+              <li><b>보관 방식</b>외부 서버로 전송하지 않고 이용자 브라우저의 저장소(localStorage)에만 저장 — 운영자에게 전달되지 않습니다.</li>
+              <li><b>보유 기간</b>이용자가 직접 삭제할 때까지 (브라우저 저장소를 지우면 함께 삭제)</li>
+              <li><b>삭제·철회</b>등록 후 목록 위의 <b>등록 정보 지우기</b> 버튼, 또는 브라우저 설정의 사이트 데이터 삭제</li>
+            </ul>
+            <p class="gf-priv-link">자세한 내용은 <a href="privacy.html">개인정보 처리 안내</a>에서 확인하실 수 있습니다.</p>
+          </div>
+          <label class="consent pi" for="gPrivacy">
+            <input id="gPrivacy" type="checkbox">
+            <span>[필수] 위 <b>개인정보 수집·이용 안내</b>를 확인하였으며, 이름·연락처의 수집·이용에 동의합니다. (동의하지 않으시면 무료 미리보기 3건까지 보실 수 있습니다.)</span>
+          </label>
           <label class="consent" for="gAgree">
             <input id="gAgree" type="checkbox">
             <span>[필수] <b>본 사이트에 제공되는 경매 정보는 대법원 공개 공고를 바탕으로 정리한 참고 자료이며, 최종 권리분석·현장 확인·입찰 및 투자 결정과 그 결과에 대한 모든 법적·경제적 책임은 이용자 본인에게 있음</b>에 동의합니다.</span>
           </label>
           <button class="btn btn-kakao" type="submit" style="background:#8FD9C2;color:#062A22">무료로 전체 열람하기</button>
           <p class="form-msg" id="gateMsg" role="alert"></p>
-          <p class="gf-note">입력한 정보는 서버로 전송되지 않고 이 기기의 저장소(localStorage)에만 남습니다. 언제든 지울 수 있습니다.</p>
+          <p class="gf-note">입력한 정보는 서버로 전송되지 않고 이 기기의 저장소(localStorage)에만 남습니다. 언제든 지울 수 있습니다. <a href="privacy.html">개인정보 처리 안내</a></p>
         </form>
       </div>
     </div>
@@ -714,6 +739,7 @@ section{scroll-margin-top:26px}
           <li><a href="#howto">숫자 읽는 법</a></li>
           <li><a href="#calc">보증금 계산</a></li>
           <li><a href="index.html">더현장 경매임장센터</a></li>
+          <li><a href="privacy.html">개인정보 처리 안내</a></li>
         </ul>
       </div>
       <div>
@@ -732,7 +758,7 @@ section{scroll-margin-top:26px}
       본 페이지는 특정 물건의 매수 권유나 투자 자문이 아니며, 법률·세무 자문은 해당 전문가의 영역입니다.
     </div>
     <div class="ft-bottom">
-      <span>© 2026 더현장 경매임장센터. All rights reserved.</span>
+      <span>© 2026 더현장 경매임장센터. All rights reserved. · <a href="privacy.html">개인정보 처리 안내</a></span>
       <span>데이터 출처: 대법원 법원경매정보(courtauction.go.kr) 공개 공고</span>
     </div>
   </div>
@@ -873,7 +899,8 @@ section{scroll-margin-top:26px}
     var isMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
     var isPhone=/^[0-9\-+() ]{9,20}$/.test(contact)&&contact.replace(/[^0-9]/g,'').length>=9;
     if(!isMail&&!isPhone){msg.textContent='휴대폰 번호 또는 이메일 형식으로 입력해 주세요.';$('#gContact').focus();return}
-    if(!ok){msg.textContent='투자 책임 고지에 동의해 주셔야 열람할 수 있습니다.';return}
+    if(!$('#gPrivacy').checked){msg.textContent='개인정보 수집·이용에 동의해 주셔야 전체 열람할 수 있습니다.';$('#gPrivacy').focus();return}
+    if(!ok){msg.textContent='투자 책임 고지에 동의해 주셔야 열람할 수 있습니다.';$('#gAgree').focus();return}
     msg.textContent='';
     member={name:name,contact:contact,at:new Date().toISOString()};
     saveMember(member);
